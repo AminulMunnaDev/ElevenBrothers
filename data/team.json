@@ -1,0 +1,24 @@
+{
+  "id": "mohammadpur-main",
+  "name": "Mohammadpur Main Squad",
+  "zone": "Mohammadpur",
+  "club": "11 Brothers FC",
+  "founded": 2024,
+  "homeVenueId": 1,
+  "playSchedule": "Every Thursday, 9:00 PM - 10:30 PM",
+  "stats": {
+    "matchesPlayed": 18,
+    "wins": 11,
+    "draws": 3,
+    "losses": 4,
+    "goalsFor": 52,
+    "goalsAgainst": 27
+  },
+  "rivalZones": [
+    { "zone": "Mirpur", "matchesPlayed": 4, "record": "3W 0D 1L" },
+    { "zone": "Uttara", "matchesPlayed": 3, "record": "2W 1D 0L" },
+    { "zone": "Demra", "matchesPlayed": 3, "record": "1W 1D 1L" },
+    { "zone": "Jatrabari", "matchesPlayed": 4, "record": "2W 1D 1L" },
+    { "zone": "Outside Dhaka", "matchesPlayed": 4, "record": "3W 0D 1L" }
+  ]
+}

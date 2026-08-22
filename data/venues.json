@@ -1,0 +1,38 @@
+[
+  {
+    "id": 1,
+    "name": "Go 7 Turf",
+    "address": "40 Feet Road, Mohammadpur",
+    "area": "Mohammadpur 2",
+    "zone": "Mohammadpur",
+    "surface": "Artificial Turf",
+    "capacity": "5-a-side / 7-a-side",
+    "playDay": "Thursday",
+    "playTime": "9:00 PM - 10:30 PM",
+    "notes": "Primary matchday venue for the Mohammadpur main squad."
+  },
+  {
+    "id": 2,
+    "name": "Go 7 Turf - Block 3",
+    "address": "40 Feet Road, Mohammadpur",
+    "area": "Mohammadpur 3",
+    "zone": "Mohammadpur",
+    "surface": "Artificial Turf",
+    "capacity": "5-a-side / 7-a-side",
+    "playDay": "Thursday",
+    "playTime": "9:00 PM - 10:30 PM",
+    "notes": "Secondary ground used for overflow matches and training."
+  },
+  {
+    "id": 3,
+    "name": "Go 7 Turf - Block 4",
+    "address": "40 Feet Road, Mohammadpur",
+    "area": "Mohammadpur 4",
+    "zone": "Mohammadpur",
+    "surface": "Artificial Turf",
+    "capacity": "5-a-side / 7-a-side",
+    "playDay": "Thursday",
+    "playTime": "9:00 PM - 10:30 PM",
+    "notes": "Used for inter-zone matches against visiting squads."
+  }
+]
