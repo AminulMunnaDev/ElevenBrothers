@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import players from "../../../data/players.json";
+import BackButton from "../../components/BackButton";
 
 export function generateStaticParams() {
   return players.map((p) => ({ id: String(p.id) }));
@@ -21,8 +22,10 @@ export default async function PlayerProfilePage({
 
   return (
     <main className="mx-auto max-w-4xl px-6 py-16">
+      <BackButton href="/players" label="Back to Squad" />
+
       {/* Header */}
-      <div className="flex flex-col gap-6 border-b border-brand-navy/10 pb-8 sm:flex-row sm:items-center">
+      <div className="mt-6 flex flex-col gap-6 border-b border-brand-navy/10 pb-8 sm:flex-row sm:items-center">
         <div className="flex h-24 w-24 shrink-0 items-center justify-center rounded-full bg-brand-navy font-heading text-4xl font-bold text-brand-gold">
           {player.jerseyNumber}
         </div>

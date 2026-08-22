@@ -1,11 +1,13 @@
-
+import Link from "next/link";
 import players from "../../data/players.json";
 import PlayerTable from "./PlayerTable";
+import BackButton from "../components/BackButton";
 
 export default function PlayersPage() {
   return (
     <main className="mx-auto max-w-6xl px-6 py-16">
-      <p className="font-heading text-sm font-semibold uppercase tracking-widest text-brand-blue">
+      <BackButton href="/" label="Back to Home" />
+      <p className="mt-6 font-heading text-sm font-semibold uppercase tracking-widest text-brand-blue">
         Mohammadpur Zone
       </p>
       <h1 className="mt-2 font-heading text-4xl font-bold text-brand-navy-dark">
