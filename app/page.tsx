@@ -35,7 +35,7 @@ export default function Home() {
             </p>
             <div className="mt-10 flex flex-col gap-4 sm:flex-row">
               <a
-                href="#fixtures"
+                href="/fixtures"
                 className="rounded-sm bg-brand-gold px-6 py-3 font-semibold text-brand-navy-dark transition hover:bg-brand-gold-light"
               >
                 See Fixtures

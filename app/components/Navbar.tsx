@@ -14,6 +14,7 @@ export default function Navbar() {
           <a href="/#about" className="transition hover:text-brand-gold">About</a>
           <a href="/squad" className="transition hover:text-brand-gold">Squad</a>
           <a href="/players" className="transition hover:text-brand-gold">Players</a>
+          <a href="/fixtures" className="transition hover:text-brand-gold">Fixtures</a>
           <a href="/venues" className="transition hover:text-brand-gold">Venues</a>
         </div>
         <a
