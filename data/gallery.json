@@ -1,0 +1,98 @@
+[
+  {
+    "id": 1,
+    "imageSeed": "mp-gallery-1",
+    "caption": "Kickoff against Mirpur United",
+    "matchDate": "2026-07-03",
+    "opponent": "Mirpur United",
+    "venue": "Go 7 Turf"
+  },
+  {
+    "id": 2,
+    "imageSeed": "mp-gallery-2",
+    "caption": "Squad huddle before the second half",
+    "matchDate": "2026-07-03",
+    "opponent": "Mirpur United",
+    "venue": "Go 7 Turf"
+  },
+  {
+    "id": 3,
+    "imageSeed": "mp-gallery-3",
+    "caption": "Celebrating the equalizer vs Uttara",
+    "matchDate": "2026-07-10",
+    "opponent": "Uttara Warriors",
+    "venue": "Go 7 Turf"
+  },
+  {
+    "id": 4,
+    "imageSeed": "mp-gallery-4",
+    "caption": "Under the lights at Block 3",
+    "matchDate": "2026-07-17",
+    "opponent": "Demra FC",
+    "venue": "Go 7 Turf - Block 3"
+  },
+  {
+    "id": 5,
+    "imageSeed": "mp-gallery-5",
+    "caption": "Clean sheet performance vs Jatrabari",
+    "matchDate": "2026-07-24",
+    "opponent": "Jatrabari Tigers",
+    "venue": "Go 7 Turf"
+  },
+  {
+    "id": 6,
+    "imageSeed": "mp-gallery-6",
+    "caption": "Post-match team photo",
+    "matchDate": "2026-07-24",
+    "opponent": "Jatrabari Tigers",
+    "venue": "Go 7 Turf"
+  },
+  {
+    "id": 7,
+    "imageSeed": "mp-gallery-7",
+    "caption": "Rematch vs Mirpur at Block 4",
+    "matchDate": "2026-07-31",
+    "opponent": "Mirpur United",
+    "venue": "Go 7 Turf - Block 4"
+  },
+  {
+    "id": 8,
+    "imageSeed": "mp-gallery-8",
+    "caption": "Away day vs Gazipur City FC",
+    "matchDate": "2026-08-07",
+    "opponent": "Gazipur City FC",
+    "venue": "Go 7 Turf"
+  },
+  {
+    "id": 9,
+    "imageSeed": "mp-gallery-9",
+    "caption": "Training session, Thursday warmups",
+    "matchDate": "2026-08-14",
+    "opponent": null,
+    "venue": "Go 7 Turf"
+  },
+  {
+    "id": 10,
+    "imageSeed": "mp-gallery-10",
+    "caption": "New jersey reveal",
+    "matchDate": "2026-08-14",
+    "opponent": null,
+    "venue": "Go 7 Turf"
+  },
+  {
+    "id": 11,
+    "imageSeed": "mp-gallery-11",
+    "caption": "Free kick routine practice",
+    "matchDate": "2026-08-21",
+    "opponent": null,
+    "venue": "Go 7 Turf - Block 3"
+  },
+  {
+    "id": 12,
+    "imageSeed": "mp-gallery-12",
+    "caption": "Brothers before battle",
+    "matchDate": "2026-08-21",
+    "opponent": null,
+    "venue": "Go 7 Turf"
+  }
+]

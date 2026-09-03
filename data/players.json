@@ -1,1005 +1,2902 @@
 [
   {
-    "id": 5,
-    "name": "Iqbal Islam",
+    "id": 32,
+    "fullName": "Nahid Sheikh",
+    "nickname": null,
     "jerseyNumber": 1,
-    "position": "Attacking Midfield",
-    "positionShort": "AM",
-    "age": 19,
-    "height": 189,
-    "preferredFoot": "Left",
-    "zone": "Mohammadpur",
-    "team": "Mohammadpur Main Squad",
-    "photo": null,
-    "stats": {
-      "matches": 22,
-      "goals": 3,
-      "assists": 11,
-      "yellowCards": 2,
-      "redCards": 0
-    }
-  },
-  {
-    "id": 41,
-    "name": "Jisan Molla",
-    "jerseyNumber": 2,
-    "position": "Centre-Back",
-    "positionShort": "CB",
-    "age": 18,
-    "height": 166,
-    "preferredFoot": "Right",
-    "zone": "Mohammadpur",
-    "team": "Mohammadpur Main Squad",
-    "photo": null,
-    "stats": {
-      "matches": 19,
-      "goals": 1,
-      "assists": 5,
-      "yellowCards": 2,
-      "redCards": 0
-    }
-  },
-  {
-    "id": 13,
-    "name": "Arif Chowdhury",
-    "jerseyNumber": 3,
-    "position": "Right Winger",
-    "positionShort": "RW",
-    "age": 33,
-    "height": 165,
-    "preferredFoot": "Both",
-    "zone": "Mohammadpur",
-    "team": "Mohammadpur Main Squad",
-    "photo": null,
-    "stats": {
-      "matches": 17,
-      "goals": 11,
-      "assists": 9,
-      "yellowCards": 3,
-      "redCards": 0
-    }
-  },
-  {
-    "id": 16,
-    "name": "Sajid Ahmed",
-    "jerseyNumber": 4,
-    "position": "Defensive Midfield",
-    "positionShort": "DM",
-    "age": 30,
-    "height": 181,
-    "preferredFoot": "Right",
-    "zone": "Mohammadpur",
-    "team": "Mohammadpur Main Squad",
-    "photo": null,
-    "stats": {
-      "matches": 13,
-      "goals": 1,
-      "assists": 9,
-      "yellowCards": 0,
-      "redCards": 0
-    }
-  },
-  {
-    "id": 1,
-    "name": "Fahim Rahman",
-    "jerseyNumber": 5,
-    "position": "Centre-Back",
-    "positionShort": "CB",
-    "age": 20,
-    "height": 166,
-    "preferredFoot": "Right",
-    "zone": "Mohammadpur",
-    "team": "Mohammadpur Main Squad",
-    "photo": null,
-    "stats": {
-      "matches": 6,
-      "goals": 3,
-      "assists": 4,
-      "yellowCards": 2,
-      "redCards": 0
-    }
-  },
-  {
-    "id": 15,
-    "name": "Adnan Sheikh",
-    "jerseyNumber": 6,
-    "position": "Right Winger",
-    "positionShort": "RW",
-    "age": 20,
-    "height": 189,
-    "preferredFoot": "Left",
-    "zone": "Mohammadpur",
-    "team": "Mohammadpur Main Squad",
-    "photo": null,
-    "stats": {
-      "matches": 10,
-      "goals": 8,
-      "assists": 9,
-      "yellowCards": 3,
-      "redCards": 0
-    }
-  },
-  {
-    "id": 3,
-    "name": "Sajid Sheikh",
-    "jerseyNumber": 7,
-    "position": "Centre-Forward",
-    "positionShort": "CF",
-    "age": 20,
-    "height": 188,
-    "preferredFoot": "Left",
-    "zone": "Mohammadpur",
-    "team": "Mohammadpur Main Squad",
-    "photo": null,
-    "stats": {
-      "matches": 14,
-      "goals": 9,
-      "assists": 2,
-      "yellowCards": 5,
-      "redCards": 0
-    }
-  },
-  {
-    "id": 37,
-    "name": "Riyad Khan",
-    "jerseyNumber": 8,
-    "position": "Right Winger",
-    "positionShort": "RW",
-    "age": 24,
-    "height": 174,
-    "preferredFoot": "Right",
-    "zone": "Mohammadpur",
-    "team": "Mohammadpur Main Squad",
-    "photo": null,
-    "stats": {
-      "matches": 18,
-      "goals": 7,
-      "assists": 2,
-      "yellowCards": 1,
-      "redCards": 0
-    }
-  },
-  {
-    "id": 35,
-    "name": "Mehedi Sheikh",
-    "jerseyNumber": 9,
-    "position": "Defensive Midfield",
-    "positionShort": "DM",
-    "age": 18,
-    "height": 179,
-    "preferredFoot": "Left",
-    "zone": "Mohammadpur",
-    "team": "Mohammadpur Main Squad",
-    "photo": null,
-    "stats": {
-      "matches": 22,
-      "goals": 5,
-      "assists": 7,
-      "yellowCards": 3,
-      "redCards": 0
-    }
-  },
-  {
-    "id": 30,
-    "name": "Foysal Rahman",
-    "jerseyNumber": 10,
-    "position": "Centre-Forward",
-    "positionShort": "CF",
+    "positionShort": "RB",
     "age": 21,
-    "height": 175,
-    "preferredFoot": "Right",
-    "zone": "Mohammadpur",
-    "team": "Mohammadpur Main Squad",
-    "photo": null,
-    "stats": {
-      "matches": 12,
-      "goals": 9,
-      "assists": 4,
-      "yellowCards": 5,
-      "redCards": 0
-    }
-  },
-  {
-    "id": 23,
-    "name": "Rashed Sarkar",
-    "jerseyNumber": 11,
-    "position": "Centre-Forward",
-    "positionShort": "CF",
-    "age": 25,
-    "height": 186,
-    "preferredFoot": "Right",
-    "zone": "Mohammadpur",
-    "team": "Mohammadpur Main Squad",
-    "photo": null,
-    "stats": {
-      "matches": 13,
-      "goals": 18,
-      "assists": 3,
-      "yellowCards": 5,
-      "redCards": 0
-    }
-  },
-  {
-    "id": 22,
-    "name": "Habib Sarkar",
-    "jerseyNumber": 12,
-    "position": "Goalkeeper",
-    "positionShort": "GK",
-    "age": 18,
-    "height": 167,
-    "preferredFoot": "Left",
-    "zone": "Mohammadpur",
-    "team": "Mohammadpur Main Squad",
-    "photo": null,
-    "stats": {
-      "matches": 8,
-      "goals": 0,
-      "assists": 2,
-      "yellowCards": 2,
-      "redCards": 0,
-      "cleanSheets": 1
-    }
-  },
-  {
-    "id": 38,
-    "name": "Towhid Molla",
-    "jerseyNumber": 13,
-    "position": "Attacking Midfield",
-    "positionShort": "AM",
-    "age": 19,
-    "height": 173,
-    "preferredFoot": "Right",
-    "zone": "Mohammadpur",
-    "team": "Mohammadpur Main Squad",
-    "photo": null,
-    "stats": {
-      "matches": 20,
-      "goals": 5,
-      "assists": 10,
-      "yellowCards": 1,
-      "redCards": 0
-    }
-  },
-  {
-    "id": 19,
-    "name": "Tuhin Rahman",
-    "jerseyNumber": 14,
-    "position": "Centre-Back",
-    "positionShort": "CB",
-    "age": 28,
-    "height": 171,
-    "preferredFoot": "Right",
-    "zone": "Mohammadpur",
-    "team": "Mohammadpur Main Squad",
-    "photo": null,
-    "stats": {
-      "matches": 13,
-      "goals": 2,
-      "assists": 0,
-      "yellowCards": 2,
-      "redCards": 0
-    }
-  },
-  {
-    "id": 42,
-    "name": "Munna Rahman",
-    "jerseyNumber": 15,
-    "position": "Centre-Forward",
-    "positionShort": "CF",
-    "age": 29,
-    "height": 178,
-    "preferredFoot": "Both",
-    "zone": "Mohammadpur",
-    "team": "Mohammadpur Main Squad",
-    "photo": null,
-    "stats": {
-      "matches": 14,
-      "goals": 8,
-      "assists": 4,
-      "yellowCards": 3,
-      "redCards": 0
-    }
-  },
-  {
-    "id": 2,
-    "name": "Tamim Talukder",
-    "jerseyNumber": 16,
-    "position": "Central Midfield",
-    "positionShort": "CM",
-    "age": 27,
-    "height": 167,
-    "preferredFoot": "Right",
-    "zone": "Mohammadpur",
-    "team": "Mohammadpur Main Squad",
-    "photo": null,
-    "stats": {
-      "matches": 6,
-      "goals": 1,
-      "assists": 4,
-      "yellowCards": 3,
-      "redCards": 0
-    }
-  },
-  {
-    "id": 34,
-    "name": "Sourav Islam",
-    "jerseyNumber": 17,
-    "position": "Central Midfield",
-    "positionShort": "CM",
-    "age": 30,
-    "height": 183,
-    "preferredFoot": "Right",
-    "zone": "Mohammadpur",
-    "team": "Mohammadpur Main Squad",
-    "photo": null,
-    "stats": {
-      "matches": 12,
-      "goals": 2,
-      "assists": 5,
-      "yellowCards": 2,
-      "redCards": 0
-    }
-  },
-  {
-    "id": 24,
-    "name": "Foysal Sheikh",
-    "jerseyNumber": 18,
-    "position": "Central Midfield",
-    "positionShort": "CM",
-    "age": 23,
-    "height": 181,
-    "preferredFoot": "Right",
-    "zone": "Mohammadpur",
-    "team": "Mohammadpur Main Squad",
-    "photo": null,
-    "stats": {
-      "matches": 17,
-      "goals": 2,
-      "assists": 6,
-      "yellowCards": 1,
-      "redCards": 0
-    }
-  },
-  {
-    "id": 44,
-    "name": "Asif Islam",
-    "jerseyNumber": 19,
-    "position": "Centre-Forward",
-    "positionShort": "CF",
-    "age": 28,
-    "height": 179,
-    "preferredFoot": "Right",
-    "zone": "Mohammadpur",
-    "team": "Mohammadpur Main Squad",
-    "photo": null,
-    "stats": {
-      "matches": 10,
-      "goals": 18,
-      "assists": 2,
-      "yellowCards": 0,
-      "redCards": 0
-    }
-  },
-  {
-    "id": 7,
-    "name": "Sabuj Sheikh",
-    "jerseyNumber": 20,
-    "position": "Central Midfield",
-    "positionShort": "CM",
-    "age": 34,
-    "height": 170,
-    "preferredFoot": "Left",
-    "zone": "Mohammadpur",
-    "team": "Mohammadpur Main Squad",
-    "photo": null,
-    "stats": {
-      "matches": 11,
-      "goals": 3,
-      "assists": 6,
-      "yellowCards": 2,
-      "redCards": 0
-    }
-  },
-  {
-    "id": 43,
-    "name": "Foysal Islam",
-    "jerseyNumber": 21,
-    "position": "Centre-Back",
-    "positionShort": "CB",
-    "age": 33,
-    "height": 179,
-    "preferredFoot": "Both",
-    "zone": "Mohammadpur",
-    "team": "Mohammadpur Main Squad",
-    "photo": null,
-    "stats": {
-      "matches": 7,
-      "goals": 0,
-      "assists": 1,
-      "yellowCards": 2,
-      "redCards": 0
-    }
-  },
-  {
-    "id": 25,
-    "name": "Rafi Sheikh",
-    "jerseyNumber": 22,
-    "position": "Centre-Back",
-    "positionShort": "CB",
-    "age": 20,
+    "dateOfBirth": null,
     "height": 163,
+    "weight": null,
     "preferredFoot": "Right",
     "zone": "Mohammadpur",
     "team": "Mohammadpur Main Squad",
+    "status": "Active",
+    "joinedDate": null,
+    "previousTeam": null,
     "photo": null,
-    "stats": {
-      "matches": 17,
-      "goals": 0,
-      "assists": 3,
-      "yellowCards": 5,
-      "redCards": 0
-    }
-  },
-  {
-    "id": 40,
-    "name": "Rakin Talukder",
-    "jerseyNumber": 23,
-    "position": "Central Midfield",
-    "positionShort": "CM",
-    "age": 33,
-    "height": 185,
-    "preferredFoot": "Both",
-    "zone": "Mohammadpur",
-    "team": "Mohammadpur Main Squad",
-    "photo": null,
-    "stats": {
-      "matches": 7,
-      "goals": 4,
-      "assists": 2,
-      "yellowCards": 5,
-      "redCards": 0
-    }
-  },
-  {
-    "id": 36,
-    "name": "Fahim Molla",
-    "jerseyNumber": 24,
-    "position": "Centre-Back",
-    "positionShort": "CB",
-    "age": 17,
-    "height": 169,
-    "preferredFoot": "Left",
-    "zone": "Mohammadpur",
-    "team": "Mohammadpur Main Squad",
-    "photo": null,
-    "stats": {
-      "matches": 19,
-      "goals": 0,
-      "assists": 3,
-      "yellowCards": 3,
-      "redCards": 0
-    }
-  },
-  {
-    "id": 20,
-    "name": "Jisan Hossain",
-    "jerseyNumber": 25,
-    "position": "Centre-Back",
-    "positionShort": "CB",
-    "age": 31,
-    "height": 164,
-    "preferredFoot": "Right",
-    "zone": "Mohammadpur",
-    "team": "Mohammadpur Main Squad",
-    "photo": null,
-    "stats": {
-      "matches": 22,
-      "goals": 4,
-      "assists": 5,
-      "yellowCards": 1,
-      "redCards": 0
-    }
-  },
-  {
-    "id": 33,
-    "name": "Tuhin Islam",
-    "jerseyNumber": 26,
-    "position": "Attacking Midfield",
-    "positionShort": "AM",
-    "age": 19,
-    "height": 181,
-    "preferredFoot": "Right",
-    "zone": "Mohammadpur",
-    "team": "Mohammadpur Main Squad",
-    "photo": null,
-    "stats": {
-      "matches": 11,
-      "goals": 5,
-      "assists": 5,
-      "yellowCards": 0,
-      "redCards": 0
-    }
-  },
-  {
-    "id": 45,
-    "name": "Anisur Khan",
-    "jerseyNumber": 27,
-    "position": "Left-Back",
-    "positionShort": "LB",
-    "age": 18,
-    "height": 173,
-    "preferredFoot": "Left",
-    "zone": "Mohammadpur",
-    "team": "Mohammadpur Main Squad",
-    "photo": null,
-    "stats": {
+    "coverPhoto": null,
+    "contact": {
+      "phone": null,
+      "guardianContact": null,
+      "nid": null
+    },
+    "socialMedia": {
+      "facebook": null,
+      "instagram": null
+    },
+    "fitnessRating": null,
+    "trainingAttendance": null,
+    "disciplinaryNotes": null,
+    "awards": [],
+    "statsLifetime": {
       "matches": 6,
-      "goals": 0,
+      "goals": 4,
       "assists": 4,
-      "yellowCards": 4,
-      "redCards": 0
-    }
-  },
-  {
-    "id": 8,
-    "name": "Rayhan Chowdhury",
-    "jerseyNumber": 28,
-    "position": "Right Winger",
-    "positionShort": "RW",
-    "age": 21,
-    "height": 185,
-    "preferredFoot": "Left",
-    "zone": "Mohammadpur",
-    "team": "Mohammadpur Main Squad",
-    "photo": null,
-    "stats": {
-      "matches": 19,
-      "goals": 4,
-      "assists": 5,
       "yellowCards": 2,
       "redCards": 0
-    }
-  },
-  {
-    "id": 14,
-    "name": "Sourav Rahman",
-    "jerseyNumber": 29,
-    "position": "Central Midfield",
-    "positionShort": "CM",
-    "age": 20,
-    "height": 173,
-    "preferredFoot": "Right",
-    "zone": "Mohammadpur",
-    "team": "Mohammadpur Main Squad",
-    "photo": null,
-    "stats": {
-      "matches": 6,
-      "goals": 1,
-      "assists": 9,
-      "yellowCards": 2,
-      "redCards": 0
-    }
-  },
-  {
-    "id": 27,
-    "name": "Palash Islam",
-    "jerseyNumber": 30,
-    "position": "Left-Back",
-    "positionShort": "LB",
-    "age": 28,
-    "height": 180,
-    "preferredFoot": "Right",
-    "zone": "Mohammadpur",
-    "team": "Mohammadpur Main Squad",
-    "photo": null,
-    "stats": {
-      "matches": 14,
-      "goals": 0,
-      "assists": 3,
-      "yellowCards": 1,
-      "redCards": 1
-    }
-  },
-  {
-    "id": 39,
-    "name": "Bappy Ahmed",
-    "jerseyNumber": 31,
-    "position": "Central Midfield",
-    "positionShort": "CM",
-    "age": 28,
-    "height": 180,
-    "preferredFoot": "Left",
-    "zone": "Mohammadpur",
-    "team": "Mohammadpur Main Squad",
-    "photo": null,
-    "stats": {
-      "matches": 20,
-      "goals": 2,
-      "assists": 9,
-      "yellowCards": 0,
-      "redCards": 0
-    }
-  },
-  {
-    "id": 26,
-    "name": "Emon Sarkar",
-    "jerseyNumber": 32,
-    "position": "Goalkeeper",
-    "positionShort": "GK",
-    "age": 17,
-    "height": 189,
-    "preferredFoot": "Left",
-    "zone": "Mohammadpur",
-    "team": "Mohammadpur Main Squad",
-    "photo": null,
-    "stats": {
-      "matches": 20,
-      "goals": 0,
-      "assists": 0,
-      "yellowCards": 0,
-      "redCards": 0,
-      "cleanSheets": 3
-    }
+    },
+    "statsBySeason": [
+      {
+        "season": "2025",
+        "competition": "Mohammadpur Zone League",
+        "matches": 6,
+        "goals": 4,
+        "assists": 4,
+        "yellowCards": 2,
+        "redCards": 0
+      }
+    ],
+    "positions": [
+      "Right-Back"
+    ],
+    "positionsShort": [
+      "RB"
+    ],
+    "position": "Right-Back"
   },
   {
     "id": 46,
-    "name": "Arif Hossain",
-    "jerseyNumber": 33,
-    "position": "Defensive Midfield",
-    "positionShort": "DM",
-    "age": 19,
-    "height": 182,
-    "preferredFoot": "Both",
-    "zone": "Mohammadpur",
-    "team": "Mohammadpur Main Squad",
-    "photo": null,
-    "stats": {
-      "matches": 21,
-      "goals": 2,
-      "assists": 8,
-      "yellowCards": 2,
-      "redCards": 0
-    }
-  },
-  {
-    "id": 4,
-    "name": "Rasel Ahmed",
-    "jerseyNumber": 34,
-    "position": "Centre-Back",
+    "fullName": "Sohel Khan",
+    "nickname": null,
+    "jerseyNumber": 2,
     "positionShort": "CB",
-    "age": 21,
-    "height": 172,
+    "age": 19,
+    "dateOfBirth": null,
+    "height": 167,
+    "weight": null,
     "preferredFoot": "Right",
     "zone": "Mohammadpur",
     "team": "Mohammadpur Main Squad",
+    "status": "Active",
+    "joinedDate": null,
+    "previousTeam": null,
     "photo": null,
-    "stats": {
-      "matches": 20,
-      "goals": 1,
-      "assists": 2,
-      "yellowCards": 4,
+    "coverPhoto": null,
+    "contact": {
+      "phone": null,
+      "guardianContact": null,
+      "nid": null
+    },
+    "socialMedia": {
+      "facebook": null,
+      "instagram": null
+    },
+    "fitnessRating": null,
+    "trainingAttendance": null,
+    "disciplinaryNotes": null,
+    "awards": [],
+    "statsLifetime": {
+      "matches": 13,
+      "goals": 4,
+      "assists": 0,
+      "yellowCards": 0,
       "redCards": 0
-    }
+    },
+    "statsBySeason": [
+      {
+        "season": "2025",
+        "competition": "Mohammadpur Zone League",
+        "matches": 13,
+        "goals": 4,
+        "assists": 0,
+        "yellowCards": 0,
+        "redCards": 0
+      }
+    ],
+    "positions": [
+      "Centre-Back"
+    ],
+    "positionsShort": [
+      "CB"
+    ],
+    "position": "Centre-Back"
+  },
+  {
+    "id": 33,
+    "fullName": "Rubel Rahman",
+    "nickname": null,
+    "jerseyNumber": 3,
+    "positionShort": "CM",
+    "age": 28,
+    "dateOfBirth": null,
+    "height": 184,
+    "weight": null,
+    "preferredFoot": "Right",
+    "zone": "Mohammadpur",
+    "team": "Mohammadpur Main Squad",
+    "status": "Active",
+    "joinedDate": null,
+    "previousTeam": null,
+    "photo": null,
+    "coverPhoto": null,
+    "contact": {
+      "phone": null,
+      "guardianContact": null,
+      "nid": null
+    },
+    "socialMedia": {
+      "facebook": null,
+      "instagram": null
+    },
+    "fitnessRating": null,
+    "trainingAttendance": null,
+    "disciplinaryNotes": null,
+    "awards": [],
+    "statsLifetime": {
+      "matches": 20,
+      "goals": 5,
+      "assists": 3,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    "statsBySeason": [
+      {
+        "season": "2025",
+        "competition": "Mohammadpur Zone League",
+        "matches": 20,
+        "goals": 5,
+        "assists": 3,
+        "yellowCards": 0,
+        "redCards": 0
+      }
+    ],
+    "positions": [
+      "Central Midfield",
+      "Attacking Midfield",
+      "Defensive Midfield"
+    ],
+    "positionsShort": [
+      "CM",
+      "AM",
+      "DM"
+    ],
+    "position": "Central Midfield"
+  },
+  {
+    "id": 22,
+    "fullName": "Anisur Ahmed",
+    "nickname": null,
+    "jerseyNumber": 4,
+    "positionShort": "RW",
+    "age": 23,
+    "dateOfBirth": null,
+    "height": 181,
+    "weight": null,
+    "preferredFoot": "Left",
+    "zone": "Mohammadpur",
+    "team": "Mohammadpur Main Squad",
+    "status": "Active",
+    "joinedDate": null,
+    "previousTeam": null,
+    "photo": null,
+    "coverPhoto": null,
+    "contact": {
+      "phone": null,
+      "guardianContact": null,
+      "nid": null
+    },
+    "socialMedia": {
+      "facebook": null,
+      "instagram": null
+    },
+    "fitnessRating": null,
+    "trainingAttendance": null,
+    "disciplinaryNotes": null,
+    "awards": [],
+    "statsLifetime": {
+      "matches": 20,
+      "goals": 11,
+      "assists": 2,
+      "yellowCards": 0,
+      "redCards": 1
+    },
+    "statsBySeason": [
+      {
+        "season": "2025",
+        "competition": "Mohammadpur Zone League",
+        "matches": 20,
+        "goals": 11,
+        "assists": 2,
+        "yellowCards": 0,
+        "redCards": 1
+      }
+    ],
+    "positions": [
+      "Right Winger"
+    ],
+    "positionsShort": [
+      "RW"
+    ],
+    "position": "Right Winger"
   },
   {
     "id": 18,
-    "name": "Hasan Rahman",
-    "jerseyNumber": 35,
-    "position": "Defensive Midfield",
-    "positionShort": "DM",
-    "age": 34,
-    "height": 165,
+    "fullName": "Zubayer Chowdhury",
+    "nickname": null,
+    "jerseyNumber": 5,
+    "positionShort": "CF",
+    "age": 25,
+    "dateOfBirth": null,
+    "height": 166,
+    "weight": null,
     "preferredFoot": "Right",
     "zone": "Mohammadpur",
     "team": "Mohammadpur Main Squad",
+    "status": "Active",
+    "joinedDate": null,
+    "previousTeam": null,
     "photo": null,
-    "stats": {
-      "matches": 10,
-      "goals": 1,
-      "assists": 4,
-      "yellowCards": 3,
+    "coverPhoto": null,
+    "contact": {
+      "phone": null,
+      "guardianContact": null,
+      "nid": null
+    },
+    "socialMedia": {
+      "facebook": null,
+      "instagram": null
+    },
+    "fitnessRating": null,
+    "trainingAttendance": null,
+    "disciplinaryNotes": null,
+    "awards": [],
+    "statsLifetime": {
+      "matches": 9,
+      "goals": 15,
+      "assists": 7,
+      "yellowCards": 0,
       "redCards": 0
-    }
+    },
+    "statsBySeason": [
+      {
+        "season": "2025",
+        "competition": "Mohammadpur Zone League",
+        "matches": 9,
+        "goals": 15,
+        "assists": 7,
+        "yellowCards": 0,
+        "redCards": 0
+      }
+    ],
+    "positions": [
+      "Centre-Forward",
+      "Attacking Midfield"
+    ],
+    "positionsShort": [
+      "CF",
+      "AM"
+    ],
+    "position": "Centre-Forward"
   },
   {
-    "id": 49,
-    "name": "Sabuj Chowdhury",
-    "jerseyNumber": 36,
-    "position": "Right-Back",
-    "positionShort": "RB",
+    "id": 23,
+    "fullName": "Fahim Molla",
+    "nickname": null,
+    "jerseyNumber": 6,
+    "positionShort": "CB",
     "age": 26,
-    "height": 187,
-    "preferredFoot": "Right",
+    "dateOfBirth": null,
+    "height": 171,
+    "weight": null,
+    "preferredFoot": "Both",
     "zone": "Mohammadpur",
     "team": "Mohammadpur Main Squad",
+    "status": "Active",
+    "joinedDate": null,
+    "previousTeam": null,
     "photo": null,
-    "stats": {
-      "matches": 18,
-      "goals": 2,
-      "assists": 4,
-      "yellowCards": 1,
+    "coverPhoto": null,
+    "contact": {
+      "phone": null,
+      "guardianContact": null,
+      "nid": null
+    },
+    "socialMedia": {
+      "facebook": null,
+      "instagram": null
+    },
+    "fitnessRating": null,
+    "trainingAttendance": null,
+    "disciplinaryNotes": null,
+    "awards": [],
+    "statsLifetime": {
+      "matches": 10,
+      "goals": 4,
+      "assists": 1,
+      "yellowCards": 2,
       "redCards": 0
-    }
+    },
+    "statsBySeason": [
+      {
+        "season": "2025",
+        "competition": "Mohammadpur Zone League",
+        "matches": 10,
+        "goals": 4,
+        "assists": 1,
+        "yellowCards": 2,
+        "redCards": 0
+      }
+    ],
+    "positions": [
+      "Centre-Back"
+    ],
+    "positionsShort": [
+      "CB"
+    ],
+    "position": "Centre-Back"
   },
   {
-    "id": 48,
-    "name": "Anisur Talukder",
-    "jerseyNumber": 37,
-    "position": "Defensive Midfield",
-    "positionShort": "DM",
-    "age": 30,
-    "height": 169,
-    "preferredFoot": "Right",
+    "id": 39,
+    "fullName": "Zubayer Ahmed",
+    "nickname": null,
+    "jerseyNumber": 7,
+    "positionShort": "CM",
+    "age": 18,
+    "dateOfBirth": null,
+    "height": 165,
+    "weight": null,
+    "preferredFoot": "Both",
     "zone": "Mohammadpur",
     "team": "Mohammadpur Main Squad",
+    "status": "Active",
+    "joinedDate": null,
+    "previousTeam": null,
     "photo": null,
-    "stats": {
-      "matches": 14,
-      "goals": 6,
+    "coverPhoto": null,
+    "contact": {
+      "phone": null,
+      "guardianContact": null,
+      "nid": null
+    },
+    "socialMedia": {
+      "facebook": null,
+      "instagram": null
+    },
+    "fitnessRating": null,
+    "trainingAttendance": null,
+    "disciplinaryNotes": null,
+    "awards": [],
+    "statsLifetime": {
+      "matches": 7,
+      "goals": 3,
+      "assists": 2,
+      "yellowCards": 4,
+      "redCards": 0
+    },
+    "statsBySeason": [
+      {
+        "season": "2025",
+        "competition": "Mohammadpur Zone League",
+        "matches": 7,
+        "goals": 3,
+        "assists": 2,
+        "yellowCards": 4,
+        "redCards": 0
+      }
+    ],
+    "positions": [
+      "Central Midfield",
+      "Defensive Midfield"
+    ],
+    "positionsShort": [
+      "CM",
+      "DM"
+    ],
+    "position": "Central Midfield"
+  },
+  {
+    "id": 5,
+    "fullName": "Rakin Talukder",
+    "nickname": null,
+    "jerseyNumber": 8,
+    "positionShort": "CM",
+    "age": 19,
+    "dateOfBirth": null,
+    "height": 188,
+    "weight": null,
+    "preferredFoot": "Both",
+    "zone": "Mohammadpur",
+    "team": "Mohammadpur Main Squad",
+    "status": "Active",
+    "joinedDate": null,
+    "previousTeam": null,
+    "photo": null,
+    "coverPhoto": null,
+    "contact": {
+      "phone": null,
+      "guardianContact": null,
+      "nid": null
+    },
+    "socialMedia": {
+      "facebook": null,
+      "instagram": null
+    },
+    "fitnessRating": null,
+    "trainingAttendance": null,
+    "disciplinaryNotes": null,
+    "awards": [],
+    "statsLifetime": {
+      "matches": 13,
+      "goals": 5,
       "assists": 2,
       "yellowCards": 3,
       "redCards": 0
-    }
+    },
+    "statsBySeason": [
+      {
+        "season": "2025",
+        "competition": "Mohammadpur Zone League",
+        "matches": 13,
+        "goals": 5,
+        "assists": 2,
+        "yellowCards": 3,
+        "redCards": 0
+      }
+    ],
+    "positions": [
+      "Central Midfield",
+      "Attacking Midfield",
+      "Defensive Midfield"
+    ],
+    "positionsShort": [
+      "CM",
+      "AM",
+      "DM"
+    ],
+    "position": "Central Midfield"
   },
   {
-    "id": 10,
-    "name": "Bappy Sheikh",
-    "jerseyNumber": 38,
-    "position": "Right-Back",
-    "positionShort": "RB",
-    "age": 17,
-    "height": 191,
-    "preferredFoot": "Both",
-    "zone": "Mohammadpur",
-    "team": "Mohammadpur Main Squad",
-    "photo": null,
-    "stats": {
-      "matches": 22,
-      "goals": 3,
-      "assists": 4,
-      "yellowCards": 5,
-      "redCards": 0
-    }
-  },
-  {
-    "id": 6,
-    "name": "Tuhin Sarkar",
-    "jerseyNumber": 39,
-    "position": "Centre-Back",
+    "id": 3,
+    "fullName": "Towhid Chowdhury",
+    "nickname": null,
+    "jerseyNumber": 9,
     "positionShort": "CB",
-    "age": 22,
-    "height": 171,
-    "preferredFoot": "Left",
-    "zone": "Mohammadpur",
-    "team": "Mohammadpur Main Squad",
-    "photo": null,
-    "stats": {
-      "matches": 19,
-      "goals": 1,
-      "assists": 0,
-      "yellowCards": 3,
-      "redCards": 0
-    }
-  },
-  {
-    "id": 28,
-    "name": "Antor Khan",
-    "jerseyNumber": 40,
-    "position": "Central Midfield",
-    "positionShort": "CM",
-    "age": 17,
-    "height": 176,
+    "age": 23,
+    "dateOfBirth": null,
+    "height": 173,
+    "weight": null,
     "preferredFoot": "Right",
     "zone": "Mohammadpur",
     "team": "Mohammadpur Main Squad",
+    "status": "Active",
+    "joinedDate": null,
+    "previousTeam": null,
     "photo": null,
-    "stats": {
-      "matches": 20,
-      "goals": 3,
-      "assists": 8,
-      "yellowCards": 2,
-      "redCards": 0
-    }
-  },
-  {
-    "id": 31,
-    "name": "Hasan Islam",
-    "jerseyNumber": 41,
-    "position": "Centre-Back",
-    "positionShort": "CB",
-    "age": 25,
-    "height": 190,
-    "preferredFoot": "Right",
-    "zone": "Mohammadpur",
-    "team": "Mohammadpur Main Squad",
-    "photo": null,
-    "stats": {
-      "matches": 7,
-      "goals": 1,
-      "assists": 4,
-      "yellowCards": 1,
-      "redCards": 0
-    }
-  },
-  {
-    "id": 50,
-    "name": "Iqbal Khan",
-    "jerseyNumber": 42,
-    "position": "Centre-Forward",
-    "positionShort": "CF",
-    "age": 19,
-    "height": 180,
-    "preferredFoot": "Right",
-    "zone": "Mohammadpur",
-    "team": "Mohammadpur Main Squad",
-    "photo": null,
-    "stats": {
-      "matches": 6,
-      "goals": 12,
-      "assists": 4,
-      "yellowCards": 4,
-      "redCards": 0
-    }
-  },
-  {
-    "id": 29,
-    "name": "Mehedi Hossain",
-    "jerseyNumber": 43,
-    "position": "Goalkeeper",
-    "positionShort": "GK",
-    "age": 31,
-    "height": 191,
-    "preferredFoot": "Both",
-    "zone": "Mohammadpur",
-    "team": "Mohammadpur Main Squad",
-    "photo": null,
-    "stats": {
-      "matches": 8,
+    "coverPhoto": null,
+    "contact": {
+      "phone": null,
+      "guardianContact": null,
+      "nid": null
+    },
+    "socialMedia": {
+      "facebook": null,
+      "instagram": null
+    },
+    "fitnessRating": null,
+    "trainingAttendance": null,
+    "disciplinaryNotes": null,
+    "awards": [],
+    "statsLifetime": {
+      "matches": 18,
       "goals": 0,
       "assists": 0,
-      "yellowCards": 2,
-      "redCards": 0,
-      "cleanSheets": 1
-    }
-  },
-  {
-    "id": 32,
-    "name": "Rony Islam",
-    "jerseyNumber": 44,
-    "position": "Attacking Midfield",
-    "positionShort": "AM",
-    "age": 26,
-    "height": 163,
-    "preferredFoot": "Right",
-    "zone": "Mohammadpur",
-    "team": "Mohammadpur Main Squad",
-    "photo": null,
-    "stats": {
-      "matches": 16,
-      "goals": 7,
-      "assists": 3,
       "yellowCards": 4,
       "redCards": 0
-    }
+    },
+    "statsBySeason": [
+      {
+        "season": "2025",
+        "competition": "Mohammadpur Zone League",
+        "matches": 18,
+        "goals": 0,
+        "assists": 0,
+        "yellowCards": 4,
+        "redCards": 0
+      }
+    ],
+    "positions": [
+      "Centre-Back"
+    ],
+    "positionsShort": [
+      "CB"
+    ],
+    "position": "Centre-Back"
   },
   {
     "id": 17,
-    "name": "Sajid Molla",
-    "jerseyNumber": 45,
-    "position": "Centre-Back",
-    "positionShort": "CB",
-    "age": 25,
-    "height": 189,
+    "fullName": "Anik Molla",
+    "nickname": null,
+    "jerseyNumber": 10,
+    "positionShort": "AM",
+    "age": 29,
+    "dateOfBirth": null,
+    "height": 184,
+    "weight": null,
     "preferredFoot": "Right",
     "zone": "Mohammadpur",
     "team": "Mohammadpur Main Squad",
+    "status": "Active",
+    "joinedDate": null,
+    "previousTeam": null,
     "photo": null,
-    "stats": {
-      "matches": 18,
-      "goals": 0,
-      "assists": 3,
-      "yellowCards": 0,
+    "coverPhoto": null,
+    "contact": {
+      "phone": null,
+      "guardianContact": null,
+      "nid": null
+    },
+    "socialMedia": {
+      "facebook": null,
+      "instagram": null
+    },
+    "fitnessRating": null,
+    "trainingAttendance": null,
+    "disciplinaryNotes": null,
+    "awards": [],
+    "statsLifetime": {
+      "matches": 16,
+      "goals": 6,
+      "assists": 6,
+      "yellowCards": 3,
       "redCards": 0
-    }
+    },
+    "statsBySeason": [
+      {
+        "season": "2025",
+        "competition": "Mohammadpur Zone League",
+        "matches": 16,
+        "goals": 6,
+        "assists": 6,
+        "yellowCards": 3,
+        "redCards": 0
+      }
+    ],
+    "positions": [
+      "Attacking Midfield",
+      "Left Winger",
+      "Central Midfield"
+    ],
+    "positionsShort": [
+      "AM",
+      "LW",
+      "CM"
+    ],
+    "position": "Attacking Midfield"
   },
   {
-    "id": 11,
-    "name": "Mehedi Rahman",
-    "jerseyNumber": 46,
-    "position": "Left-Back",
-    "positionShort": "LB",
-    "age": 27,
-    "height": 184,
+    "id": 41,
+    "fullName": "Rasel Chowdhury",
+    "nickname": null,
+    "jerseyNumber": 11,
+    "positionShort": "CB",
+    "age": 30,
+    "dateOfBirth": null,
+    "height": 190,
+    "weight": null,
+    "preferredFoot": "Right",
+    "zone": "Mohammadpur",
+    "team": "Mohammadpur Main Squad",
+    "status": "Active",
+    "joinedDate": null,
+    "previousTeam": null,
+    "photo": null,
+    "coverPhoto": null,
+    "contact": {
+      "phone": null,
+      "guardianContact": null,
+      "nid": null
+    },
+    "socialMedia": {
+      "facebook": null,
+      "instagram": null
+    },
+    "fitnessRating": null,
+    "trainingAttendance": null,
+    "disciplinaryNotes": null,
+    "awards": [],
+    "statsLifetime": {
+      "matches": 17,
+      "goals": 3,
+      "assists": 2,
+      "yellowCards": 3,
+      "redCards": 0
+    },
+    "statsBySeason": [
+      {
+        "season": "2025",
+        "competition": "Mohammadpur Zone League",
+        "matches": 17,
+        "goals": 3,
+        "assists": 2,
+        "yellowCards": 3,
+        "redCards": 0
+      }
+    ],
+    "positions": [
+      "Centre-Back"
+    ],
+    "positionsShort": [
+      "CB"
+    ],
+    "position": "Centre-Back"
+  },
+  {
+    "id": 45,
+    "fullName": "Asif Hossain",
+    "nickname": null,
+    "jerseyNumber": 12,
+    "positionShort": "CM",
+    "age": 22,
+    "dateOfBirth": null,
+    "height": 170,
+    "weight": null,
+    "preferredFoot": "Right",
+    "zone": "Mohammadpur",
+    "team": "Mohammadpur Main Squad",
+    "status": "Active",
+    "joinedDate": null,
+    "previousTeam": null,
+    "photo": null,
+    "coverPhoto": null,
+    "contact": {
+      "phone": null,
+      "guardianContact": null,
+      "nid": null
+    },
+    "socialMedia": {
+      "facebook": null,
+      "instagram": null
+    },
+    "fitnessRating": null,
+    "trainingAttendance": null,
+    "disciplinaryNotes": null,
+    "awards": [],
+    "statsLifetime": {
+      "matches": 9,
+      "goals": 5,
+      "assists": 4,
+      "yellowCards": 5,
+      "redCards": 0
+    },
+    "statsBySeason": [
+      {
+        "season": "2025",
+        "competition": "Mohammadpur Zone League",
+        "matches": 9,
+        "goals": 5,
+        "assists": 4,
+        "yellowCards": 5,
+        "redCards": 0
+      }
+    ],
+    "positions": [
+      "Central Midfield"
+    ],
+    "positionsShort": [
+      "CM"
+    ],
+    "position": "Central Midfield"
+  },
+  {
+    "id": 9,
+    "fullName": "Shuvo Talukder",
+    "nickname": null,
+    "jerseyNumber": 13,
+    "positionShort": "CB",
+    "age": 32,
+    "dateOfBirth": null,
+    "height": 189,
+    "weight": null,
     "preferredFoot": "Left",
     "zone": "Mohammadpur",
     "team": "Mohammadpur Main Squad",
+    "status": "Active",
+    "joinedDate": null,
+    "previousTeam": null,
     "photo": null,
-    "stats": {
-      "matches": 7,
-      "goals": 4,
+    "coverPhoto": null,
+    "contact": {
+      "phone": null,
+      "guardianContact": null,
+      "nid": null
+    },
+    "socialMedia": {
+      "facebook": null,
+      "instagram": null
+    },
+    "fitnessRating": null,
+    "trainingAttendance": null,
+    "disciplinaryNotes": null,
+    "awards": [],
+    "statsLifetime": {
+      "matches": 14,
+      "goals": 1,
+      "assists": 4,
+      "yellowCards": 4,
+      "redCards": 0
+    },
+    "statsBySeason": [
+      {
+        "season": "2025",
+        "competition": "Mohammadpur Zone League",
+        "matches": 14,
+        "goals": 1,
+        "assists": 4,
+        "yellowCards": 4,
+        "redCards": 0
+      }
+    ],
+    "positions": [
+      "Centre-Back"
+    ],
+    "positionsShort": [
+      "CB"
+    ],
+    "position": "Centre-Back"
+  },
+  {
+    "id": 19,
+    "fullName": "Rafi Hossain",
+    "nickname": null,
+    "jerseyNumber": 14,
+    "positionShort": "GK",
+    "age": 31,
+    "dateOfBirth": null,
+    "height": 177,
+    "weight": null,
+    "preferredFoot": "Left",
+    "zone": "Mohammadpur",
+    "team": "Mohammadpur Main Squad",
+    "status": "Active",
+    "joinedDate": null,
+    "previousTeam": null,
+    "photo": null,
+    "coverPhoto": null,
+    "contact": {
+      "phone": null,
+      "guardianContact": null,
+      "nid": null
+    },
+    "socialMedia": {
+      "facebook": null,
+      "instagram": null
+    },
+    "fitnessRating": null,
+    "trainingAttendance": null,
+    "disciplinaryNotes": null,
+    "awards": [],
+    "statsLifetime": {
+      "matches": 14,
+      "goals": 0,
       "assists": 1,
       "yellowCards": 3,
       "redCards": 0
-    }
+    },
+    "statsBySeason": [
+      {
+        "season": "2025",
+        "competition": "Mohammadpur Zone League",
+        "matches": 14,
+        "goals": 0,
+        "assists": 1,
+        "yellowCards": 3,
+        "redCards": 0
+      }
+    ],
+    "positions": [
+      "Goalkeeper"
+    ],
+    "positionsShort": [
+      "GK"
+    ],
+    "position": "Goalkeeper"
+  },
+  {
+    "id": 37,
+    "fullName": "Rifat Chowdhury",
+    "nickname": null,
+    "jerseyNumber": 15,
+    "positionShort": "CB",
+    "age": 25,
+    "dateOfBirth": null,
+    "height": 169,
+    "weight": null,
+    "preferredFoot": "Left",
+    "zone": "Mohammadpur",
+    "team": "Mohammadpur Main Squad",
+    "status": "Active",
+    "joinedDate": null,
+    "previousTeam": null,
+    "photo": null,
+    "coverPhoto": null,
+    "contact": {
+      "phone": null,
+      "guardianContact": null,
+      "nid": null
+    },
+    "socialMedia": {
+      "facebook": null,
+      "instagram": null
+    },
+    "fitnessRating": null,
+    "trainingAttendance": null,
+    "disciplinaryNotes": null,
+    "awards": [],
+    "statsLifetime": {
+      "matches": 6,
+      "goals": 4,
+      "assists": 5,
+      "yellowCards": 5,
+      "redCards": 1
+    },
+    "statsBySeason": [
+      {
+        "season": "2025",
+        "competition": "Mohammadpur Zone League",
+        "matches": 6,
+        "goals": 4,
+        "assists": 5,
+        "yellowCards": 5,
+        "redCards": 1
+      }
+    ],
+    "positions": [
+      "Centre-Back"
+    ],
+    "positionsShort": [
+      "CB"
+    ],
+    "position": "Centre-Back"
+  },
+  {
+    "id": 50,
+    "fullName": "Habib Hossain",
+    "nickname": null,
+    "jerseyNumber": 16,
+    "positionShort": "CM",
+    "age": 29,
+    "dateOfBirth": null,
+    "height": 176,
+    "weight": null,
+    "preferredFoot": "Right",
+    "zone": "Mohammadpur",
+    "team": "Mohammadpur Main Squad",
+    "status": "Active",
+    "joinedDate": null,
+    "previousTeam": null,
+    "photo": null,
+    "coverPhoto": null,
+    "contact": {
+      "phone": null,
+      "guardianContact": null,
+      "nid": null
+    },
+    "socialMedia": {
+      "facebook": null,
+      "instagram": null
+    },
+    "fitnessRating": null,
+    "trainingAttendance": null,
+    "disciplinaryNotes": null,
+    "awards": [],
+    "statsLifetime": {
+      "matches": 8,
+      "goals": 2,
+      "assists": 5,
+      "yellowCards": 4,
+      "redCards": 0
+    },
+    "statsBySeason": [
+      {
+        "season": "2025",
+        "competition": "Mohammadpur Zone League",
+        "matches": 8,
+        "goals": 2,
+        "assists": 5,
+        "yellowCards": 4,
+        "redCards": 0
+      }
+    ],
+    "positions": [
+      "Central Midfield",
+      "Defensive Midfield",
+      "Attacking Midfield"
+    ],
+    "positionsShort": [
+      "CM",
+      "DM",
+      "AM"
+    ],
+    "position": "Central Midfield"
+  },
+  {
+    "id": 13,
+    "fullName": "Imran Khan",
+    "nickname": null,
+    "jerseyNumber": 17,
+    "positionShort": "CF",
+    "age": 17,
+    "dateOfBirth": null,
+    "height": 187,
+    "weight": null,
+    "preferredFoot": "Right",
+    "zone": "Mohammadpur",
+    "team": "Mohammadpur Main Squad",
+    "status": "Active",
+    "joinedDate": null,
+    "previousTeam": null,
+    "photo": null,
+    "coverPhoto": null,
+    "contact": {
+      "phone": null,
+      "guardianContact": null,
+      "nid": null
+    },
+    "socialMedia": {
+      "facebook": null,
+      "instagram": null
+    },
+    "fitnessRating": null,
+    "trainingAttendance": null,
+    "disciplinaryNotes": null,
+    "awards": [],
+    "statsLifetime": {
+      "matches": 9,
+      "goals": 8,
+      "assists": 4,
+      "yellowCards": 4,
+      "redCards": 0
+    },
+    "statsBySeason": [
+      {
+        "season": "2025",
+        "competition": "Mohammadpur Zone League",
+        "matches": 9,
+        "goals": 8,
+        "assists": 4,
+        "yellowCards": 4,
+        "redCards": 0
+      }
+    ],
+    "positions": [
+      "Centre-Forward",
+      "Attacking Midfield"
+    ],
+    "positionsShort": [
+      "CF",
+      "AM"
+    ],
+    "position": "Centre-Forward"
+  },
+  {
+    "id": 40,
+    "fullName": "Habib Sheikh",
+    "nickname": null,
+    "jerseyNumber": 18,
+    "positionShort": "AM",
+    "age": 31,
+    "dateOfBirth": null,
+    "height": 174,
+    "weight": null,
+    "preferredFoot": "Right",
+    "zone": "Mohammadpur",
+    "team": "Mohammadpur Main Squad",
+    "status": "Active",
+    "joinedDate": null,
+    "previousTeam": null,
+    "photo": null,
+    "coverPhoto": null,
+    "contact": {
+      "phone": null,
+      "guardianContact": null,
+      "nid": null
+    },
+    "socialMedia": {
+      "facebook": null,
+      "instagram": null
+    },
+    "fitnessRating": null,
+    "trainingAttendance": null,
+    "disciplinaryNotes": null,
+    "awards": [],
+    "statsLifetime": {
+      "matches": 12,
+      "goals": 10,
+      "assists": 5,
+      "yellowCards": 4,
+      "redCards": 0
+    },
+    "statsBySeason": [
+      {
+        "season": "2025",
+        "competition": "Mohammadpur Zone League",
+        "matches": 12,
+        "goals": 10,
+        "assists": 5,
+        "yellowCards": 4,
+        "redCards": 0
+      }
+    ],
+    "positions": [
+      "Attacking Midfield",
+      "Central Midfield"
+    ],
+    "positionsShort": [
+      "AM",
+      "CM"
+    ],
+    "position": "Attacking Midfield"
+  },
+  {
+    "id": 16,
+    "fullName": "Anisur Rahman",
+    "nickname": null,
+    "jerseyNumber": 19,
+    "positionShort": "LW",
+    "age": 23,
+    "dateOfBirth": null,
+    "height": 190,
+    "weight": null,
+    "preferredFoot": "Left",
+    "zone": "Mohammadpur",
+    "team": "Mohammadpur Main Squad",
+    "status": "Active",
+    "joinedDate": null,
+    "previousTeam": null,
+    "photo": null,
+    "coverPhoto": null,
+    "contact": {
+      "phone": null,
+      "guardianContact": null,
+      "nid": null
+    },
+    "socialMedia": {
+      "facebook": null,
+      "instagram": null
+    },
+    "fitnessRating": null,
+    "trainingAttendance": null,
+    "disciplinaryNotes": null,
+    "awards": [],
+    "statsLifetime": {
+      "matches": 7,
+      "goals": 11,
+      "assists": 4,
+      "yellowCards": 4,
+      "redCards": 0
+    },
+    "statsBySeason": [
+      {
+        "season": "2025",
+        "competition": "Mohammadpur Zone League",
+        "matches": 7,
+        "goals": 11,
+        "assists": 4,
+        "yellowCards": 4,
+        "redCards": 0
+      }
+    ],
+    "positions": [
+      "Left Winger"
+    ],
+    "positionsShort": [
+      "LW"
+    ],
+    "position": "Left Winger"
+  },
+  {
+    "id": 28,
+    "fullName": "Adnan Hossain",
+    "nickname": null,
+    "jerseyNumber": 20,
+    "positionShort": "RB",
+    "age": 32,
+    "dateOfBirth": null,
+    "height": 189,
+    "weight": null,
+    "preferredFoot": "Right",
+    "zone": "Mohammadpur",
+    "team": "Mohammadpur Main Squad",
+    "status": "Active",
+    "joinedDate": null,
+    "previousTeam": null,
+    "photo": null,
+    "coverPhoto": null,
+    "contact": {
+      "phone": null,
+      "guardianContact": null,
+      "nid": null
+    },
+    "socialMedia": {
+      "facebook": null,
+      "instagram": null
+    },
+    "fitnessRating": null,
+    "trainingAttendance": null,
+    "disciplinaryNotes": null,
+    "awards": [],
+    "statsLifetime": {
+      "matches": 21,
+      "goals": 2,
+      "assists": 2,
+      "yellowCards": 5,
+      "redCards": 0
+    },
+    "statsBySeason": [
+      {
+        "season": "2025",
+        "competition": "Mohammadpur Zone League",
+        "matches": 21,
+        "goals": 2,
+        "assists": 2,
+        "yellowCards": 5,
+        "redCards": 0
+      }
+    ],
+    "positions": [
+      "Right-Back",
+      "Centre-Back"
+    ],
+    "positionsShort": [
+      "RB",
+      "CB"
+    ],
+    "position": "Right-Back"
+  },
+  {
+    "id": 6,
+    "fullName": "Hasan Khan",
+    "nickname": null,
+    "jerseyNumber": 21,
+    "positionShort": "RB",
+    "age": 34,
+    "dateOfBirth": null,
+    "height": 164,
+    "weight": null,
+    "preferredFoot": "Left",
+    "zone": "Mohammadpur",
+    "team": "Mohammadpur Main Squad",
+    "status": "Active",
+    "joinedDate": null,
+    "previousTeam": null,
+    "photo": null,
+    "coverPhoto": null,
+    "contact": {
+      "phone": null,
+      "guardianContact": null,
+      "nid": null
+    },
+    "socialMedia": {
+      "facebook": null,
+      "instagram": null
+    },
+    "fitnessRating": null,
+    "trainingAttendance": null,
+    "disciplinaryNotes": null,
+    "awards": [],
+    "statsLifetime": {
+      "matches": 8,
+      "goals": 4,
+      "assists": 3,
+      "yellowCards": 1,
+      "redCards": 0
+    },
+    "statsBySeason": [
+      {
+        "season": "2025",
+        "competition": "Mohammadpur Zone League",
+        "matches": 8,
+        "goals": 4,
+        "assists": 3,
+        "yellowCards": 1,
+        "redCards": 0
+      }
+    ],
+    "positions": [
+      "Right-Back"
+    ],
+    "positionsShort": [
+      "RB"
+    ],
+    "position": "Right-Back"
+  },
+  {
+    "id": 42,
+    "fullName": "Hasan Talukder",
+    "nickname": null,
+    "jerseyNumber": 22,
+    "positionShort": "CB",
+    "age": 17,
+    "dateOfBirth": null,
+    "height": 179,
+    "weight": null,
+    "preferredFoot": "Both",
+    "zone": "Mohammadpur",
+    "team": "Mohammadpur Main Squad",
+    "status": "Active",
+    "joinedDate": null,
+    "previousTeam": null,
+    "photo": null,
+    "coverPhoto": null,
+    "contact": {
+      "phone": null,
+      "guardianContact": null,
+      "nid": null
+    },
+    "socialMedia": {
+      "facebook": null,
+      "instagram": null
+    },
+    "fitnessRating": null,
+    "trainingAttendance": null,
+    "disciplinaryNotes": null,
+    "awards": [],
+    "statsLifetime": {
+      "matches": 9,
+      "goals": 2,
+      "assists": 3,
+      "yellowCards": 4,
+      "redCards": 0
+    },
+    "statsBySeason": [
+      {
+        "season": "2025",
+        "competition": "Mohammadpur Zone League",
+        "matches": 9,
+        "goals": 2,
+        "assists": 3,
+        "yellowCards": 4,
+        "redCards": 0
+      }
+    ],
+    "positions": [
+      "Centre-Back"
+    ],
+    "positionsShort": [
+      "CB"
+    ],
+    "position": "Centre-Back"
+  },
+  {
+    "id": 36,
+    "fullName": "Foysal Rahman",
+    "nickname": null,
+    "jerseyNumber": 23,
+    "positionShort": "CF",
+    "age": 28,
+    "dateOfBirth": null,
+    "height": 188,
+    "weight": null,
+    "preferredFoot": "Right",
+    "zone": "Mohammadpur",
+    "team": "Mohammadpur Main Squad",
+    "status": "Active",
+    "joinedDate": null,
+    "previousTeam": null,
+    "photo": null,
+    "coverPhoto": null,
+    "contact": {
+      "phone": null,
+      "guardianContact": null,
+      "nid": null
+    },
+    "socialMedia": {
+      "facebook": null,
+      "instagram": null
+    },
+    "fitnessRating": null,
+    "trainingAttendance": null,
+    "disciplinaryNotes": null,
+    "awards": [],
+    "statsLifetime": {
+      "matches": 13,
+      "goals": 14,
+      "assists": 7,
+      "yellowCards": 1,
+      "redCards": 0
+    },
+    "statsBySeason": [
+      {
+        "season": "2025",
+        "competition": "Mohammadpur Zone League",
+        "matches": 13,
+        "goals": 14,
+        "assists": 7,
+        "yellowCards": 1,
+        "redCards": 0
+      }
+    ],
+    "positions": [
+      "Centre-Forward",
+      "Attacking Midfield"
+    ],
+    "positionsShort": [
+      "CF",
+      "AM"
+    ],
+    "position": "Centre-Forward"
+  },
+  {
+    "id": 34,
+    "fullName": "Imran Chowdhury",
+    "nickname": null,
+    "jerseyNumber": 24,
+    "positionShort": "RB",
+    "age": 18,
+    "dateOfBirth": null,
+    "height": 169,
+    "weight": null,
+    "preferredFoot": "Right",
+    "zone": "Mohammadpur",
+    "team": "Mohammadpur Main Squad",
+    "status": "Active",
+    "joinedDate": null,
+    "previousTeam": null,
+    "photo": null,
+    "coverPhoto": null,
+    "contact": {
+      "phone": null,
+      "guardianContact": null,
+      "nid": null
+    },
+    "socialMedia": {
+      "facebook": null,
+      "instagram": null
+    },
+    "fitnessRating": null,
+    "trainingAttendance": null,
+    "disciplinaryNotes": null,
+    "awards": [],
+    "statsLifetime": {
+      "matches": 12,
+      "goals": 1,
+      "assists": 0,
+      "yellowCards": 4,
+      "redCards": 0
+    },
+    "statsBySeason": [
+      {
+        "season": "2025",
+        "competition": "Mohammadpur Zone League",
+        "matches": 12,
+        "goals": 1,
+        "assists": 0,
+        "yellowCards": 4,
+        "redCards": 0
+      }
+    ],
+    "positions": [
+      "Right-Back"
+    ],
+    "positionsShort": [
+      "RB"
+    ],
+    "position": "Right-Back"
+  },
+  {
+    "id": 2,
+    "fullName": "Shanto Rahman",
+    "nickname": null,
+    "jerseyNumber": 25,
+    "positionShort": "LW",
+    "age": 20,
+    "dateOfBirth": null,
+    "height": 168,
+    "weight": null,
+    "preferredFoot": "Both",
+    "zone": "Mohammadpur",
+    "team": "Mohammadpur Main Squad",
+    "status": "Active",
+    "joinedDate": null,
+    "previousTeam": null,
+    "photo": null,
+    "coverPhoto": null,
+    "contact": {
+      "phone": null,
+      "guardianContact": null,
+      "nid": null
+    },
+    "socialMedia": {
+      "facebook": null,
+      "instagram": null
+    },
+    "fitnessRating": null,
+    "trainingAttendance": null,
+    "disciplinaryNotes": null,
+    "awards": [],
+    "statsLifetime": {
+      "matches": 15,
+      "goals": 12,
+      "assists": 6,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    "statsBySeason": [
+      {
+        "season": "2025",
+        "competition": "Mohammadpur Zone League",
+        "matches": 15,
+        "goals": 12,
+        "assists": 6,
+        "yellowCards": 0,
+        "redCards": 0
+      }
+    ],
+    "positions": [
+      "Left Winger",
+      "Attacking Midfield"
+    ],
+    "positionsShort": [
+      "LW",
+      "AM"
+    ],
+    "position": "Left Winger"
+  },
+  {
+    "id": 38,
+    "fullName": "Rashed Ahmed",
+    "nickname": null,
+    "jerseyNumber": 26,
+    "positionShort": "RB",
+    "age": 21,
+    "dateOfBirth": null,
+    "height": 180,
+    "weight": null,
+    "preferredFoot": "Right",
+    "zone": "Mohammadpur",
+    "team": "Mohammadpur Main Squad",
+    "status": "Active",
+    "joinedDate": null,
+    "previousTeam": null,
+    "photo": null,
+    "coverPhoto": null,
+    "contact": {
+      "phone": null,
+      "guardianContact": null,
+      "nid": null
+    },
+    "socialMedia": {
+      "facebook": null,
+      "instagram": null
+    },
+    "fitnessRating": null,
+    "trainingAttendance": null,
+    "disciplinaryNotes": null,
+    "awards": [],
+    "statsLifetime": {
+      "matches": 21,
+      "goals": 3,
+      "assists": 5,
+      "yellowCards": 5,
+      "redCards": 0
+    },
+    "statsBySeason": [
+      {
+        "season": "2025",
+        "competition": "Mohammadpur Zone League",
+        "matches": 21,
+        "goals": 3,
+        "assists": 5,
+        "yellowCards": 5,
+        "redCards": 0
+      }
+    ],
+    "positions": [
+      "Right-Back"
+    ],
+    "positionsShort": [
+      "RB"
+    ],
+    "position": "Right-Back"
   },
   {
     "id": 47,
-    "name": "Asif Rahman",
-    "jerseyNumber": 47,
-    "position": "Right Winger",
-    "positionShort": "RW",
-    "age": 34,
+    "fullName": "Asif Islam",
+    "nickname": null,
+    "jerseyNumber": 27,
+    "positionShort": "DM",
+    "age": 26,
+    "dateOfBirth": null,
+    "height": 181,
+    "weight": null,
+    "preferredFoot": "Both",
+    "zone": "Mohammadpur",
+    "team": "Mohammadpur Main Squad",
+    "status": "Active",
+    "joinedDate": null,
+    "previousTeam": null,
+    "photo": null,
+    "coverPhoto": null,
+    "contact": {
+      "phone": null,
+      "guardianContact": null,
+      "nid": null
+    },
+    "socialMedia": {
+      "facebook": null,
+      "instagram": null
+    },
+    "fitnessRating": null,
+    "trainingAttendance": null,
+    "disciplinaryNotes": null,
+    "awards": [],
+    "statsLifetime": {
+      "matches": 10,
+      "goals": 2,
+      "assists": 7,
+      "yellowCards": 5,
+      "redCards": 0
+    },
+    "statsBySeason": [
+      {
+        "season": "2025",
+        "competition": "Mohammadpur Zone League",
+        "matches": 10,
+        "goals": 2,
+        "assists": 7,
+        "yellowCards": 5,
+        "redCards": 0
+      }
+    ],
+    "positions": [
+      "Defensive Midfield"
+    ],
+    "positionsShort": [
+      "DM"
+    ],
+    "position": "Defensive Midfield"
+  },
+  {
+    "id": 49,
+    "fullName": "Rafi Chowdhury",
+    "nickname": null,
+    "jerseyNumber": 28,
+    "positionShort": "LB",
+    "age": 32,
+    "dateOfBirth": null,
     "height": 186,
+    "weight": null,
+    "preferredFoot": "Left",
+    "zone": "Mohammadpur",
+    "team": "Mohammadpur Main Squad",
+    "status": "Active",
+    "joinedDate": null,
+    "previousTeam": null,
+    "photo": null,
+    "coverPhoto": null,
+    "contact": {
+      "phone": null,
+      "guardianContact": null,
+      "nid": null
+    },
+    "socialMedia": {
+      "facebook": null,
+      "instagram": null
+    },
+    "fitnessRating": null,
+    "trainingAttendance": null,
+    "disciplinaryNotes": null,
+    "awards": [],
+    "statsLifetime": {
+      "matches": 15,
+      "goals": 0,
+      "assists": 1,
+      "yellowCards": 4,
+      "redCards": 0
+    },
+    "statsBySeason": [
+      {
+        "season": "2025",
+        "competition": "Mohammadpur Zone League",
+        "matches": 15,
+        "goals": 0,
+        "assists": 1,
+        "yellowCards": 4,
+        "redCards": 0
+      }
+    ],
+    "positions": [
+      "Left-Back",
+      "Centre-Back"
+    ],
+    "positionsShort": [
+      "LB",
+      "CB"
+    ],
+    "position": "Left-Back"
+  },
+  {
+    "id": 12,
+    "fullName": "Sohel Chowdhury",
+    "nickname": null,
+    "jerseyNumber": 29,
+    "positionShort": "CM",
+    "age": 33,
+    "dateOfBirth": null,
+    "height": 175,
+    "weight": null,
     "preferredFoot": "Right",
     "zone": "Mohammadpur",
     "team": "Mohammadpur Main Squad",
+    "status": "Active",
+    "joinedDate": null,
+    "previousTeam": null,
     "photo": null,
-    "stats": {
-      "matches": 12,
-      "goals": 7,
-      "assists": 4,
-      "yellowCards": 0,
+    "coverPhoto": null,
+    "contact": {
+      "phone": null,
+      "guardianContact": null,
+      "nid": null
+    },
+    "socialMedia": {
+      "facebook": null,
+      "instagram": null
+    },
+    "fitnessRating": null,
+    "trainingAttendance": null,
+    "disciplinaryNotes": null,
+    "awards": [],
+    "statsLifetime": {
+      "matches": 16,
+      "goals": 3,
+      "assists": 3,
+      "yellowCards": 3,
       "redCards": 0
-    }
+    },
+    "statsBySeason": [
+      {
+        "season": "2025",
+        "competition": "Mohammadpur Zone League",
+        "matches": 16,
+        "goals": 3,
+        "assists": 3,
+        "yellowCards": 3,
+        "redCards": 0
+      }
+    ],
+    "positions": [
+      "Central Midfield"
+    ],
+    "positionsShort": [
+      "CM"
+    ],
+    "position": "Central Midfield"
+  },
+  {
+    "id": 26,
+    "fullName": "Arif Sheikh",
+    "nickname": null,
+    "jerseyNumber": 30,
+    "positionShort": "DM",
+    "age": 28,
+    "dateOfBirth": null,
+    "height": 181,
+    "weight": null,
+    "preferredFoot": "Right",
+    "zone": "Mohammadpur",
+    "team": "Mohammadpur Main Squad",
+    "status": "Active",
+    "joinedDate": null,
+    "previousTeam": null,
+    "photo": null,
+    "coverPhoto": null,
+    "contact": {
+      "phone": null,
+      "guardianContact": null,
+      "nid": null
+    },
+    "socialMedia": {
+      "facebook": null,
+      "instagram": null
+    },
+    "fitnessRating": null,
+    "trainingAttendance": null,
+    "disciplinaryNotes": null,
+    "awards": [],
+    "statsLifetime": {
+      "matches": 11,
+      "goals": 1,
+      "assists": 6,
+      "yellowCards": 3,
+      "redCards": 0
+    },
+    "statsBySeason": [
+      {
+        "season": "2025",
+        "competition": "Mohammadpur Zone League",
+        "matches": 11,
+        "goals": 1,
+        "assists": 6,
+        "yellowCards": 3,
+        "redCards": 0
+      }
+    ],
+    "positions": [
+      "Defensive Midfield"
+    ],
+    "positionsShort": [
+      "DM"
+    ],
+    "position": "Defensive Midfield"
+  },
+  {
+    "id": 35,
+    "fullName": "Fahim Sheikh",
+    "nickname": null,
+    "jerseyNumber": 31,
+    "positionShort": "LB",
+    "age": 32,
+    "dateOfBirth": null,
+    "height": 165,
+    "weight": null,
+    "preferredFoot": "Left",
+    "zone": "Mohammadpur",
+    "team": "Mohammadpur Main Squad",
+    "status": "Active",
+    "joinedDate": null,
+    "previousTeam": null,
+    "photo": null,
+    "coverPhoto": null,
+    "contact": {
+      "phone": null,
+      "guardianContact": null,
+      "nid": null
+    },
+    "socialMedia": {
+      "facebook": null,
+      "instagram": null
+    },
+    "fitnessRating": null,
+    "trainingAttendance": null,
+    "disciplinaryNotes": null,
+    "awards": [],
+    "statsLifetime": {
+      "matches": 18,
+      "goals": 1,
+      "assists": 2,
+      "yellowCards": 1,
+      "redCards": 0
+    },
+    "statsBySeason": [
+      {
+        "season": "2025",
+        "competition": "Mohammadpur Zone League",
+        "matches": 18,
+        "goals": 1,
+        "assists": 2,
+        "yellowCards": 1,
+        "redCards": 0
+      }
+    ],
+    "positions": [
+      "Left-Back",
+      "Centre-Back"
+    ],
+    "positionsShort": [
+      "LB",
+      "CB"
+    ],
+    "position": "Left-Back"
+  },
+  {
+    "id": 30,
+    "fullName": "Miraz Hossain",
+    "nickname": null,
+    "jerseyNumber": 32,
+    "positionShort": "DM",
+    "age": 22,
+    "dateOfBirth": null,
+    "height": 183,
+    "weight": null,
+    "preferredFoot": "Right",
+    "zone": "Mohammadpur",
+    "team": "Mohammadpur Main Squad",
+    "status": "Active",
+    "joinedDate": null,
+    "previousTeam": null,
+    "photo": null,
+    "coverPhoto": null,
+    "contact": {
+      "phone": null,
+      "guardianContact": null,
+      "nid": null
+    },
+    "socialMedia": {
+      "facebook": null,
+      "instagram": null
+    },
+    "fitnessRating": null,
+    "trainingAttendance": null,
+    "disciplinaryNotes": null,
+    "awards": [],
+    "statsLifetime": {
+      "matches": 20,
+      "goals": 6,
+      "assists": 8,
+      "yellowCards": 2,
+      "redCards": 0
+    },
+    "statsBySeason": [
+      {
+        "season": "2025",
+        "competition": "Mohammadpur Zone League",
+        "matches": 20,
+        "goals": 6,
+        "assists": 8,
+        "yellowCards": 2,
+        "redCards": 0
+      }
+    ],
+    "positions": [
+      "Defensive Midfield"
+    ],
+    "positionsShort": [
+      "DM"
+    ],
+    "position": "Defensive Midfield"
   },
   {
     "id": 21,
-    "name": "Nayeem Ahmed",
-    "jerseyNumber": 48,
-    "position": "Centre-Back",
+    "fullName": "Sohel Hossain",
+    "nickname": null,
+    "jerseyNumber": 33,
     "positionShort": "CB",
-    "age": 29,
-    "height": 175,
-    "preferredFoot": "Right",
+    "age": 32,
+    "dateOfBirth": null,
+    "height": 178,
+    "weight": null,
+    "preferredFoot": "Both",
     "zone": "Mohammadpur",
     "team": "Mohammadpur Main Squad",
+    "status": "Active",
+    "joinedDate": null,
+    "previousTeam": null,
     "photo": null,
-    "stats": {
-      "matches": 7,
+    "coverPhoto": null,
+    "contact": {
+      "phone": null,
+      "guardianContact": null,
+      "nid": null
+    },
+    "socialMedia": {
+      "facebook": null,
+      "instagram": null
+    },
+    "fitnessRating": null,
+    "trainingAttendance": null,
+    "disciplinaryNotes": null,
+    "awards": [],
+    "statsLifetime": {
+      "matches": 13,
       "goals": 2,
       "assists": 1,
       "yellowCards": 4,
       "redCards": 0
-    }
+    },
+    "statsBySeason": [
+      {
+        "season": "2025",
+        "competition": "Mohammadpur Zone League",
+        "matches": 13,
+        "goals": 2,
+        "assists": 1,
+        "yellowCards": 4,
+        "redCards": 0
+      }
+    ],
+    "positions": [
+      "Centre-Back"
+    ],
+    "positionsShort": [
+      "CB"
+    ],
+    "position": "Centre-Back"
   },
   {
-    "id": 9,
-    "name": "Milon Hossain",
-    "jerseyNumber": 49,
-    "position": "Defensive Midfield",
-    "positionShort": "DM",
-    "age": 20,
-    "height": 163,
+    "id": 31,
+    "fullName": "Nahid Talukder",
+    "nickname": null,
+    "jerseyNumber": 34,
+    "positionShort": "LB",
+    "age": 29,
+    "dateOfBirth": null,
+    "height": 167,
+    "weight": null,
     "preferredFoot": "Right",
     "zone": "Mohammadpur",
     "team": "Mohammadpur Main Squad",
+    "status": "Active",
+    "joinedDate": null,
+    "previousTeam": null,
     "photo": null,
-    "stats": {
-      "matches": 21,
-      "goals": 3,
-      "assists": 7,
-      "yellowCards": 5,
-      "redCards": 0
-    }
-  },
-  {
-    "id": 12,
-    "name": "Nafis Sarkar",
-    "jerseyNumber": 50,
-    "position": "Left Winger",
-    "positionShort": "LW",
-    "age": 25,
-    "height": 186,
-    "preferredFoot": "Right",
-    "zone": "Mohammadpur",
-    "team": "Mohammadpur Main Squad",
-    "photo": null,
-    "stats": {
-      "matches": 13,
-      "goals": 12,
-      "assists": 3,
+    "coverPhoto": null,
+    "contact": {
+      "phone": null,
+      "guardianContact": null,
+      "nid": null
+    },
+    "socialMedia": {
+      "facebook": null,
+      "instagram": null
+    },
+    "fitnessRating": null,
+    "trainingAttendance": null,
+    "disciplinaryNotes": null,
+    "awards": [],
+    "statsLifetime": {
+      "matches": 16,
+      "goals": 2,
+      "assists": 4,
       "yellowCards": 2,
       "redCards": 0
-    }
+    },
+    "statsBySeason": [
+      {
+        "season": "2025",
+        "competition": "Mohammadpur Zone League",
+        "matches": 16,
+        "goals": 2,
+        "assists": 4,
+        "yellowCards": 2,
+        "redCards": 0
+      }
+    ],
+    "positions": [
+      "Left-Back"
+    ],
+    "positionsShort": [
+      "LB"
+    ],
+    "position": "Left-Back"
+  },
+  {
+    "id": 15,
+    "fullName": "Shuvo Hossain",
+    "nickname": null,
+    "jerseyNumber": 35,
+    "positionShort": "GK",
+    "age": 17,
+    "dateOfBirth": null,
+    "height": 175,
+    "weight": null,
+    "preferredFoot": "Right",
+    "zone": "Mohammadpur",
+    "team": "Mohammadpur Main Squad",
+    "status": "Active",
+    "joinedDate": null,
+    "previousTeam": null,
+    "photo": null,
+    "coverPhoto": null,
+    "contact": {
+      "phone": null,
+      "guardianContact": null,
+      "nid": null
+    },
+    "socialMedia": {
+      "facebook": null,
+      "instagram": null
+    },
+    "fitnessRating": null,
+    "trainingAttendance": null,
+    "disciplinaryNotes": null,
+    "awards": [],
+    "statsLifetime": {
+      "matches": 14,
+      "goals": 0,
+      "assists": 0,
+      "yellowCards": 2,
+      "redCards": 0
+    },
+    "statsBySeason": [
+      {
+        "season": "2025",
+        "competition": "Mohammadpur Zone League",
+        "matches": 14,
+        "goals": 0,
+        "assists": 0,
+        "yellowCards": 2,
+        "redCards": 0
+      }
+    ],
+    "positions": [
+      "Goalkeeper"
+    ],
+    "positionsShort": [
+      "GK"
+    ],
+    "position": "Goalkeeper"
+  },
+  {
+    "id": 7,
+    "fullName": "Shuvo Molla",
+    "nickname": null,
+    "jerseyNumber": 36,
+    "positionShort": "CF",
+    "age": 27,
+    "dateOfBirth": null,
+    "height": 189,
+    "weight": null,
+    "preferredFoot": "Right",
+    "zone": "Mohammadpur",
+    "team": "Mohammadpur Main Squad",
+    "status": "Active",
+    "joinedDate": null,
+    "previousTeam": null,
+    "photo": null,
+    "coverPhoto": null,
+    "contact": {
+      "phone": null,
+      "guardianContact": null,
+      "nid": null
+    },
+    "socialMedia": {
+      "facebook": null,
+      "instagram": null
+    },
+    "fitnessRating": null,
+    "trainingAttendance": null,
+    "disciplinaryNotes": null,
+    "awards": [],
+    "statsLifetime": {
+      "matches": 9,
+      "goals": 13,
+      "assists": 6,
+      "yellowCards": 1,
+      "redCards": 0
+    },
+    "statsBySeason": [
+      {
+        "season": "2025",
+        "competition": "Mohammadpur Zone League",
+        "matches": 9,
+        "goals": 13,
+        "assists": 6,
+        "yellowCards": 1,
+        "redCards": 0
+      }
+    ],
+    "positions": [
+      "Centre-Forward"
+    ],
+    "positionsShort": [
+      "CF"
+    ],
+    "position": "Centre-Forward"
+  },
+  {
+    "id": 10,
+    "fullName": "Sayem Sheikh",
+    "nickname": null,
+    "jerseyNumber": 37,
+    "positionShort": "RW",
+    "age": 30,
+    "dateOfBirth": null,
+    "height": 176,
+    "weight": null,
+    "preferredFoot": "Left",
+    "zone": "Mohammadpur",
+    "team": "Mohammadpur Main Squad",
+    "status": "Active",
+    "joinedDate": null,
+    "previousTeam": null,
+    "photo": null,
+    "coverPhoto": null,
+    "contact": {
+      "phone": null,
+      "guardianContact": null,
+      "nid": null
+    },
+    "socialMedia": {
+      "facebook": null,
+      "instagram": null
+    },
+    "fitnessRating": null,
+    "trainingAttendance": null,
+    "disciplinaryNotes": null,
+    "awards": [],
+    "statsLifetime": {
+      "matches": 21,
+      "goals": 7,
+      "assists": 9,
+      "yellowCards": 1,
+      "redCards": 0
+    },
+    "statsBySeason": [
+      {
+        "season": "2025",
+        "competition": "Mohammadpur Zone League",
+        "matches": 21,
+        "goals": 7,
+        "assists": 9,
+        "yellowCards": 1,
+        "redCards": 0
+      }
+    ],
+    "positions": [
+      "Right Winger",
+      "Attacking Midfield"
+    ],
+    "positionsShort": [
+      "RW",
+      "AM"
+    ],
+    "position": "Right Winger"
+  },
+  {
+    "id": 11,
+    "fullName": "Tanvir Hossain",
+    "nickname": null,
+    "jerseyNumber": 38,
+    "positionShort": "LW",
+    "age": 23,
+    "dateOfBirth": null,
+    "height": 187,
+    "weight": null,
+    "preferredFoot": "Left",
+    "zone": "Mohammadpur",
+    "team": "Mohammadpur Main Squad",
+    "status": "Active",
+    "joinedDate": null,
+    "previousTeam": null,
+    "photo": null,
+    "coverPhoto": null,
+    "contact": {
+      "phone": null,
+      "guardianContact": null,
+      "nid": null
+    },
+    "socialMedia": {
+      "facebook": null,
+      "instagram": null
+    },
+    "fitnessRating": null,
+    "trainingAttendance": null,
+    "disciplinaryNotes": null,
+    "awards": [],
+    "statsLifetime": {
+      "matches": 9,
+      "goals": 6,
+      "assists": 9,
+      "yellowCards": 2,
+      "redCards": 0
+    },
+    "statsBySeason": [
+      {
+        "season": "2025",
+        "competition": "Mohammadpur Zone League",
+        "matches": 9,
+        "goals": 6,
+        "assists": 9,
+        "yellowCards": 2,
+        "redCards": 0
+      }
+    ],
+    "positions": [
+      "Left Winger",
+      "Centre-Forward",
+      "Attacking Midfield"
+    ],
+    "positionsShort": [
+      "LW",
+      "CF",
+      "AM"
+    ],
+    "position": "Left Winger"
+  },
+  {
+    "id": 27,
+    "fullName": "Rakib Sheikh",
+    "nickname": null,
+    "jerseyNumber": 39,
+    "positionShort": "CB",
+    "age": 28,
+    "dateOfBirth": null,
+    "height": 175,
+    "weight": null,
+    "preferredFoot": "Left",
+    "zone": "Mohammadpur",
+    "team": "Mohammadpur Main Squad",
+    "status": "Active",
+    "joinedDate": null,
+    "previousTeam": null,
+    "photo": null,
+    "coverPhoto": null,
+    "contact": {
+      "phone": null,
+      "guardianContact": null,
+      "nid": null
+    },
+    "socialMedia": {
+      "facebook": null,
+      "instagram": null
+    },
+    "fitnessRating": null,
+    "trainingAttendance": null,
+    "disciplinaryNotes": null,
+    "awards": [],
+    "statsLifetime": {
+      "matches": 20,
+      "goals": 2,
+      "assists": 4,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    "statsBySeason": [
+      {
+        "season": "2025",
+        "competition": "Mohammadpur Zone League",
+        "matches": 20,
+        "goals": 2,
+        "assists": 4,
+        "yellowCards": 0,
+        "redCards": 0
+      }
+    ],
+    "positions": [
+      "Centre-Back"
+    ],
+    "positionsShort": [
+      "CB"
+    ],
+    "position": "Centre-Back"
+  },
+  {
+    "id": 29,
+    "fullName": "Antor Ahmed",
+    "nickname": null,
+    "jerseyNumber": 40,
+    "positionShort": "CB",
+    "age": 32,
+    "dateOfBirth": null,
+    "height": 174,
+    "weight": null,
+    "preferredFoot": "Both",
+    "zone": "Mohammadpur",
+    "team": "Mohammadpur Main Squad",
+    "status": "Active",
+    "joinedDate": null,
+    "previousTeam": null,
+    "photo": null,
+    "coverPhoto": null,
+    "contact": {
+      "phone": null,
+      "guardianContact": null,
+      "nid": null
+    },
+    "socialMedia": {
+      "facebook": null,
+      "instagram": null
+    },
+    "fitnessRating": null,
+    "trainingAttendance": null,
+    "disciplinaryNotes": null,
+    "awards": [],
+    "statsLifetime": {
+      "matches": 22,
+      "goals": 3,
+      "assists": 5,
+      "yellowCards": 3,
+      "redCards": 0
+    },
+    "statsBySeason": [
+      {
+        "season": "2025",
+        "competition": "Mohammadpur Zone League",
+        "matches": 22,
+        "goals": 3,
+        "assists": 5,
+        "yellowCards": 3,
+        "redCards": 0
+      }
+    ],
+    "positions": [
+      "Centre-Back"
+    ],
+    "positionsShort": [
+      "CB"
+    ],
+    "position": "Centre-Back"
+  },
+  {
+    "id": 43,
+    "fullName": "Shuvo Sheikh",
+    "nickname": null,
+    "jerseyNumber": 41,
+    "positionShort": "CB",
+    "age": 33,
+    "dateOfBirth": null,
+    "height": 173,
+    "weight": null,
+    "preferredFoot": "Both",
+    "zone": "Mohammadpur",
+    "team": "Mohammadpur Main Squad",
+    "status": "Active",
+    "joinedDate": null,
+    "previousTeam": null,
+    "photo": null,
+    "coverPhoto": null,
+    "contact": {
+      "phone": null,
+      "guardianContact": null,
+      "nid": null
+    },
+    "socialMedia": {
+      "facebook": null,
+      "instagram": null
+    },
+    "fitnessRating": null,
+    "trainingAttendance": null,
+    "disciplinaryNotes": null,
+    "awards": [],
+    "statsLifetime": {
+      "matches": 10,
+      "goals": 1,
+      "assists": 0,
+      "yellowCards": 4,
+      "redCards": 0
+    },
+    "statsBySeason": [
+      {
+        "season": "2025",
+        "competition": "Mohammadpur Zone League",
+        "matches": 10,
+        "goals": 1,
+        "assists": 0,
+        "yellowCards": 4,
+        "redCards": 0
+      }
+    ],
+    "positions": [
+      "Centre-Back"
+    ],
+    "positionsShort": [
+      "CB"
+    ],
+    "position": "Centre-Back"
+  },
+  {
+    "id": 24,
+    "fullName": "Milon Rahman",
+    "nickname": null,
+    "jerseyNumber": 42,
+    "positionShort": "CF",
+    "age": 23,
+    "dateOfBirth": null,
+    "height": 170,
+    "weight": null,
+    "preferredFoot": "Both",
+    "zone": "Mohammadpur",
+    "team": "Mohammadpur Main Squad",
+    "status": "Active",
+    "joinedDate": null,
+    "previousTeam": null,
+    "photo": null,
+    "coverPhoto": null,
+    "contact": {
+      "phone": null,
+      "guardianContact": null,
+      "nid": null
+    },
+    "socialMedia": {
+      "facebook": null,
+      "instagram": null
+    },
+    "fitnessRating": null,
+    "trainingAttendance": null,
+    "disciplinaryNotes": null,
+    "awards": [],
+    "statsLifetime": {
+      "matches": 19,
+      "goals": 6,
+      "assists": 4,
+      "yellowCards": 2,
+      "redCards": 0
+    },
+    "statsBySeason": [
+      {
+        "season": "2025",
+        "competition": "Mohammadpur Zone League",
+        "matches": 19,
+        "goals": 6,
+        "assists": 4,
+        "yellowCards": 2,
+        "redCards": 0
+      }
+    ],
+    "positions": [
+      "Centre-Forward"
+    ],
+    "positionsShort": [
+      "CF"
+    ],
+    "position": "Centre-Forward"
+  },
+  {
+    "id": 8,
+    "fullName": "Nayeem Talukder",
+    "nickname": null,
+    "jerseyNumber": 43,
+    "positionShort": "RW",
+    "age": 23,
+    "dateOfBirth": null,
+    "height": 170,
+    "weight": null,
+    "preferredFoot": "Right",
+    "zone": "Mohammadpur",
+    "team": "Mohammadpur Main Squad",
+    "status": "Active",
+    "joinedDate": null,
+    "previousTeam": null,
+    "photo": null,
+    "coverPhoto": null,
+    "contact": {
+      "phone": null,
+      "guardianContact": null,
+      "nid": null
+    },
+    "socialMedia": {
+      "facebook": null,
+      "instagram": null
+    },
+    "fitnessRating": null,
+    "trainingAttendance": null,
+    "disciplinaryNotes": null,
+    "awards": [],
+    "statsLifetime": {
+      "matches": 10,
+      "goals": 7,
+      "assists": 3,
+      "yellowCards": 3,
+      "redCards": 0
+    },
+    "statsBySeason": [
+      {
+        "season": "2025",
+        "competition": "Mohammadpur Zone League",
+        "matches": 10,
+        "goals": 7,
+        "assists": 3,
+        "yellowCards": 3,
+        "redCards": 0
+      }
+    ],
+    "positions": [
+      "Right Winger",
+      "Attacking Midfield",
+      "Centre-Forward"
+    ],
+    "positionsShort": [
+      "RW",
+      "AM",
+      "CF"
+    ],
+    "position": "Right Winger"
+  },
+  {
+    "id": 25,
+    "fullName": "Rakin Molla",
+    "nickname": null,
+    "jerseyNumber": 44,
+    "positionShort": "CB",
+    "age": 25,
+    "dateOfBirth": null,
+    "height": 178,
+    "weight": null,
+    "preferredFoot": "Right",
+    "zone": "Mohammadpur",
+    "team": "Mohammadpur Main Squad",
+    "status": "Active",
+    "joinedDate": null,
+    "previousTeam": null,
+    "photo": null,
+    "coverPhoto": null,
+    "contact": {
+      "phone": null,
+      "guardianContact": null,
+      "nid": null
+    },
+    "socialMedia": {
+      "facebook": null,
+      "instagram": null
+    },
+    "fitnessRating": null,
+    "trainingAttendance": null,
+    "disciplinaryNotes": null,
+    "awards": [],
+    "statsLifetime": {
+      "matches": 15,
+      "goals": 2,
+      "assists": 4,
+      "yellowCards": 5,
+      "redCards": 0
+    },
+    "statsBySeason": [
+      {
+        "season": "2025",
+        "competition": "Mohammadpur Zone League",
+        "matches": 15,
+        "goals": 2,
+        "assists": 4,
+        "yellowCards": 5,
+        "redCards": 0
+      }
+    ],
+    "positions": [
+      "Centre-Back"
+    ],
+    "positionsShort": [
+      "CB"
+    ],
+    "position": "Centre-Back"
+  },
+  {
+    "id": 44,
+    "fullName": "Rifat Talukder",
+    "nickname": null,
+    "jerseyNumber": 45,
+    "positionShort": "CB",
+    "age": 22,
+    "dateOfBirth": null,
+    "height": 182,
+    "weight": null,
+    "preferredFoot": "Both",
+    "zone": "Mohammadpur",
+    "team": "Mohammadpur Main Squad",
+    "status": "Active",
+    "joinedDate": null,
+    "previousTeam": null,
+    "photo": null,
+    "coverPhoto": null,
+    "contact": {
+      "phone": null,
+      "guardianContact": null,
+      "nid": null
+    },
+    "socialMedia": {
+      "facebook": null,
+      "instagram": null
+    },
+    "fitnessRating": null,
+    "trainingAttendance": null,
+    "disciplinaryNotes": null,
+    "awards": [],
+    "statsLifetime": {
+      "matches": 13,
+      "goals": 0,
+      "assists": 4,
+      "yellowCards": 4,
+      "redCards": 0
+    },
+    "statsBySeason": [
+      {
+        "season": "2025",
+        "competition": "Mohammadpur Zone League",
+        "matches": 13,
+        "goals": 0,
+        "assists": 4,
+        "yellowCards": 4,
+        "redCards": 0
+      }
+    ],
+    "positions": [
+      "Centre-Back"
+    ],
+    "positionsShort": [
+      "CB"
+    ],
+    "position": "Centre-Back"
+  },
+  {
+    "id": 4,
+    "fullName": "Anik Sarkar",
+    "nickname": null,
+    "jerseyNumber": 46,
+    "positionShort": "CF",
+    "age": 20,
+    "dateOfBirth": null,
+    "height": 165,
+    "weight": null,
+    "preferredFoot": "Right",
+    "zone": "Mohammadpur",
+    "team": "Mohammadpur Main Squad",
+    "status": "Active",
+    "joinedDate": null,
+    "previousTeam": null,
+    "photo": null,
+    "coverPhoto": null,
+    "contact": {
+      "phone": null,
+      "guardianContact": null,
+      "nid": null
+    },
+    "socialMedia": {
+      "facebook": null,
+      "instagram": null
+    },
+    "fitnessRating": null,
+    "trainingAttendance": null,
+    "disciplinaryNotes": null,
+    "awards": [],
+    "statsLifetime": {
+      "matches": 11,
+      "goals": 6,
+      "assists": 2,
+      "yellowCards": 2,
+      "redCards": 0
+    },
+    "statsBySeason": [
+      {
+        "season": "2025",
+        "competition": "Mohammadpur Zone League",
+        "matches": 11,
+        "goals": 6,
+        "assists": 2,
+        "yellowCards": 2,
+        "redCards": 0
+      }
+    ],
+    "positions": [
+      "Centre-Forward"
+    ],
+    "positionsShort": [
+      "CF"
+    ],
+    "position": "Centre-Forward"
+  },
+  {
+    "id": 20,
+    "fullName": "Tuhin Hossain",
+    "nickname": null,
+    "jerseyNumber": 47,
+    "positionShort": "CM",
+    "age": 24,
+    "dateOfBirth": null,
+    "height": 170,
+    "weight": null,
+    "preferredFoot": "Right",
+    "zone": "Mohammadpur",
+    "team": "Mohammadpur Main Squad",
+    "status": "Active",
+    "joinedDate": null,
+    "previousTeam": null,
+    "photo": null,
+    "coverPhoto": null,
+    "contact": {
+      "phone": null,
+      "guardianContact": null,
+      "nid": null
+    },
+    "socialMedia": {
+      "facebook": null,
+      "instagram": null
+    },
+    "fitnessRating": null,
+    "trainingAttendance": null,
+    "disciplinaryNotes": null,
+    "awards": [],
+    "statsLifetime": {
+      "matches": 14,
+      "goals": 4,
+      "assists": 6,
+      "yellowCards": 0,
+      "redCards": 0
+    },
+    "statsBySeason": [
+      {
+        "season": "2025",
+        "competition": "Mohammadpur Zone League",
+        "matches": 14,
+        "goals": 4,
+        "assists": 6,
+        "yellowCards": 0,
+        "redCards": 0
+      }
+    ],
+    "positions": [
+      "Central Midfield",
+      "Attacking Midfield"
+    ],
+    "positionsShort": [
+      "CM",
+      "AM"
+    ],
+    "position": "Central Midfield"
+  },
+  {
+    "id": 1,
+    "fullName": "Sabuj Talukder",
+    "nickname": null,
+    "jerseyNumber": 48,
+    "positionShort": "CF",
+    "age": 17,
+    "dateOfBirth": null,
+    "height": 168,
+    "weight": null,
+    "preferredFoot": "Right",
+    "zone": "Mohammadpur",
+    "team": "Mohammadpur Main Squad",
+    "status": "Active",
+    "joinedDate": null,
+    "previousTeam": null,
+    "photo": null,
+    "coverPhoto": null,
+    "contact": {
+      "phone": null,
+      "guardianContact": null,
+      "nid": null
+    },
+    "socialMedia": {
+      "facebook": null,
+      "instagram": null
+    },
+    "fitnessRating": null,
+    "trainingAttendance": null,
+    "disciplinaryNotes": null,
+    "awards": [],
+    "statsLifetime": {
+      "matches": 6,
+      "goals": 11,
+      "assists": 3,
+      "yellowCards": 5,
+      "redCards": 0
+    },
+    "statsBySeason": [
+      {
+        "season": "2025",
+        "competition": "Mohammadpur Zone League",
+        "matches": 6,
+        "goals": 11,
+        "assists": 3,
+        "yellowCards": 5,
+        "redCards": 0
+      }
+    ],
+    "positions": [
+      "Centre-Forward",
+      "Attacking Midfield"
+    ],
+    "positionsShort": [
+      "CF",
+      "AM"
+    ],
+    "position": "Centre-Forward"
+  },
+  {
+    "id": 48,
+    "fullName": "Rony Molla",
+    "nickname": null,
+    "jerseyNumber": 49,
+    "positionShort": "DM",
+    "age": 19,
+    "dateOfBirth": null,
+    "height": 172,
+    "weight": null,
+    "preferredFoot": "Left",
+    "zone": "Mohammadpur",
+    "team": "Mohammadpur Main Squad",
+    "status": "Active",
+    "joinedDate": null,
+    "previousTeam": null,
+    "photo": null,
+    "coverPhoto": null,
+    "contact": {
+      "phone": null,
+      "guardianContact": null,
+      "nid": null
+    },
+    "socialMedia": {
+      "facebook": null,
+      "instagram": null
+    },
+    "fitnessRating": null,
+    "trainingAttendance": null,
+    "disciplinaryNotes": null,
+    "awards": [],
+    "statsLifetime": {
+      "matches": 17,
+      "goals": 5,
+      "assists": 9,
+      "yellowCards": 3,
+      "redCards": 1
+    },
+    "statsBySeason": [
+      {
+        "season": "2025",
+        "competition": "Mohammadpur Zone League",
+        "matches": 17,
+        "goals": 5,
+        "assists": 9,
+        "yellowCards": 3,
+        "redCards": 1
+      }
+    ],
+    "positions": [
+      "Defensive Midfield",
+      "Central Midfield"
+    ],
+    "positionsShort": [
+      "DM",
+      "CM"
+    ],
+    "position": "Defensive Midfield"
+  },
+  {
+    "id": 14,
+    "fullName": "Rubel Ahmed",
+    "nickname": null,
+    "jerseyNumber": 50,
+    "positionShort": "LW",
+    "age": 17,
+    "dateOfBirth": null,
+    "height": 181,
+    "weight": null,
+    "preferredFoot": "Both",
+    "zone": "Mohammadpur",
+    "team": "Mohammadpur Main Squad",
+    "status": "Active",
+    "joinedDate": null,
+    "previousTeam": null,
+    "photo": null,
+    "coverPhoto": null,
+    "contact": {
+      "phone": null,
+      "guardianContact": null,
+      "nid": null
+    },
+    "socialMedia": {
+      "facebook": null,
+      "instagram": null
+    },
+    "fitnessRating": null,
+    "trainingAttendance": null,
+    "disciplinaryNotes": null,
+    "awards": [],
+    "statsLifetime": {
+      "matches": 11,
+      "goals": 5,
+      "assists": 9,
+      "yellowCards": 1,
+      "redCards": 0
+    },
+    "statsBySeason": [
+      {
+        "season": "2025",
+        "competition": "Mohammadpur Zone League",
+        "matches": 11,
+        "goals": 5,
+        "assists": 9,
+        "yellowCards": 1,
+        "redCards": 0
+      }
+    ],
+    "positions": [
+      "Left Winger"
+    ],
+    "positionsShort": [
+      "LW"
+    ],
+    "position": "Left Winger"
   }
 ]

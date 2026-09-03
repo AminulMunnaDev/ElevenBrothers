@@ -15,10 +15,11 @@ export default function Navbar() {
           <a href="/squad" className="transition hover:text-brand-gold">Squad</a>
           <a href="/players" className="transition hover:text-brand-gold">Players</a>
           <a href="/fixtures" className="transition hover:text-brand-gold">Fixtures</a>
+          <a href="/gallery" className="transition hover:text-brand-gold">Gallery</a>
           <a href="/venues" className="transition hover:text-brand-gold">Venues</a>
         </div>
         <a
-          href="/#join"
+          href="/join"
           className="rounded-sm bg-brand-gold px-4 py-2 text-sm font-semibold text-brand-navy-dark transition hover:bg-brand-gold-light"
         >
           Join the Club
