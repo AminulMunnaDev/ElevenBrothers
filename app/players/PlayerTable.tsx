@@ -11,6 +11,11 @@ import {
   type SortingState,
 } from "@tanstack/react-table";
 import { useVirtualizer } from "@tanstack/react-virtual";
+import { motion } from "motion/react";
+import { LayoutGrid, Phone, Search, Table2, X } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import PlayerAvatar from "../components/PlayerAvatar";
+import TiltPlayerCard from "../components/TiltPlayerCard";
 
 type Player = {
   id: number;
@@ -21,6 +26,12 @@ type Player = {
   positionsShort: string[];
   positionShort: string;
   status: string;
+  photo: string | null;
+  contact: {
+    phone: string | null;
+    guardianContact: string | null;
+    nid: string | null;
+  };
   statsLifetime: {
     matches: number;
     goals: number;
@@ -33,49 +44,57 @@ type Player = {
 const ALL_POSITIONS = ["GK", "CB", "LB", "RB", "DM", "CM", "AM", "LW", "RW", "CF"];
 
 const positionColor: Record<string, string> = {
-  GK: "bg-brand-gold-dark",
-  CB: "bg-brand-blue",
-  LB: "bg-brand-blue",
-  RB: "bg-brand-blue",
-  DM: "bg-brand-blue-light",
-  CM: "bg-brand-blue-light",
-  AM: "bg-brand-navy",
-  LW: "bg-brand-navy",
-  RW: "bg-brand-navy",
-  CF: "bg-brand-gold",
+  GK: "bg-brand-gold-dark text-white",
+  CB: "bg-brand-blue text-white",
+  LB: "bg-brand-blue text-white",
+  RB: "bg-brand-blue text-white",
+  DM: "bg-brand-blue-light text-white",
+  CM: "bg-brand-blue-light text-white",
+  AM: "bg-brand-navy border border-brand-blue-light/50 text-white",
+  LW: "bg-brand-navy border border-brand-blue-light/50 text-white",
+  RW: "bg-brand-navy border border-brand-blue-light/50 text-white",
+  CF: "bg-brand-gold text-brand-navy-dark",
 };
 
 const columnHelper = createColumnHelper<Player>();
-const ROW_HEIGHT = 56; // px — must match the fixed row height used below
+const ROW_HEIGHT = 64;
 
 const columns = [
   columnHelper.accessor("jerseyNumber", {
     header: "#",
     cell: (info) => (
-      <span className="font-heading font-bold text-brand-navy-dark/60">
+      <span className="font-heading text-base font-bold text-brand-gold">
         {info.getValue()}
       </span>
     ),
-    size: 60,
+    size: 55,
   }),
   columnHelper.accessor("fullName", {
     header: "Player",
     cell: (info) => {
       const p = info.row.original;
       return (
-        <>
-          <Link
-            href={`/players/${p.id}`}
-            className="font-semibold text-brand-navy-dark hover:text-brand-blue"
-          >
-            {p.nickname ?? p.fullName}
-          </Link>
-          {p.status !== "Active" && (
-            <span className="ml-2 rounded-sm bg-red-100 px-1.5 py-0.5 text-[10px] font-semibold uppercase text-red-700">
-              {p.status}
-            </span>
-          )}
-        </>
+        <div className="flex items-center gap-3">
+          <PlayerAvatar
+            photo={p.photo}
+            fullName={p.fullName}
+            jerseyNumber={p.jerseyNumber}
+            size="sm"
+          />
+          <div>
+            <Link
+              href={`/players/${p.id}`}
+              className="font-semibold text-white transition hover:text-brand-gold-light"
+            >
+              {p.nickname ?? p.fullName}
+            </Link>
+            {p.status !== "Active" && (
+              <span className="ml-2 rounded-full border border-red-400/35 bg-red-500/20 px-2 py-0.5 text-[10px] font-semibold uppercase text-red-300">
+                {p.status}
+              </span>
+            )}
+          </div>
+        </div>
       );
     },
   }),
@@ -86,8 +105,8 @@ const columns = [
         {info.row.original.positionsShort.map((pos) => (
           <span
             key={pos}
-            className={`inline-block rounded-sm px-2 py-1 text-xs font-semibold text-white ${
-              positionColor[pos] ?? "bg-brand-navy"
+            className={`inline-block rounded-md px-2 py-0.5 font-heading text-xs font-semibold ${
+              positionColor[pos] ?? "bg-brand-navy text-white"
             }`}
           >
             {pos}
@@ -96,29 +115,48 @@ const columns = [
       </div>
     ),
   }),
+  columnHelper.accessor((row) => row.contact?.phone ?? "", {
+    id: "contact",
+    header: "Contact",
+    cell: (info) => {
+      const phone = info.getValue();
+      if (!phone) {
+        return <span className="text-xs text-white/30">—</span>;
+      }
+      return (
+        <a
+          href={`tel:${phone}`}
+          className="inline-flex items-center gap-1.5 text-xs font-medium text-brand-blue-light transition hover:text-brand-gold-light"
+        >
+          <Phone className="h-3 w-3" />
+          {phone}
+        </a>
+      );
+    },
+  }),
   columnHelper.accessor((row) => row.statsLifetime.matches, {
     id: "matches",
     header: "MP",
-    cell: (info) => (
-      <span className="text-brand-navy-dark/70">{info.getValue()}</span>
-    ),
-    size: 60,
+    cell: (info) => <span className="text-white/70">{info.getValue()}</span>,
+    size: 55,
   }),
   columnHelper.accessor((row) => row.statsLifetime.goals, {
     id: "goals",
     header: "G",
     cell: (info) => (
-      <span className="font-semibold text-brand-navy-dark">{info.getValue()}</span>
+      <span className="font-semibold text-brand-gold">{info.getValue()}</span>
     ),
-    size: 60,
+    size: 55,
   }),
   columnHelper.accessor((row) => row.statsLifetime.assists, {
     id: "assists",
     header: "A",
     cell: (info) => (
-      <span className="font-semibold text-brand-navy-dark">{info.getValue()}</span>
+      <span className="font-semibold text-brand-blue-light">
+        {info.getValue()}
+      </span>
     ),
-    size: 60,
+    size: 55,
   }),
 ];
 
@@ -128,6 +166,7 @@ export default function PlayerTable({ players }: { players: Player[] }) {
   ]);
   const [posFilters, setPosFilters] = useState<string[]>([]);
   const [search, setSearch] = useState("");
+  const [viewMode, setViewMode] = useState<"table" | "cards">("table");
 
   function togglePosFilter(pos: string) {
     setPosFilters((prev) =>
@@ -135,8 +174,6 @@ export default function PlayerTable({ players }: { players: Player[] }) {
     );
   }
 
-  // Filtering stays in plain JS — cheap even at a few thousand rows,
-  // and keeps the "any selected position" OR logic simple.
   const filteredData = useMemo(() => {
     let result = players;
 
@@ -152,6 +189,7 @@ export default function PlayerTable({ players }: { players: Player[] }) {
         (p) =>
           p.fullName.toLowerCase().includes(q) ||
           (p.nickname && p.nickname.toLowerCase().includes(q)) ||
+          (p.contact?.phone && p.contact.phone.toLowerCase().includes(q)) ||
           String(p.jerseyNumber).includes(q)
       );
     }
@@ -170,7 +208,6 @@ export default function PlayerTable({ players }: { players: Player[] }) {
 
   const rows = table.getRowModel().rows;
 
-  // Virtualizer: only rows near the visible scroll area are actually rendered.
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const rowVirtualizer = useVirtualizer({
     count: rows.length,
@@ -183,153 +220,241 @@ export default function PlayerTable({ players }: { players: Player[] }) {
   const totalHeight = rowVirtualizer.getTotalSize();
   const paddingTop = virtualRows.length > 0 ? virtualRows[0].start : 0;
   const paddingBottom =
-    virtualRows.length > 0 ? totalHeight - virtualRows[virtualRows.length - 1].end : 0;
+    virtualRows.length > 0
+      ? totalHeight - virtualRows[virtualRows.length - 1].end
+      : 0;
 
   return (
     <div className="mt-8">
-      {/* Search */}
-      <div className="relative">
-        <input
-          type="text"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          placeholder="Search by name or jersey number..."
-          className="w-full max-w-sm rounded-sm border border-brand-navy/15 px-3 py-2 text-sm text-brand-navy-dark outline-none focus:border-brand-blue"
-        />
-        {search && (
-          <button
-            onClick={() => setSearch("")}
-            className="absolute right-2 top-1/2 -translate-y-1/2 text-xs text-brand-navy-dark/40 hover:text-brand-navy-dark"
-          >
-            Clear
-          </button>
-        )}
+      {/* Top toolbar: search + view toggle */}
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="relative w-full max-w-sm">
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-white/40" />
+          <Input
+            type="text"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Search by name, jersey #, or phone..."
+            className="pl-9 pr-9"
+          />
+          {search && (
+            <button
+              type="button"
+              onClick={() => setSearch("")}
+              aria-label="Clear search"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-white/45 transition hover:text-white"
+            >
+              <X className="h-4 w-4" />
+            </button>
+          )}
+        </div>
+
+        {/* Motion spring view toggle */}
+        <div className="inline-flex w-fit items-center gap-1 rounded-xl border border-white/12 bg-brand-navy/50 p-1">
+          {(
+            [
+              { id: "table", label: "Table", Icon: Table2 },
+              { id: "cards", label: "3D Cards", Icon: LayoutGrid },
+            ] as const
+          ).map(({ id, label, Icon }) => {
+            const active = viewMode === id;
+            return (
+              <button
+                key={id}
+                type="button"
+                onClick={() => setViewMode(id)}
+                className={`relative inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider transition-colors ${
+                  active ? "text-brand-navy-dark" : "text-white/65 hover:text-white"
+                }`}
+              >
+                {active && (
+                  <motion.span
+                    layoutId="players-view-pill"
+                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                    className="absolute inset-0 rounded-lg bg-brand-gold"
+                  />
+                )}
+                <Icon className="relative z-10 h-3.5 w-3.5" />
+                <span className="relative z-10">{label}</span>
+              </button>
+            );
+          })}
+        </div>
       </div>
 
       {/* Position filter bar (multi-select) */}
       <div className="mt-4 flex flex-wrap items-center gap-2">
-        <button
+        <motion.button
+          type="button"
+          whileTap={{ scale: 0.96 }}
           onClick={() => setPosFilters([])}
-          className={`rounded-sm px-3 py-1.5 text-xs font-semibold uppercase tracking-wide transition ${
+          className={`rounded-lg border px-3 py-1.5 text-xs font-semibold uppercase tracking-wide transition ${
             posFilters.length === 0
-              ? "bg-brand-navy text-white"
-              : "bg-brand-navy/5 text-brand-navy-dark/60 hover:bg-brand-navy/10"
+              ? "border-brand-gold bg-brand-gold text-brand-navy-dark shadow-[0_0_16px_rgba(245,166,35,0.3)]"
+              : "border-white/10 bg-brand-navy/45 text-white/65 hover:border-white/25 hover:text-white"
           }`}
         >
           All ({players.length})
-        </button>
+        </motion.button>
         {ALL_POSITIONS.map((pos) => {
-          const count = players.filter((p) => p.positionsShort.includes(pos)).length;
+          const count = players.filter((p) =>
+            p.positionsShort.includes(pos)
+          ).length;
           if (count === 0) return null;
           const active = posFilters.includes(pos);
           return (
-            <button
+            <motion.button
+              type="button"
               key={pos}
+              whileTap={{ scale: 0.96 }}
               onClick={() => togglePosFilter(pos)}
-              className={`rounded-sm px-3 py-1.5 text-xs font-semibold uppercase tracking-wide transition ${
+              className={`rounded-lg border px-3 py-1.5 text-xs font-semibold uppercase tracking-wide transition ${
                 active
-                  ? `${positionColor[pos] ?? "bg-brand-navy"} text-white`
-                  : "bg-brand-navy/5 text-brand-navy-dark/60 hover:bg-brand-navy/10"
+                  ? `border-transparent ${positionColor[pos] ?? "bg-brand-navy text-white"} shadow-[0_0_14px_rgba(30,79,216,0.35)]`
+                  : "border-white/10 bg-brand-navy/45 text-white/65 hover:border-white/25 hover:text-white"
               }`}
             >
               {pos} ({count})
-            </button>
+            </motion.button>
           );
         })}
       </div>
 
-      <p className="mt-3 text-xs text-brand-navy-dark/40">
+      <p className="mt-3 text-xs text-white/45">
         Showing {rows.length} of {players.length} players
         {posFilters.length > 0 && <> &middot; filtered by {posFilters.join(", ")}</>}
       </p>
 
-      {/* Virtualized table */}
-      <div className="mt-4 overflow-hidden rounded-sm border border-brand-navy/10">
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[640px] border-collapse text-sm">
-            <thead>
-              {table.getHeaderGroups().map((headerGroup) => (
-                <tr
-                  key={headerGroup.id}
-                  className="border-b border-brand-navy/10 bg-brand-navy text-white"
-                >
-                  {headerGroup.headers.map((header) => {
-                    const align = ["matches", "goals", "assists"].includes(header.id)
-                      ? "text-right"
-                      : "text-left";
-                    const sortDir = header.column.getIsSorted();
-                    return (
-                      <th
-                        key={header.id}
-                        onClick={header.column.getToggleSortingHandler()}
-                        className={`cursor-pointer select-none px-4 py-3 font-heading text-xs font-semibold uppercase tracking-wider transition hover:text-brand-gold ${align}`}
-                      >
-                        {header.isPlaceholder
-                          ? null
-                          : flexRender(header.column.columnDef.header, header.getContext())}
-                        {sortDir && (
-                          <span className="ml-1 text-brand-gold">
-                            {sortDir === "asc" ? "▲" : "▼"}
-                          </span>
-                        )}
-                      </th>
-                    );
-                  })}
-                </tr>
-              ))}
-            </thead>
-          </table>
-        </div>
+      {viewMode === "cards" ? (
+        rows.length === 0 ? (
+          <div className="mt-4 rounded-2xl border border-white/10 glass-panel px-4 py-14 text-center text-sm text-white/50">
+            No players found. Try a different search or clear the position
+            filters.
+          </div>
+        ) : (
+          <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {rows.map((row) => (
+              <TiltPlayerCard key={row.original.id} player={row.original} />
+            ))}
+          </div>
+        )
+      ) : (
+        /* Virtualized dark glass table — single table with sticky header for exact column alignment */
+        <div className="mt-4 overflow-hidden rounded-2xl border border-white/12 glass-panel shadow-[0_18px_50px_rgba(3,9,26,0.5)]">
+          <div
+            ref={scrollContainerRef}
+            data-lenis-prevent
+            className="h-[600px] overflow-auto overscroll-contain"
+          >
+            <table className="w-full min-w-[760px] table-fixed border-collapse text-sm">
+              <colgroup>
+                <col className="w-[72px]" />
+                <col className="w-[30%]" />
+                <col className="w-[18%]" />
+                <col className="w-[22%]" />
+                <col className="w-[76px]" />
+                <col className="w-[72px]" />
+                <col className="w-[72px]" />
+              </colgroup>
+              <thead className="sticky top-0 z-10 bg-brand-navy shadow-[0_1px_0_rgba(255,255,255,0.12)]">
+                {table.getHeaderGroups().map((headerGroup) => (
+                  <tr key={headerGroup.id} className="text-white">
+                    {headerGroup.headers.map((header) => {
+                      const align = ["matches", "goals", "assists"].includes(
+                        header.id
+                      )
+                        ? "text-right"
+                        : "text-left";
+                      const sortDir = header.column.getIsSorted();
+                      return (
+                        <th
+                          key={header.id}
+                          onClick={header.column.getToggleSortingHandler()}
+                          className={`cursor-pointer select-none px-4 py-3.5 font-heading text-xs font-semibold uppercase tracking-wider transition hover:text-brand-gold ${align}`}
+                        >
+                          {header.isPlaceholder
+                            ? null
+                            : flexRender(
+                                header.column.columnDef.header,
+                                header.getContext()
+                              )}
+                          {sortDir && (
+                            <span className="ml-1 text-brand-gold">
+                              {sortDir === "asc" ? "▲" : "▼"}
+                            </span>
+                          )}
+                        </th>
+                      );
+                    })}
+                  </tr>
+                ))}
+              </thead>
 
-        {/* Scrollable virtualized body — fixed height viewport */}
-        <div ref={scrollContainerRef} className="h-[600px] overflow-y-auto overflow-x-auto">
-          {rows.length === 0 ? (
-            <p className="px-4 py-12 text-center text-sm text-brand-navy-dark/40">
-              No players found. Try a different search or clear the position filters.
-            </p>
-          ) : (
-            <table className="w-full min-w-[640px] border-collapse text-sm">
               <tbody>
-                {paddingTop > 0 && (
-                  <tr style={{ height: paddingTop }} aria-hidden>
-                    <td colSpan={columns.length} />
-                  </tr>
-                )}
-                {virtualRows.map((virtualRow) => {
-                  const row = rows[virtualRow.index];
-                  return (
-                    <tr
-                      key={row.id}
-                      style={{ height: ROW_HEIGHT }}
-                      className={`border-b border-brand-navy/5 ${
-                        virtualRow.index % 2 === 0 ? "bg-white" : "bg-brand-navy/[0.02]"
-                      } hover:bg-brand-gold/10`}
+                {rows.length === 0 ? (
+                  <tr>
+                    <td
+                      colSpan={columns.length}
+                      className="px-4 py-12 text-center text-sm text-white/45"
                     >
-                      {row.getVisibleCells().map((cell) => {
-                        const align = ["matches", "goals", "assists"].includes(
-                          cell.column.id
-                        )
-                          ? "text-right"
-                          : "text-left";
-                        return (
-                          <td key={cell.id} className={`px-4 py-3 ${align}`}>
-                            {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                          </td>
-                        );
-                      })}
-                    </tr>
-                  );
-                })}
-                {paddingBottom > 0 && (
-                  <tr style={{ height: paddingBottom }} aria-hidden>
-                    <td colSpan={columns.length} />
+                      No players found. Try a different search or clear the
+                      position filters.
+                    </td>
                   </tr>
+                ) : (
+                  <>
+                    {paddingTop > 0 && (
+                      <tr style={{ height: paddingTop }} aria-hidden>
+                        <td colSpan={columns.length} />
+                      </tr>
+                    )}
+                    {virtualRows.map((virtualRow) => {
+                      const row = rows[virtualRow.index];
+                      return (
+                        <tr
+                          key={row.id}
+                          style={{ height: ROW_HEIGHT }}
+                          className={`border-b border-white/[0.06] transition-colors ${
+                            virtualRow.index % 2 === 0
+                              ? "bg-transparent"
+                              : "bg-white/[0.02]"
+                          } hover:bg-brand-blue/20`}
+                        >
+                          {row.getVisibleCells().map((cell) => {
+                            const align = [
+                              "matches",
+                              "goals",
+                              "assists",
+                            ].includes(cell.column.id)
+                              ? "text-right"
+                              : "text-left";
+                            return (
+                              <td
+                                key={cell.id}
+                                className={`truncate px-4 py-3 ${align}`}
+                              >
+                                {flexRender(
+                                  cell.column.columnDef.cell,
+                                  cell.getContext()
+                                )}
+                              </td>
+                            );
+                          })}
+                        </tr>
+                      );
+                    })}
+                    {paddingBottom > 0 && (
+                      <tr style={{ height: paddingBottom }} aria-hidden>
+                        <td colSpan={columns.length} />
+                      </tr>
+                    )}
+                  </>
                 )}
               </tbody>
             </table>
-          )}
+          </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }

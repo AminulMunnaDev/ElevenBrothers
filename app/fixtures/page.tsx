@@ -1,11 +1,18 @@
-import fixtures from "../../data/fixtures.json";
-import venues from "../../data/venues.json";
-import BackButton from "../components/BackButton";
+import { Calendar, MapPin } from "lucide-react";
+import { db } from "@/db";
+import { fixtures, venues } from "@/db/schema";
+import { Badge } from "@/components/ui/badge";
+import KineticText from "../components/KineticText";
+import ScoreMarquee from "../components/ScoreMarquee";
+import ScrollReveal from "../components/ScrollReveal";
+import SpotlightCard from "../components/SpotlightCard";
+
+export const dynamic = "force-dynamic";
 
 const resultStyle: Record<string, string> = {
-  W: "bg-emerald-600",
-  D: "bg-brand-gold-dark",
-  L: "bg-red-600",
+  W: "bg-emerald-500/20 text-emerald-300 border-emerald-400/40",
+  D: "bg-brand-gold-dark/30 text-brand-gold-light border-brand-gold/40",
+  L: "bg-red-500/20 text-red-300 border-red-400/40",
 };
 
 function formatDate(dateStr: string) {
@@ -18,117 +25,163 @@ function formatDate(dateStr: string) {
   });
 }
 
-export default function FixturesPage() {
-  const upcoming = fixtures
+export default async function FixturesPage() {
+  const [allFixtures, allVenues] = await Promise.all([
+    db.select().from(fixtures),
+    db.select().from(venues),
+  ]);
+
+  const venueById = new Map(allVenues.map((v) => [v.id, v]));
+
+  const upcoming = allFixtures
     .filter((f) => f.status === "upcoming")
     .sort((a, b) => a.date.localeCompare(b.date));
 
-  const results = fixtures
+  const results = allFixtures
     .filter((f) => f.status === "completed")
     .sort((a, b) => b.date.localeCompare(a.date));
 
+  const marqueeFixtures = [...allFixtures]
+    .sort((a, b) => b.date.localeCompare(a.date))
+    .map((f) => ({
+      ...f,
+      venueName: f.venueId != null ? venueById.get(f.venueId)?.name : undefined,
+    }));
+
   return (
-    <main className="mx-auto max-w-4xl px-6 py-16">
-      <BackButton href="/" label="Back to Home" />
+    <>
+      <ScoreMarquee fixtures={marqueeFixtures} />
 
-      <p className="mt-6 font-heading text-sm font-semibold uppercase tracking-widest text-brand-blue">
-        Mohammadpur Zone
-      </p>
-      <h1 className="mt-2 font-heading text-4xl font-bold text-brand-navy-dark">
-        Fixtures &amp; Results
-      </h1>
-      <p className="mt-3 max-w-xl text-brand-navy-dark/60">
-        Every Thursday, 9:00 PM &ndash; 10:30 PM. Home matches rotate across
-        our Go 7 grounds in Mohammadpur.
-      </p>
-
-      {/* Upcoming */}
-      <section className="mt-12">
-        <h2 className="font-heading text-xl font-bold text-brand-navy-dark">
-          Upcoming Matches
-        </h2>
-
-        <div className="mt-5 space-y-4">
-          {upcoming.length === 0 && (
-            <p className="text-sm text-brand-navy-dark/50">
-              No upcoming matches scheduled yet.
-            </p>
-          )}
-          {upcoming.map((f) => {
-            const venue = venues.find((v) => v.id === f.venueId);
-            return (
-              <div
-                key={f.id}
-                className="flex flex-col gap-4 rounded-sm border border-brand-navy/10 bg-white p-5 sm:flex-row sm:items-center sm:justify-between"
-              >
-                <div className="flex items-center gap-4">
-                  <div className="flex w-16 shrink-0 flex-col items-center rounded-sm bg-brand-navy py-2 text-white">
-                    <span className="font-heading text-xs uppercase tracking-wider text-brand-gold">
-                      {new Date(f.date).toLocaleDateString("en-GB", { month: "short" })}
-                    </span>
-                    <span className="font-heading text-2xl font-bold">
-                      {new Date(f.date).getDate()}
-                    </span>
-                  </div>
-                  <div>
-                    <p className="font-heading text-lg font-bold text-brand-navy-dark">
-                      Mohammadpur vs {f.opponentName}
-                    </p>
-                    <p className="text-sm text-brand-navy-dark/50">
-                      {formatDate(f.date)} &middot; {f.time}
-                      {venue && <> &middot; {venue.name}</>}
-                    </p>
-                  </div>
-                </div>
-                <span className="w-fit rounded-sm bg-brand-blue/10 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-brand-blue">
-                  vs {f.opponentZone}
-                </span>
-              </div>
-            );
-          })}
+      <main className="mx-auto max-w-5xl px-6 py-14">
+        <div>
+          <Badge variant="blue">Mohammadpur Zone</Badge>
+          <KineticText
+            as="h1"
+            triggerOnScroll={false}
+            className="mt-3 font-heading text-4xl font-bold uppercase text-white sm:text-5xl"
+          >
+            Fixtures &amp; Results
+          </KineticText>
+          <p className="mt-3 max-w-xl text-white/60">
+            Every Thursday, 9:00 PM &ndash; 10:30 PM. Home matches rotate across
+            our Go 7 grounds in Mohammadpur.
+          </p>
         </div>
-      </section>
 
-      {/* Results */}
-      <section className="mt-14">
-        <h2 className="font-heading text-xl font-bold text-brand-navy-dark">
-          Recent Results
-        </h2>
+        {/* Upcoming */}
+        <section className="mt-12">
+          <div className="flex items-center gap-2.5">
+            <Calendar className="h-5 w-5 text-brand-gold" />
+            <h2 className="font-heading text-2xl font-bold uppercase text-white">
+              Upcoming Matches
+            </h2>
+          </div>
 
-        <div className="mt-5 divide-y divide-brand-navy/10 rounded-sm border border-brand-navy/10 bg-white">
-          {results.map((f) => {
-            const venue = venues.find((v) => v.id === f.venueId);
-            return (
-              <div
-                key={f.id}
-                className="flex items-center justify-between gap-4 px-5 py-4"
-              >
-                <div>
-                  <p className="font-heading font-semibold text-brand-navy-dark">
-                    Mohammadpur vs {f.opponentName}
-                  </p>
-                  <p className="text-xs text-brand-navy-dark/50">
-                    {formatDate(f.date)}
-                    {venue && <> &middot; {venue.name}</>}
-                  </p>
-                </div>
-                <div className="flex items-center gap-3">
-                  <span className="font-heading text-lg font-bold text-brand-navy-dark">
-                    {f.scoreFor} &ndash; {f.scoreAgainst}
-                  </span>
-                  <span
-                    className={`flex h-7 w-7 items-center justify-center rounded-full font-heading text-xs font-bold text-white ${
-                      resultStyle[f.result ?? ""] ?? "bg-brand-navy"
-                    }`}
+          <ScrollReveal className="mt-5 space-y-4">
+            {upcoming.length === 0 && (
+              <p className="text-sm text-white/50">
+                No upcoming matches scheduled yet.
+              </p>
+            )}
+            {upcoming.map((f) => {
+              const venue =
+                f.venueId != null ? venueById.get(f.venueId) : undefined;
+              return (
+                <div key={f.id} data-reveal>
+                  <SpotlightCard
+                    glowColor="blue"
+                    className="p-5 sm:p-6"
                   >
-                    {f.result}
-                  </span>
+                    <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                      <div className="flex items-center gap-4">
+                        <div className="flex w-16 shrink-0 flex-col items-center rounded-xl border border-brand-gold/35 bg-brand-navy-dark/90 py-2.5 text-white shadow-[0_0_20px_rgba(245,166,35,0.16)]">
+                          <span className="font-heading text-[11px] uppercase tracking-widest text-brand-gold">
+                            {new Date(f.date).toLocaleDateString("en-GB", {
+                              month: "short",
+                            })}
+                          </span>
+                          <span className="font-heading text-2xl font-bold leading-tight">
+                            {new Date(f.date).getDate()}
+                          </span>
+                        </div>
+                        <div>
+                          <p className="font-heading text-xl font-bold text-white">
+                            Mohammadpur vs{" "}
+                            <span className="text-brand-gold-light">
+                              {f.opponentName}
+                            </span>
+                          </p>
+                          <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-white/55">
+                            <span>
+                              {formatDate(f.date)} &middot; {f.time}
+                            </span>
+                            {venue && (
+                              <span className="inline-flex items-center gap-1 text-brand-blue-light">
+                                <MapPin className="h-3.5 w-3.5" />
+                                {venue.name}
+                              </span>
+                            )}
+                          </p>
+                        </div>
+                      </div>
+                      <Badge variant="blue" className="w-fit">
+                        vs {f.opponentZone}
+                      </Badge>
+                    </div>
+                  </SpotlightCard>
                 </div>
-              </div>
-            );
-          })}
-        </div>
-      </section>
-    </main>
+              );
+            })}
+          </ScrollReveal>
+        </section>
+
+        {/* Results */}
+        <section className="mt-14">
+          <h2 className="font-heading text-2xl font-bold uppercase text-white">
+            Recent Results
+          </h2>
+
+          <ScrollReveal className="mt-5">
+            <div data-reveal>
+              <SpotlightCard glowColor="gold" className="divide-y divide-white/10">
+                {results.map((f) => {
+                  const venue =
+                    f.venueId != null ? venueById.get(f.venueId) : undefined;
+                  return (
+                    <div
+                      key={f.id}
+                      className="flex items-center justify-between gap-4 px-5 py-4 transition hover:bg-white/[0.03] sm:px-6"
+                    >
+                      <div>
+                        <p className="font-heading text-lg font-semibold text-white">
+                          Mohammadpur vs {f.opponentName}
+                        </p>
+                        <p className="text-xs text-white/50">
+                          {formatDate(f.date)}
+                          {venue && <> &middot; {venue.name}</>}
+                        </p>
+                      </div>
+                      <div className="flex items-center gap-3">
+                        <span className="font-heading text-xl font-bold text-white">
+                          {f.scoreFor} &ndash; {f.scoreAgainst}
+                        </span>
+                        <span
+                          className={`flex h-8 w-8 items-center justify-center rounded-full border font-heading text-xs font-bold ${
+                            resultStyle[f.result ?? ""] ??
+                            "border-white/20 bg-brand-navy text-white"
+                          }`}
+                        >
+                          {f.result}
+                        </span>
+                      </div>
+                    </div>
+                  );
+                })}
+              </SpotlightCard>
+            </div>
+          </ScrollReveal>
+        </section>
+      </main>
+    </>
   );
 }

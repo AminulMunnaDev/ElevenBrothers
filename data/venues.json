@@ -9,7 +9,9 @@
     "capacity": "5-a-side / 7-a-side",
     "playDay": "Thursday",
     "playTime": "9:00 PM - 10:30 PM",
-    "notes": "Primary matchday venue for the Mohammadpur main squad."
+    "notes": "Primary matchday venue for the Mohammadpur main squad.",
+    "latitude": 23.7588,
+    "longitude": 90.3587
   },
   {
     "id": 2,
@@ -21,7 +23,9 @@
     "capacity": "5-a-side / 7-a-side",
     "playDay": "Thursday",
     "playTime": "9:00 PM - 10:30 PM",
-    "notes": "Secondary ground used for overflow matches and training."
+    "notes": "Secondary ground used for overflow matches and training.",
+    "latitude": 23.7583,
+    "longitude": 90.3593
   },
   {
     "id": 3,
@@ -33,6 +37,8 @@
     "capacity": "5-a-side / 7-a-side",
     "playDay": "Thursday",
     "playTime": "9:00 PM - 10:30 PM",
-    "notes": "Used for inter-zone matches against visiting squads."
+    "notes": "Used for inter-zone matches against visiting squads.",
+    "latitude": 23.7579,
+    "longitude": 90.3599
   }
 ]

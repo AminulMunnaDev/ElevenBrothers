@@ -1,10 +1,7 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #0d0d0d;
-
-  /* Brand colors */
+  /* Exact club brand colors */
   --brand-navy: #0a1f5c;
   --brand-navy-dark: #071433;
   --brand-blue: #1e4fd8;
@@ -12,11 +9,49 @@
   --brand-gold: #f5a623;
   --brand-gold-light: #ffc94d;
   --brand-gold-dark: #c97f0e;
+
+  /* Dark stadium-night semantic tokens (built on club palette) */
+  --background: var(--brand-navy-dark);
+  --foreground: #f4f7ff;
+  --card: rgba(10, 31, 92, 0.45);
+  --card-foreground: #f4f7ff;
+  --popover: #0a1f5c;
+  --popover-foreground: #f4f7ff;
+  --primary: var(--brand-gold);
+  --primary-foreground: var(--brand-navy-dark);
+  --secondary: var(--brand-navy);
+  --secondary-foreground: #f4f7ff;
+  --muted: rgba(10, 31, 92, 0.55);
+  --muted-foreground: rgba(244, 247, 255, 0.64);
+  --accent: var(--brand-blue);
+  --accent-foreground: #ffffff;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: rgba(255, 255, 255, 0.1);
+  --input: rgba(255, 255, 255, 0.14);
+  --ring: var(--brand-gold);
+  --radius: 0.75rem;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
 
   --color-brand-navy: var(--brand-navy);
   --color-brand-navy-dark: var(--brand-navy-dark);
@@ -31,21 +66,163 @@
   --font-heading: var(--font-oswald);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background-color: var(--brand-navy-dark);
+  color-scheme: dark;
+  height: auto;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--brand-navy-dark);
   color: var(--foreground);
   font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  overflow-x: clip;
 }
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading), Arial, Helvetica, sans-serif;
   font-weight: 700;
   letter-spacing: 0.02em;
+}
+
+/* Subtle tactical pitch grid texture */
+.stadium-grid {
+  background-image:
+    linear-gradient(to right, rgba(77, 127, 255, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(77, 127, 255, 0.055) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Glass surface (club navy glassmorphism) */
+.glass-panel {
+  background: linear-gradient(
+    145deg,
+    rgba(10, 31, 92, 0.56) 0%,
+    rgba(7, 20, 51, 0.82) 100%
+  );
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Pure CSS GPU-accelerated stadium floodlight & gradient sweep animations */
+@keyframes floodlight-pulse {
+  0%, 100% {
+    opacity: 0.06;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    opacity: 0.1;
+    transform: translate3d(0, 0, 0) scale(1.06);
+  }
+}
+
+@keyframes pitch-sweep {
+  0% {
+    opacity: 0.045;
+    transform: translate3d(-18%, -8%, 0) rotate(-12deg);
+  }
+  50% {
+    opacity: 0.09;
+    transform: translate3d(18%, 8%, 0) rotate(-12deg);
+  }
+  100% {
+    opacity: 0.045;
+    transform: translate3d(-18%, -8%, 0) rotate(-12deg);
+  }
+}
+
+.animate-floodlight-left {
+  animation: floodlight-pulse 11s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-floodlight-right {
+  animation: floodlight-pulse 13s ease-in-out 2.5s infinite;
+  will-change: transform, opacity;
+}
+
+.animate-pitch-sweep {
+  animation: pitch-sweep 18s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Infinite live-score marquee */
+@keyframes score-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-score-marquee {
+  display: flex;
+  width: max-content;
+  animation: score-marquee 38s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-score-marquee {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-score-marquee,
+  .animate-floodlight-left,
+  .animate-floodlight-right,
+  .animate-pitch-sweep {
+    animation: none !important;
+  }
+
+  html {
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Dark stadium theme overrides for Leaflet map popups & controls */
+.leaflet-container {
+  background: #071433;
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  background: #071433;
+  color: #f4f7ff;
+  border: 1px solid rgba(245, 166, 35, 0.35);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
+}
+
+.leaflet-popup-content {
+  margin: 12px 14px;
+}
+
+.leaflet-popup-close-button {
+  color: rgba(255, 255, 255, 0.6) !important;
+}
+
+.leaflet-popup-close-button:hover {
+  color: #f5a623 !important;
+}
+
+.leaflet-control-attribution {
+  background: rgba(7, 20, 51, 0.82) !important;
+  color: rgba(255, 255, 255, 0.55) !important;
+}
+
+.leaflet-control-attribution a {
+  color: #4d7fff !important;
 }

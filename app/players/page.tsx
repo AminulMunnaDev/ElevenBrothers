@@ -1,24 +1,37 @@
-import Link from "next/link";
-import players from "../../data/players.json";
+import { asc } from "drizzle-orm";
+import { db } from "@/db";
+import { players } from "@/db/schema";
+import { Badge } from "@/components/ui/badge";
 import PlayerTable from "./PlayerTable";
-import BackButton from "../components/BackButton";
+import KineticText from "../components/KineticText";
 
-export default function PlayersPage() {
+export const dynamic = "force-dynamic";
+
+export default async function PlayersPage() {
+  const allPlayers = await db
+    .select()
+    .from(players)
+    .orderBy(asc(players.jerseyNumber));
+
   return (
-    <main className="mx-auto max-w-6xl px-6 py-16">
-      <BackButton href="/" label="Back to Home" />
-      <p className="mt-6 font-heading text-sm font-semibold uppercase tracking-widest text-brand-blue">
-        Mohammadpur Zone
-      </p>
-      <h1 className="mt-2 font-heading text-4xl font-bold text-brand-navy-dark">
-        Squad
-      </h1>
-      <p className="mt-3 max-w-xl text-brand-navy-dark/60">
-        {players.length} registered players. Click a column to sort, click a
-        name for the full profile.
-      </p>
+    <main className="mx-auto max-w-6xl px-6 py-14">
+      <div>
+        <Badge variant="blue">Mohammadpur Zone</Badge>
+        <KineticText
+          as="h1"
+          triggerOnScroll={false}
+          className="mt-3 font-heading text-4xl font-bold uppercase text-white sm:text-5xl"
+        >
+          Squad Roster
+        </KineticText>
+        <p className="mt-3 max-w-xl text-white/60">
+          {allPlayers.length} registered players. Click a column to sort, filter
+          by position, switch between table and 3D tilt cards, or click any
+          player for their radar chart &amp; full profile.
+        </p>
+      </div>
 
-      <PlayerTable players={players} />
+      <PlayerTable players={allPlayers} />
     </main>
   );
 }
