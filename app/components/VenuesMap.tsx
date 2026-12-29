@@ -43,12 +43,13 @@ const TILE_LAYERS = {
 };
 
 function createPinIcon(active: boolean) {
-  const bg = active ? "#f5a623" : "#1e4fd8";
-  const ring = active ? "rgba(245, 166, 35, 0.45)" : "rgba(77, 127, 255, 0.4)";
-  const text = active ? "#071433" : "#ffffff";
+  const bg = active ? "#F5B82E" : "#0047AB";
+  const ring = active ? "rgba(245, 184, 46, 0.45)" : "rgba(0, 71, 171, 0.4)";
+  const text = active ? "#001B52" : "#F8FAFF";
+  const border = active ? "#001B52" : "#F8FAFF";
   return L.divIcon({
     className: "custom-stadium-pin",
-    html: `<div style="position:relative;display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:9999px;background:${bg};color:${text};border:2.5px solid #ffc94d;box-shadow:0 0 0 6px ${ring}, 0 8px 20px rgba(0,0,0,0.55);font-weight:800;font-size:13px;">11</div>`,
+    html: `<div style="position:relative;display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:9999px;background:${bg};color:${text};border:2.5px solid ${border};box-shadow:0 0 0 6px ${ring}, 0 8px 20px rgba(0,18,62,0.5);font-weight:800;font-size:13px;">11</div>`,
     iconSize: [36, 36],
     iconAnchor: [18, 18],
     popupAnchor: [0, -18],
@@ -58,7 +59,7 @@ function createPinIcon(active: boolean) {
 function createUserDotIcon() {
   return L.divIcon({
     className: "custom-user-pin",
-    html: `<div style="width:18px;height:18px;border-radius:9999px;background:#4d7fff;border:3px solid #ffffff;box-shadow:0 0 0 8px rgba(77,127,255,0.35), 0 4px 12px rgba(0,0,0,0.45);"></div>`,
+    html: `<div style="width:18px;height:18px;border-radius:9999px;background:#F5B82E;border:3px solid #002366;box-shadow:0 0 0 8px rgba(245,184,46,0.35), 0 4px 12px rgba(0,18,62,0.45);"></div>`,
     iconSize: [18, 18],
     iconAnchor: [9, 9],
     popupAnchor: [0, -10],
@@ -184,12 +185,12 @@ export default function VenuesMap({
 
       marker.bindPopup(`
         <div style="min-width:200px;">
-          <div style="font-weight:700;font-size:15px;color:#ffc94d;">${escapeHtml(v.name)}</div>
-          <div style="font-size:12px;color:rgba(244,247,255,0.78);margin-top:3px;">${escapeHtml(v.address)}</div>
-          <div style="font-size:11px;color:rgba(244,247,255,0.55);margin-top:6px;">${escapeHtml(v.playDay)} &middot; ${escapeHtml(v.playTime)}</div>
+          <div style="font-weight:800;font-size:15px;color:#0047AB;">${escapeHtml(v.name)}</div>
+          <div style="font-size:12px;color:#3A568C;margin-top:3px;">${escapeHtml(v.address)}</div>
+          <div style="font-size:11px;color:#001B52;margin-top:6px;font-weight:600;">${escapeHtml(v.playDay)} &middot; ${escapeHtml(v.playTime)}</div>
           <div style="display:flex;gap:12px;margin-top:9px;font-size:11px;font-weight:700;">
-            <a href="${gmapsDirUrl}" target="_blank" rel="noopener noreferrer" style="color:#f5a623;text-decoration:underline;">Google Directions</a>
-            <a href="${osmUrl}" target="_blank" rel="noopener noreferrer" style="color:#4d7fff;text-decoration:underline;">OpenStreetMap</a>
+            <a href="${gmapsDirUrl}" target="_blank" rel="noopener noreferrer" style="color:#0047AB;text-decoration:underline;">Google Directions</a>
+            <a href="${osmUrl}" target="_blank" rel="noopener noreferrer" style="color:#3A568C;text-decoration:underline;">OpenStreetMap</a>
           </div>
         </div>
       `);
@@ -230,7 +231,7 @@ export default function VenuesMap({
       })
         .addTo(map)
         .bindPopup(
-          `<div style="font-weight:700;font-size:12px;color:#4d7fff;">Your Location</div>`
+          `<div style="font-weight:700;font-size:12px;color:#0047AB;">Your Location</div>`
         );
     }
   }, [userLocation, pickerMode]);
@@ -290,7 +291,7 @@ export default function VenuesMap({
   return (
     <div
       data-lenis-prevent
-      className="relative overflow-hidden rounded-2xl border border-white/15 bg-brand-navy-dark shadow-[0_18px_50px_rgba(3,9,26,0.55)]"
+      className="relative overflow-hidden rounded-2xl border-2 border-brand-snow/85 bg-brand-cobalt-deep shadow-[0_18px_50px_rgba(0,18,62,0.5)]"
     >
       <div ref={containerRef} className={`w-full ${heightClass}`} />
 
@@ -298,16 +299,16 @@ export default function VenuesMap({
       <button
         type="button"
         onClick={() => setMapStyle((s) => (s === "dark" ? "street" : "dark"))}
-        className="absolute right-3 top-3 z-[400] inline-flex items-center gap-1.5 rounded-lg border border-white/15 bg-brand-navy-dark/90 px-3 py-1.5 text-xs font-semibold text-white shadow-lg backdrop-blur-md transition hover:border-brand-gold/60 hover:text-brand-gold-light"
+        className="absolute right-3 top-3 z-[400] inline-flex items-center gap-1.5 rounded-lg border border-brand-snow/25 bg-brand-cobalt-deep/95 px-3 py-1.5 text-xs font-semibold text-brand-snow shadow-lg backdrop-blur-md transition hover:border-brand-lime hover:text-brand-lime"
       >
-        <Layers className="h-3.5 w-3.5 text-brand-gold" />
+        <Layers className="h-3.5 w-3.5 text-brand-lime" />
         {mapStyle === "dark" ? "Street Map" : "Dark Stadium"}
       </button>
 
       {pickerMode && (
-        <div className="pointer-events-none absolute bottom-3 left-3 z-[400] inline-flex items-center gap-1.5 rounded-full border border-brand-gold/40 bg-brand-navy-dark/90 px-3 py-1 text-[11px] font-semibold text-brand-gold-light backdrop-blur-md">
+        <div className="pointer-events-none absolute bottom-3 left-3 z-[400] inline-flex items-center gap-1.5 rounded-full border border-brand-lime/70 bg-brand-cobalt-deep/95 px-3 py-1 text-[11px] font-semibold text-brand-lime backdrop-blur-md">
           <MapPin className="h-3.5 w-3.5" />
-          Click map or drag the gold pin to place the turf
+          Click map or drag the solar gold pin to place the turf
         </div>
       )}
     </div>

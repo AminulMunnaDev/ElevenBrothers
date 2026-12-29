@@ -27,6 +27,7 @@ type Player = {
   positionShort: string;
   status: string;
   photo: string | null;
+  leadershipRole?: "captain" | "vice_captain" | null;
   contact: {
     phone: string | null;
     guardianContact: string | null;
@@ -44,16 +45,16 @@ type Player = {
 const ALL_POSITIONS = ["GK", "CB", "LB", "RB", "DM", "CM", "AM", "LW", "RW", "CF"];
 
 const positionColor: Record<string, string> = {
-  GK: "bg-brand-gold-dark text-white",
-  CB: "bg-brand-blue text-white",
-  LB: "bg-brand-blue text-white",
-  RB: "bg-brand-blue text-white",
-  DM: "bg-brand-blue-light text-white",
-  CM: "bg-brand-blue-light text-white",
-  AM: "bg-brand-navy border border-brand-blue-light/50 text-white",
-  LW: "bg-brand-navy border border-brand-blue-light/50 text-white",
-  RW: "bg-brand-navy border border-brand-blue-light/50 text-white",
-  CF: "bg-brand-gold text-brand-navy-dark",
+  GK: "bg-brand-cobalt-deep text-brand-lime",
+  CB: "bg-brand-cobalt text-brand-snow",
+  LB: "bg-brand-cobalt text-brand-snow",
+  RB: "bg-brand-cobalt text-brand-snow",
+  DM: "bg-brand-cobalt-bright text-brand-snow",
+  CM: "bg-brand-cobalt-bright text-brand-snow",
+  AM: "bg-brand-cobalt-mid text-brand-snow",
+  LW: "bg-brand-cobalt-mid text-brand-snow",
+  RW: "bg-brand-cobalt-mid text-brand-snow",
+  CF: "bg-brand-lime text-brand-ink",
 };
 
 const columnHelper = createColumnHelper<Player>();
@@ -63,7 +64,7 @@ const columns = [
   columnHelper.accessor("jerseyNumber", {
     header: "#",
     cell: (info) => (
-      <span className="font-heading text-base font-bold text-brand-gold">
+      <span className="font-heading text-base font-bold text-brand-cobalt">
         {info.getValue()}
       </span>
     ),
@@ -84,12 +85,28 @@ const columns = [
           <div>
             <Link
               href={`/players/${p.id}`}
-              className="font-semibold text-white transition hover:text-brand-gold-light"
+              className="font-semibold text-brand-ink transition hover:text-brand-cobalt"
             >
               {p.nickname ?? p.fullName}
             </Link>
+            {p.leadershipRole === "captain" && (
+              <span
+                title="Zone Captain"
+                className="ml-2 inline-flex items-center rounded bg-brand-lime px-1.5 py-0.5 font-heading text-[10px] font-bold uppercase tracking-wider text-brand-ink"
+              >
+                C
+              </span>
+            )}
+            {p.leadershipRole === "vice_captain" && (
+              <span
+                title="Vice Captain"
+                className="ml-2 inline-flex items-center rounded bg-brand-cobalt-deep px-1.5 py-0.5 font-heading text-[10px] font-bold uppercase tracking-wider text-brand-lime"
+              >
+                VC
+              </span>
+            )}
             {p.status !== "Active" && (
-              <span className="ml-2 rounded-full border border-red-400/35 bg-red-500/20 px-2 py-0.5 text-[10px] font-semibold uppercase text-red-300">
+              <span className="ml-2 rounded-full border border-rose-500/35 bg-rose-500/12 px-2 py-0.5 text-[10px] font-semibold uppercase text-rose-600">
                 {p.status}
               </span>
             )}
@@ -105,8 +122,8 @@ const columns = [
         {info.row.original.positionsShort.map((pos) => (
           <span
             key={pos}
-            className={`inline-block rounded-md px-2 py-0.5 font-heading text-xs font-semibold ${
-              positionColor[pos] ?? "bg-brand-navy text-white"
+            className={`inline-block rounded-md px-2 py-0.5 font-heading text-xs font-bold ${
+              positionColor[pos] ?? "bg-brand-cobalt text-brand-snow"
             }`}
           >
             {pos}
@@ -121,12 +138,12 @@ const columns = [
     cell: (info) => {
       const phone = info.getValue();
       if (!phone) {
-        return <span className="text-xs text-white/30">—</span>;
+        return <span className="text-xs text-brand-ink-muted/50">—</span>;
       }
       return (
         <a
           href={`tel:${phone}`}
-          className="inline-flex items-center gap-1.5 text-xs font-medium text-brand-blue-light transition hover:text-brand-gold-light"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-cobalt transition hover:text-brand-cobalt-bright"
         >
           <Phone className="h-3 w-3" />
           {phone}
@@ -137,14 +154,18 @@ const columns = [
   columnHelper.accessor((row) => row.statsLifetime.matches, {
     id: "matches",
     header: "MP",
-    cell: (info) => <span className="text-white/70">{info.getValue()}</span>,
+    cell: (info) => (
+      <span className="font-medium text-brand-ink-muted">{info.getValue()}</span>
+    ),
     size: 55,
   }),
   columnHelper.accessor((row) => row.statsLifetime.goals, {
     id: "goals",
     header: "G",
     cell: (info) => (
-      <span className="font-semibold text-brand-gold">{info.getValue()}</span>
+      <span className="rounded-md bg-brand-lime/70 px-2 py-0.5 font-heading font-bold text-brand-ink">
+        {info.getValue()}
+      </span>
     ),
     size: 55,
   }),
@@ -152,9 +173,7 @@ const columns = [
     id: "assists",
     header: "A",
     cell: (info) => (
-      <span className="font-semibold text-brand-blue-light">
-        {info.getValue()}
-      </span>
+      <span className="font-bold text-brand-cobalt">{info.getValue()}</span>
     ),
     size: 55,
   }),
@@ -229,20 +248,20 @@ export default function PlayerTable({ players }: { players: Player[] }) {
       {/* Top toolbar: search + view toggle */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="relative w-full max-w-sm">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-white/40" />
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-brand-ink-muted" />
           <Input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by name, jersey #, or phone..."
-            className="pl-9 pr-9"
+            className="pl-9 pr-9 shadow-sm"
           />
           {search && (
             <button
               type="button"
               onClick={() => setSearch("")}
               aria-label="Clear search"
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-white/45 transition hover:text-white"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-brand-ink-muted transition hover:text-brand-ink"
             >
               <X className="h-4 w-4" />
             </button>
@@ -250,7 +269,7 @@ export default function PlayerTable({ players }: { players: Player[] }) {
         </div>
 
         {/* Motion spring view toggle */}
-        <div className="inline-flex w-fit items-center gap-1 rounded-xl border border-white/12 bg-brand-navy/50 p-1">
+        <div className="inline-flex w-fit items-center gap-1 rounded-xl border border-brand-snow/20 bg-brand-cobalt-deep/80 p-1">
           {(
             [
               { id: "table", label: "Table", Icon: Table2 },
@@ -263,15 +282,17 @@ export default function PlayerTable({ players }: { players: Player[] }) {
                 key={id}
                 type="button"
                 onClick={() => setViewMode(id)}
-                className={`relative inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider transition-colors ${
-                  active ? "text-brand-navy-dark" : "text-white/65 hover:text-white"
+                className={`relative inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider transition-colors ${
+                  active
+                    ? "text-brand-ink"
+                    : "text-brand-snow/75 hover:text-brand-snow"
                 }`}
               >
                 {active && (
                   <motion.span
                     layoutId="players-view-pill"
                     transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                    className="absolute inset-0 rounded-lg bg-brand-gold"
+                    className="absolute inset-0 rounded-lg bg-brand-lime"
                   />
                 )}
                 <Icon className="relative z-10 h-3.5 w-3.5" />
@@ -282,16 +303,16 @@ export default function PlayerTable({ players }: { players: Player[] }) {
         </div>
       </div>
 
-      {/* Position filter bar (multi-select) */}
+      {/* Position filter bar */}
       <div className="mt-4 flex flex-wrap items-center gap-2">
         <motion.button
           type="button"
           whileTap={{ scale: 0.96 }}
           onClick={() => setPosFilters([])}
-          className={`rounded-lg border px-3 py-1.5 text-xs font-semibold uppercase tracking-wide transition ${
+          className={`rounded-lg border px-3 py-1.5 text-xs font-bold uppercase tracking-wide transition ${
             posFilters.length === 0
-              ? "border-brand-gold bg-brand-gold text-brand-navy-dark shadow-[0_0_16px_rgba(245,166,35,0.3)]"
-              : "border-white/10 bg-brand-navy/45 text-white/65 hover:border-white/25 hover:text-white"
+              ? "border-brand-lime bg-brand-lime text-brand-ink shadow-[0_0_16px_rgba(245,184,46,0.34)]"
+              : "border-brand-snow/20 bg-brand-cobalt-deep/65 text-brand-snow/80 hover:border-brand-snow/50 hover:text-brand-snow"
           }`}
         >
           All ({players.length})
@@ -308,10 +329,10 @@ export default function PlayerTable({ players }: { players: Player[] }) {
               key={pos}
               whileTap={{ scale: 0.96 }}
               onClick={() => togglePosFilter(pos)}
-              className={`rounded-lg border px-3 py-1.5 text-xs font-semibold uppercase tracking-wide transition ${
+              className={`rounded-lg border px-3 py-1.5 text-xs font-bold uppercase tracking-wide transition ${
                 active
-                  ? `border-transparent ${positionColor[pos] ?? "bg-brand-navy text-white"} shadow-[0_0_14px_rgba(30,79,216,0.35)]`
-                  : "border-white/10 bg-brand-navy/45 text-white/65 hover:border-white/25 hover:text-white"
+                  ? "border-brand-lime bg-brand-lime text-brand-ink shadow-[0_0_14px_rgba(245,184,46,0.36)]"
+                  : "border-brand-snow/20 bg-brand-cobalt-deep/65 text-brand-snow/80 hover:border-brand-snow/50 hover:text-brand-snow"
               }`}
             >
               {pos} ({count})
@@ -320,14 +341,14 @@ export default function PlayerTable({ players }: { players: Player[] }) {
         })}
       </div>
 
-      <p className="mt-3 text-xs text-white/45">
+      <p className="mt-3 text-xs text-brand-snow/70">
         Showing {rows.length} of {players.length} players
         {posFilters.length > 0 && <> &middot; filtered by {posFilters.join(", ")}</>}
       </p>
 
       {viewMode === "cards" ? (
         rows.length === 0 ? (
-          <div className="mt-4 rounded-2xl border border-white/10 glass-panel px-4 py-14 text-center text-sm text-white/50">
+          <div className="mt-4 rounded-2xl snow-panel px-4 py-14 text-center text-sm text-brand-ink-muted">
             No players found. Try a different search or clear the position
             filters.
           </div>
@@ -339,8 +360,8 @@ export default function PlayerTable({ players }: { players: Player[] }) {
           </div>
         )
       ) : (
-        /* Virtualized dark glass table — single table with sticky header for exact column alignment */
-        <div className="mt-4 overflow-hidden rounded-2xl border border-white/12 glass-panel shadow-[0_18px_50px_rgba(3,9,26,0.5)]">
+        /* Virtualized Snow White table with Cobalt Blue sticky header */
+        <div className="mt-4 overflow-hidden rounded-2xl snow-panel">
           <div
             ref={scrollContainerRef}
             data-lenis-prevent
@@ -356,9 +377,9 @@ export default function PlayerTable({ players }: { players: Player[] }) {
                 <col className="w-[72px]" />
                 <col className="w-[72px]" />
               </colgroup>
-              <thead className="sticky top-0 z-10 bg-brand-navy shadow-[0_1px_0_rgba(255,255,255,0.12)]">
+              <thead className="sticky top-0 z-10 bg-brand-cobalt-deep text-brand-snow shadow-sm">
                 {table.getHeaderGroups().map((headerGroup) => (
-                  <tr key={headerGroup.id} className="text-white">
+                  <tr key={headerGroup.id}>
                     {headerGroup.headers.map((header) => {
                       const align = ["matches", "goals", "assists"].includes(
                         header.id
@@ -370,7 +391,7 @@ export default function PlayerTable({ players }: { players: Player[] }) {
                         <th
                           key={header.id}
                           onClick={header.column.getToggleSortingHandler()}
-                          className={`cursor-pointer select-none px-4 py-3.5 font-heading text-xs font-semibold uppercase tracking-wider transition hover:text-brand-gold ${align}`}
+                          className={`cursor-pointer select-none px-4 py-3.5 font-heading text-xs font-semibold uppercase tracking-wider transition hover:text-brand-lime ${align}`}
                         >
                           {header.isPlaceholder
                             ? null
@@ -379,7 +400,7 @@ export default function PlayerTable({ players }: { players: Player[] }) {
                                 header.getContext()
                               )}
                           {sortDir && (
-                            <span className="ml-1 text-brand-gold">
+                            <span className="ml-1 text-brand-lime">
                               {sortDir === "asc" ? "▲" : "▼"}
                             </span>
                           )}
@@ -395,7 +416,7 @@ export default function PlayerTable({ players }: { players: Player[] }) {
                   <tr>
                     <td
                       colSpan={columns.length}
-                      className="px-4 py-12 text-center text-sm text-white/45"
+                      className="px-4 py-12 text-center text-sm text-brand-ink-muted"
                     >
                       No players found. Try a different search or clear the
                       position filters.
@@ -414,11 +435,11 @@ export default function PlayerTable({ players }: { players: Player[] }) {
                         <tr
                           key={row.id}
                           style={{ height: ROW_HEIGHT }}
-                          className={`border-b border-white/[0.06] transition-colors ${
+                          className={`border-b border-brand-snow-border/70 transition-colors ${
                             virtualRow.index % 2 === 0
-                              ? "bg-transparent"
-                              : "bg-white/[0.02]"
-                          } hover:bg-brand-blue/20`}
+                              ? "bg-white"
+                              : "bg-brand-snow-soft/65"
+                          } hover:bg-brand-lime/18`}
                         >
                           {row.getVisibleCells().map((cell) => {
                             const align = [

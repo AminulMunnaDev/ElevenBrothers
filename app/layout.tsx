@@ -32,7 +32,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} ${oswald.variable} dark antialiased`}
     >
-      <body className="min-h-screen flex flex-col bg-brand-navy-dark text-foreground">
+      <body className="min-h-screen flex flex-col bg-brand-cobalt-deep text-brand-snow">
         <AppProviders>
           <StadiumBackground />
           <div className="relative z-10 flex min-h-screen flex-col">

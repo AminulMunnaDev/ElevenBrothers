@@ -12,7 +12,8 @@ const ALLOWED_TYPES: Record<string, string> = {
   "image/gif": ".gif",
 };
 
-const MAX_BYTES = 5 * 1024 * 1024; // 5 MB
+const ALLOWED_FOLDERS = new Set(["players", "gallery"]);
+const MAX_BYTES = 8 * 1024 * 1024; // 8 MB
 
 export async function POST(request: Request) {
   const authed = await isAdminAuthenticated();
@@ -26,6 +27,11 @@ export async function POST(request: Request) {
   try {
     const formData = await request.formData();
     const file = formData.get("file");
+    const rawFolder = formData.get("folder");
+    const folder =
+      typeof rawFolder === "string" && ALLOWED_FOLDERS.has(rawFolder)
+        ? rawFolder
+        : "players";
 
     if (!(file instanceof File)) {
       return NextResponse.json(
@@ -37,27 +43,30 @@ export async function POST(request: Request) {
     const ext = ALLOWED_TYPES[file.type];
     if (!ext) {
       return NextResponse.json(
-        { ok: false, error: "Unsupported image format. Use JPG, PNG, WebP, or AVIF." },
+        {
+          ok: false,
+          error: "Unsupported image format. Use JPG, PNG, WebP, AVIF, or GIF.",
+        },
         { status: 400 }
       );
     }
 
     if (file.size > MAX_BYTES) {
       return NextResponse.json(
-        { ok: false, error: "Image must be 5 MB or smaller." },
+        { ok: false, error: "Image must be 8 MB or smaller." },
         { status: 400 }
       );
     }
 
     const buffer = Buffer.from(await file.arrayBuffer());
     const fileName = `${Date.now()}-${crypto.randomUUID().slice(0, 8)}${ext}`;
-    const uploadDir = path.join(process.cwd(), "public", "uploads", "players");
+    const uploadDir = path.join(process.cwd(), "public", "uploads", folder);
     await mkdir(uploadDir, { recursive: true });
     await writeFile(path.join(uploadDir, fileName), buffer);
 
     return NextResponse.json({
       ok: true,
-      url: `/uploads/players/${fileName}`,
+      url: `/uploads/${folder}/${fileName}`,
     });
   } catch (err) {
     console.error("Upload error:", err);

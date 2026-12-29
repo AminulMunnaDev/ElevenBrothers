@@ -6,7 +6,7 @@ import type { MapVenue } from "./VenuesMap";
 const VenuesMap = dynamic(() => import("./VenuesMap"), {
   ssr: false,
   loading: () => (
-    <div className="flex h-[360px] w-full items-center justify-center rounded-2xl border border-white/10 bg-brand-navy/40 text-sm text-white/50">
+    <div className="flex h-[360px] w-full items-center justify-center rounded-2xl border border-brand-snow/20 bg-brand-cobalt-deep/70 text-sm text-brand-snow/70">
       Loading interactive map...
     </div>
   ),

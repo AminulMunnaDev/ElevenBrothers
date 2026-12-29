@@ -13,15 +13,15 @@ export default async function GalleryPage() {
   return (
     <main className="mx-auto max-w-6xl px-6 py-14">
       <div>
-        <Badge variant="blue">Mohammadpur Zone</Badge>
+        <Badge variant="default">Mohammadpur Zone</Badge>
         <KineticText
           as="h1"
           triggerOnScroll={false}
-          className="mt-3 font-heading text-4xl font-bold uppercase text-white sm:text-5xl"
+          className="mt-3 font-heading text-4xl font-bold uppercase text-brand-snow sm:text-5xl"
         >
           Matchday Gallery
         </KineticText>
-        <p className="mt-3 max-w-xl text-white/60">
+        <p className="mt-3 max-w-xl text-brand-snow/75">
           Moments from matchdays and training sessions. Click any photo for a
           closer look.
         </p>

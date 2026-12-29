@@ -18,7 +18,7 @@ import {
   UserCheck,
 } from "lucide-react";
 import { db } from "@/db";
-import { players } from "@/db/schema";
+import { players, teams } from "@/db/schema";
 import { Badge } from "@/components/ui/badge";
 import KineticText from "../../components/KineticText";
 import PlayerHeroCard3D from "../../components/PlayerHeroCard3D";
@@ -56,7 +56,7 @@ export default async function PlayerProfilePage({
   const playerId = Number(id);
   if (!Number.isInteger(playerId)) return notFound();
 
-  const [[player], rosterIndex] = await Promise.all([
+  const [[player], rosterIndex, teamRows] = await Promise.all([
     db.select().from(players).where(eq(players.id, playerId)).limit(1),
     db
       .select({
@@ -66,9 +66,14 @@ export default async function PlayerProfilePage({
       })
       .from(players)
       .orderBy(asc(players.jerseyNumber), asc(players.id)),
+    db.select().from(teams).limit(1),
   ]);
 
   if (!player) return notFound();
+
+  const team = teamRows[0];
+  const isCaptain = team?.captainPlayerId === player.id;
+  const isViceCaptain = team?.viceCaptainPlayerId === player.id;
 
   const currentIdx = rosterIndex.findIndex((p) => p.id === player.id);
   const prevPlayer =
@@ -100,16 +105,16 @@ export default async function PlayerProfilePage({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <nav
           aria-label="Breadcrumb"
-          className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-brand-navy/50 px-3.5 py-1.5 text-xs backdrop-blur-sm"
+          className="inline-flex items-center gap-2 rounded-full border border-brand-snow/20 bg-brand-cobalt-deep/80 px-3.5 py-1.5 text-xs backdrop-blur-sm"
         >
           <Link
             href="/players"
-            className="font-semibold uppercase tracking-wider text-white/65 transition hover:text-brand-gold-light"
+            className="font-semibold uppercase tracking-wider text-brand-snow/75 transition hover:text-brand-lime"
           >
             Squad
           </Link>
-          <span className="text-white/25">/</span>
-          <span className="font-heading font-bold tracking-wider text-brand-gold">
+          <span className="text-brand-snow/35">/</span>
+          <span className="font-heading font-bold tracking-wider text-brand-lime">
             #{player.jerseyNumber} {player.fullName}
           </span>
         </nav>
@@ -120,7 +125,7 @@ export default async function PlayerProfilePage({
               <Link
                 href={`/players/${prevPlayer.id}`}
                 title={`Previous: #${prevPlayer.jerseyNumber} ${prevPlayer.fullName}`}
-                className="inline-flex items-center gap-1 rounded-full border border-white/12 bg-brand-navy/50 px-3 py-1.5 text-xs font-semibold text-white/75 transition hover:border-brand-gold/50 hover:text-brand-gold-light"
+                className="inline-flex items-center gap-1 rounded-full border border-brand-snow/20 bg-brand-cobalt-deep/80 px-3 py-1.5 text-xs font-semibold text-brand-snow transition hover:border-brand-lime hover:text-brand-lime"
               >
                 <ChevronLeft className="h-3.5 w-3.5" />
                 <span>#{prevPlayer.jerseyNumber}</span>
@@ -130,7 +135,7 @@ export default async function PlayerProfilePage({
               <Link
                 href={`/players/${nextPlayer.id}`}
                 title={`Next: #${nextPlayer.jerseyNumber} ${nextPlayer.fullName}`}
-                className="inline-flex items-center gap-1 rounded-full border border-white/12 bg-brand-navy/50 px-3 py-1.5 text-xs font-semibold text-white/75 transition hover:border-brand-gold/50 hover:text-brand-gold-light"
+                className="inline-flex items-center gap-1 rounded-full border border-brand-snow/20 bg-brand-cobalt-deep/80 px-3 py-1.5 text-xs font-semibold text-brand-snow transition hover:border-brand-lime hover:text-brand-lime"
               >
                 <span>#{nextPlayer.jerseyNumber}</span>
                 <ChevronRight className="h-3.5 w-3.5" />
@@ -140,9 +145,8 @@ export default async function PlayerProfilePage({
         )}
       </div>
 
-      {/* Hero Section: 3D Interactive Player Card + Complete Scouting Dossier */}
+      {/* Hero Section: 3D Interactive Cobalt Card + Snow White Scouting Dossier */}
       <section className="mt-8 grid grid-cols-1 items-start gap-7 lg:grid-cols-12">
-        {/* Left: 3D Interactive Holographic Portrait Card */}
         <div className="lg:col-span-4">
           <PlayerHeroCard3D
             fullName={player.fullName}
@@ -157,12 +161,18 @@ export default async function PlayerProfilePage({
           />
         </div>
 
-        {/* Right: Full Player Bio, Contact & Socials */}
+        {/* Right: Snow White Scouting Dossier */}
         <div className="lg:col-span-8">
-          <SpotlightCard glowColor="gold" className="p-6 sm:p-8">
+          <SpotlightCard surface="snow" glowColor="cobalt" className="p-6 sm:p-8">
             <div className="flex flex-wrap items-center gap-2">
+              {isCaptain && (
+                <Badge variant="default">Zone Captain (C)</Badge>
+              )}
+              {isViceCaptain && (
+                <Badge variant="cobalt">Vice Captain (VC)</Badge>
+              )}
               {player.positions.map((pos, i) => (
-                <Badge key={pos} variant={i === 0 ? "blue" : "outline"}>
+                <Badge key={pos} variant={i === 0 ? "cobalt" : "outlineLight"}>
                   {pos}
                 </Badge>
               ))}
@@ -174,24 +184,24 @@ export default async function PlayerProfilePage({
             <KineticText
               as="h1"
               triggerOnScroll={false}
-              className="mt-3 font-heading text-4xl font-bold uppercase tracking-wide text-white sm:text-5xl"
+              className="mt-3 font-heading text-4xl font-bold uppercase tracking-wide text-brand-ink sm:text-5xl"
             >
               {player.fullName}
             </KineticText>
 
             {player.nickname && (
-              <p className="mt-0.5 text-sm font-medium text-brand-gold-light">
+              <p className="mt-0.5 text-sm font-semibold text-brand-cobalt">
                 &ldquo;{player.nickname}&rdquo;
               </p>
             )}
 
-            <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm text-white/60">
+            <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-sm text-brand-ink-muted">
               <span className="inline-flex items-center gap-1.5">
-                <Shield className="h-4 w-4 text-brand-gold" />
+                <Shield className="h-4 w-4 text-brand-cobalt" />
                 {player.team}
               </span>
               <span className="inline-flex items-center gap-1.5">
-                <MapPin className="h-4 w-4 text-brand-blue-light" />
+                <MapPin className="h-4 w-4 text-brand-cobalt" />
                 {player.zone} Zone
               </span>
               {player.previousTeam && (
@@ -199,19 +209,19 @@ export default async function PlayerProfilePage({
               )}
               {player.joinedDate && (
                 <span className="inline-flex items-center gap-1.5">
-                  <Calendar className="h-3.5 w-3.5 text-brand-gold" />
+                  <Calendar className="h-3.5 w-3.5 text-brand-cobalt" />
                   Joined {formatDate(player.joinedDate)}
                 </span>
               )}
             </div>
 
             {/* Contact & Social Media Bar */}
-            <div className="mt-6 flex flex-wrap items-center gap-2.5 border-y border-white/10 py-4">
+            <div className="mt-6 flex flex-wrap items-center gap-2.5 border-y border-brand-snow-border py-4">
               {phone && (
                 <>
                   <a
                     href={`tel:${phone}`}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-brand-blue-light/40 bg-brand-blue/20 px-3.5 py-2 text-xs font-semibold text-brand-blue-light transition hover:border-brand-blue-light hover:text-white"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-brand-cobalt px-3.5 py-2 text-xs font-semibold text-brand-snow transition hover:bg-brand-cobalt-bright"
                   >
                     <Phone className="h-3.5 w-3.5" />
                     {phone}
@@ -220,7 +230,7 @@ export default async function PlayerProfilePage({
                     href={`https://wa.me/${phone.replace(/[^\d]/g, "")}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-400/35 bg-emerald-500/15 px-3.5 py-2 text-xs font-semibold text-emerald-300 transition hover:bg-emerald-500/25"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-brand-lime px-3.5 py-2 text-xs font-bold text-brand-ink transition hover:bg-brand-lime-bright"
                   >
                     <MessageCircle className="h-3.5 w-3.5" />
                     WhatsApp
@@ -233,7 +243,7 @@ export default async function PlayerProfilePage({
                   href={fbUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#1877F2]/40 bg-[#1877F2]/15 px-3.5 py-2 text-xs font-semibold text-[#70a9ff] transition hover:border-[#1877F2] hover:bg-[#1877F2]/25 hover:text-white"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-brand-snow-border bg-brand-snow-soft px-3.5 py-2 text-xs font-semibold text-brand-cobalt transition hover:border-brand-cobalt hover:bg-brand-cobalt hover:text-brand-snow"
                 >
                   <FacebookIcon />
                   Facebook
@@ -246,7 +256,7 @@ export default async function PlayerProfilePage({
                   href={igUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-pink-400/35 bg-pink-500/15 px-3.5 py-2 text-xs font-semibold text-pink-300 transition hover:border-pink-400 hover:bg-pink-500/25 hover:text-white"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-brand-snow-border bg-brand-snow-soft px-3.5 py-2 text-xs font-semibold text-brand-cobalt transition hover:border-brand-cobalt hover:bg-brand-cobalt hover:text-brand-snow"
                 >
                   <InstagramIcon />
                   Instagram
@@ -259,7 +269,7 @@ export default async function PlayerProfilePage({
                   href={ytUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 rounded-lg border border-red-400/35 bg-red-500/15 px-3.5 py-2 text-xs font-semibold text-red-300 transition hover:border-red-400 hover:bg-red-500/25 hover:text-white"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-brand-snow-border bg-brand-snow-soft px-3.5 py-2 text-xs font-semibold text-brand-cobalt transition hover:border-brand-cobalt hover:bg-brand-cobalt hover:text-brand-snow"
                 >
                   <YouTubeIcon />
                   YouTube
@@ -268,7 +278,7 @@ export default async function PlayerProfilePage({
               )}
 
               {!phone && !hasAnySocial && (
-                <p className="text-xs text-white/40">
+                <p className="text-xs text-brand-ink-muted">
                   No contact or social links added yet — add them in the Admin
                   Dashboard.
                 </p>
@@ -278,44 +288,44 @@ export default async function PlayerProfilePage({
             {/* Physical & Profile Details Grid */}
             <dl className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
               <BioTile
-                icon={<Calendar className="h-3.5 w-3.5 text-brand-gold" />}
+                icon={<Calendar className="h-3.5 w-3.5 text-brand-cobalt" />}
                 label="Age"
                 value={`${player.age} yrs`}
                 sub={formatDate(player.dateOfBirth)}
               />
               <BioTile
-                icon={<Ruler className="h-3.5 w-3.5 text-brand-blue-light" />}
+                icon={<Ruler className="h-3.5 w-3.5 text-brand-cobalt" />}
                 label="Height"
                 value={player.height ? `${player.height} cm` : "—"}
               />
               <BioTile
-                icon={<Scale className="h-3.5 w-3.5 text-brand-blue-light" />}
+                icon={<Scale className="h-3.5 w-3.5 text-brand-cobalt" />}
                 label="Weight"
                 value={player.weight ? `${player.weight} kg` : "—"}
               />
               <BioTile
-                icon={<Footprints className="h-3.5 w-3.5 text-brand-gold" />}
+                icon={<Footprints className="h-3.5 w-3.5 text-brand-cobalt" />}
                 label="Preferred Foot"
                 value={player.preferredFoot}
                 highlight
               />
               {player.fitnessRating != null && (
                 <BioTile
-                  icon={<HeartPulse className="h-3.5 w-3.5 text-emerald-400" />}
+                  icon={<HeartPulse className="h-3.5 w-3.5 text-brand-cobalt" />}
                   label="Fitness Rating"
                   value={`${player.fitnessRating} / 100`}
                 />
               )}
               {player.trainingAttendance != null && (
                 <BioTile
-                  icon={<UserCheck className="h-3.5 w-3.5 text-brand-blue-light" />}
+                  icon={<UserCheck className="h-3.5 w-3.5 text-brand-cobalt" />}
                   label="Attendance"
                   value={`${player.trainingAttendance}%`}
                 />
               )}
               {guardian && (
                 <BioTile
-                  icon={<Phone className="h-3.5 w-3.5 text-brand-gold" />}
+                  icon={<Phone className="h-3.5 w-3.5 text-brand-cobalt" />}
                   label="Emergency Contact"
                   value={guardian}
                   className="col-span-2"
@@ -325,8 +335,8 @@ export default async function PlayerProfilePage({
 
             {/* Awards */}
             {player.awards && player.awards.length > 0 && (
-              <div className="mt-6 border-t border-white/10 pt-5">
-                <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-brand-gold">
+              <div className="mt-6 border-t border-brand-snow-border pt-5">
+                <p className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-brand-cobalt">
                   <Award className="h-4 w-4" />
                   Honors &amp; Awards
                 </p>
@@ -343,15 +353,15 @@ export default async function PlayerProfilePage({
         </div>
       </section>
 
-      {/* Interactive Radar Chart + Lifetime Stats Bento */}
+      {/* Interactive Radar Chart (Cobalt) + Lifetime Stats (Snow White) Bento */}
       <ScrollReveal className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-12">
         <div data-reveal className="lg:col-span-5">
-          <SpotlightCard glowColor="blue" className="h-full p-6">
-            <Badge variant="blue">Performance Telemetry</Badge>
-            <h2 className="mt-3 font-heading text-2xl font-bold uppercase text-white">
+          <SpotlightCard surface="cobalt" glowColor="lime" className="h-full p-6">
+            <Badge variant="limeOutline">Performance Telemetry</Badge>
+            <h2 className="mt-3 font-heading text-2xl font-bold uppercase text-brand-snow">
               Player Radar
             </h2>
-            <p className="mt-1 text-xs text-white/50">
+            <p className="mt-1 text-xs text-brand-snow/70">
               Interactive 6-axis breakdown of scoring, playmaking, and
               discipline.
             </p>
@@ -366,24 +376,23 @@ export default async function PlayerProfilePage({
         </div>
 
         <div data-reveal className="lg:col-span-7">
-          <SpotlightCard glowColor="gold" className="h-full p-6">
-            <Badge variant="default">Career Totals</Badge>
-            <h2 className="mt-3 font-heading text-2xl font-bold uppercase text-white">
+          <SpotlightCard surface="snow" glowColor="cobalt" className="h-full p-6">
+            <Badge variant="cobalt">Career Totals</Badge>
+            <h2 className="mt-3 font-heading text-2xl font-bold uppercase text-brand-ink">
               Lifetime Stats
             </h2>
             <div className="mt-5 grid grid-cols-2 gap-4 sm:grid-cols-3">
               <StatCard label="Matches" value={statsLifetime.matches} />
-              <StatCard label="Goals" value={statsLifetime.goals} tone="gold" />
+              <StatCard label="Goals" value={statsLifetime.goals} tone="lime" />
               <StatCard
                 label="Assists"
                 value={statsLifetime.assists}
-                tone="blue"
+                tone="cobalt"
               />
-              <StatCard label="G+A / Match" value={perMatch} tone="gold" />
+              <StatCard label="G+A / Match" value={perMatch} tone="cobalt" />
               <StatCard
                 label="Yellow Cards"
                 value={statsLifetime.yellowCards}
-                tone="warn"
               />
               <StatCard
                 label="Red Cards"
@@ -399,14 +408,14 @@ export default async function PlayerProfilePage({
       {statsBySeason.length > 0 && (
         <ScrollReveal className="mt-8">
           <div data-reveal>
-            <SpotlightCard glowColor="blue" className="p-6">
-              <h2 className="font-heading text-2xl font-bold uppercase text-white">
+            <SpotlightCard surface="snow" glowColor="cobalt" className="p-6">
+              <h2 className="font-heading text-2xl font-bold uppercase text-brand-ink">
                 Season by Season
               </h2>
-              <div className="mt-4 overflow-x-auto rounded-xl border border-white/10">
+              <div className="mt-4 overflow-x-auto rounded-xl border border-brand-snow-border">
                 <table className="w-full min-w-[560px] border-collapse text-sm">
                   <thead>
-                    <tr className="border-b border-white/10 bg-brand-navy/90 text-white">
+                    <tr className="bg-brand-cobalt-deep text-brand-snow">
                       <th className="px-4 py-3 text-left font-heading text-xs font-semibold uppercase tracking-wider">
                         Season
                       </th>
@@ -435,30 +444,28 @@ export default async function PlayerProfilePage({
                       <tr
                         key={`${s.season}-${s.competition}`}
                         className={
-                          i % 2 === 0
-                            ? "bg-brand-navy-dark/50"
-                            : "bg-white/[0.02]"
+                          i % 2 === 0 ? "bg-white" : "bg-brand-snow-soft/65"
                         }
                       >
-                        <td className="px-4 py-3 font-semibold text-white">
+                        <td className="px-4 py-3 font-semibold text-brand-ink">
                           {s.season}
                         </td>
-                        <td className="px-4 py-3 text-white/70">
+                        <td className="px-4 py-3 text-brand-ink-muted">
                           {s.competition}
                         </td>
-                        <td className="px-4 py-3 text-right text-white/70">
+                        <td className="px-4 py-3 text-right text-brand-ink-muted">
                           {s.matches}
                         </td>
-                        <td className="px-4 py-3 text-right font-semibold text-brand-gold">
+                        <td className="px-4 py-3 text-right font-bold text-brand-cobalt">
                           {s.goals}
                         </td>
-                        <td className="px-4 py-3 text-right font-semibold text-brand-blue-light">
+                        <td className="px-4 py-3 text-right font-semibold text-brand-cobalt-bright">
                           {s.assists}
                         </td>
-                        <td className="px-4 py-3 text-right text-brand-gold-light">
+                        <td className="px-4 py-3 text-right text-brand-ink-muted">
                           {s.yellowCards}
                         </td>
-                        <td className="px-4 py-3 text-right text-red-400">
+                        <td className="px-4 py-3 text-right font-semibold text-rose-600">
                           {s.redCards}
                         </td>
                       </tr>
@@ -491,22 +498,22 @@ function BioTile({
 }) {
   return (
     <div
-      className={`rounded-xl border border-white/10 bg-brand-navy-dark/70 p-3.5 ${
+      className={`rounded-xl border border-brand-snow-border bg-brand-snow-soft/75 p-3.5 ${
         className ?? ""
       }`}
     >
-      <dt className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-white/45">
+      <dt className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-brand-ink-muted">
         {icon}
         {label}
       </dt>
       <dd
         className={`mt-1.5 font-heading text-xl font-bold ${
-          highlight ? "text-brand-gold" : "text-white"
+          highlight ? "text-brand-cobalt" : "text-brand-ink"
         }`}
       >
         {value}
       </dd>
-      {sub && <p className="mt-0.5 text-[11px] text-white/45">{sub}</p>}
+      {sub && <p className="mt-0.5 text-[11px] text-brand-ink-muted">{sub}</p>}
     </div>
   );
 }
@@ -518,24 +525,33 @@ function StatCard({
 }: {
   label: string;
   value: number | string;
-  tone?: "gold" | "blue" | "warn" | "danger";
+  tone?: "lime" | "cobalt" | "danger";
 }) {
+  if (tone === "lime") {
+    return (
+      <div className="rounded-xl border border-brand-lime-deep/50 bg-brand-lime p-4 text-brand-ink">
+        <p className="text-[11px] font-bold uppercase tracking-wider text-brand-cobalt-deep">
+          {label}
+        </p>
+        <p className="mt-1.5 font-heading text-3xl font-bold text-brand-ink">
+          {value}
+        </p>
+      </div>
+    );
+  }
+
   return (
-    <div className="rounded-xl border border-white/10 bg-brand-navy-dark/70 p-4">
-      <p className="text-[11px] uppercase tracking-wider text-white/45">
+    <div className="rounded-xl border border-brand-snow-border bg-brand-snow-soft/80 p-4">
+      <p className="text-[11px] font-semibold uppercase tracking-wider text-brand-ink-muted">
         {label}
       </p>
       <p
         className={`mt-1.5 font-heading text-3xl font-bold ${
-          tone === "warn"
-            ? "text-brand-gold-light"
-            : tone === "danger"
-            ? "text-red-400"
-            : tone === "gold"
-            ? "text-brand-gold"
-            : tone === "blue"
-            ? "text-brand-blue-light"
-            : "text-white"
+          tone === "danger"
+            ? "text-rose-600"
+            : tone === "cobalt"
+            ? "text-brand-cobalt"
+            : "text-brand-ink"
         }`}
       >
         {value}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState, useTransition } from "react";
+import { useEffect, useMemo, useRef, useState, useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -182,10 +182,23 @@ export default function PlayersManager({
 }) {
   const router = useRouter();
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const editFormRef = useRef<HTMLDivElement>(null);
   const [search, setSearch] = useState("");
   const [editing, setEditing] = useState<PlayerFormState | null>(null);
   const [uploading, setUploading] = useState(false);
   const [isPending, startTransition] = useTransition();
+
+  const editingKey = editing ? (editing.id ?? "new") : null;
+
+  useEffect(() => {
+    if (editingKey === null) return;
+    requestAnimationFrame(() => {
+      editFormRef.current?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    });
+  }, [editingKey]);
 
   const nextJersey = useMemo(() => {
     const max = players.reduce((m, p) => Math.max(m, p.jerseyNumber), 0);
@@ -216,7 +229,11 @@ export default function PlayersManager({
         method: "POST",
         body: fd,
       });
-      const json = (await res.json()) as { ok: boolean; url?: string; error?: string };
+      const json = (await res.json()) as {
+        ok: boolean;
+        url?: string;
+        error?: string;
+      };
       if (!json.ok || !json.url) {
         onNotify(json.error ?? "Photo upload failed.", "error");
         return;
@@ -354,12 +371,12 @@ export default function PlayersManager({
       {/* Toolbar */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="relative w-full max-w-sm">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-white/40" />
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-brand-ink-muted" />
           <Input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by name, #, position, or phone..."
-            className="pl-9"
+            className="pl-9 shadow-sm"
           />
         </div>
         <Button onClick={() => setEditing(createEmptyForm(nextJersey))}>
@@ -368,17 +385,17 @@ export default function PlayersManager({
         </Button>
       </div>
 
-      {/* Add / Edit Player Form */}
+      {/* Add / Edit Player Form (Snow White Panel) */}
       {editing && (
-        <div className="rounded-xl border border-slate-800/90 bg-[#111622] p-6">
-          <div className="flex items-center justify-between border-b border-white/10 pb-4">
+        <div ref={editFormRef} className="snow-panel scroll-mt-24 rounded-xl p-6">
+          <div className="flex items-center justify-between border-b border-brand-snow-border pb-4">
             <div>
-              <Badge variant="default">
+              <Badge variant="cobalt">
                 {editing.id
                   ? `Editing Player #${editing.jerseyNumber}`
                   : "New Player"}
               </Badge>
-              <h2 className="mt-2 font-heading text-2xl font-bold uppercase text-white">
+              <h2 className="mt-2 font-heading text-2xl font-bold uppercase text-brand-ink">
                 {editing.id
                   ? editing.fullName || "Edit Player"
                   : "Register Squad Player"}
@@ -386,7 +403,7 @@ export default function PlayersManager({
             </div>
             <Button
               type="button"
-              variant="ghost"
+              variant="ghostLight"
               size="icon"
               onClick={() => setEditing(null)}
               aria-label="Close form"
@@ -397,7 +414,7 @@ export default function PlayersManager({
 
           <form onSubmit={handleSave} className="mt-6 space-y-6">
             {/* Player Photo Upload Section */}
-            <div className="flex flex-col gap-5 rounded-xl border border-white/10 bg-brand-navy-dark/55 p-4 sm:flex-row sm:items-center">
+            <div className="flex flex-col gap-5 rounded-xl border border-brand-snow-border bg-brand-snow-soft p-4 sm:flex-row sm:items-center">
               <PlayerAvatar
                 photo={editing.photo || null}
                 fullName={editing.fullName || "Player"}
@@ -406,10 +423,10 @@ export default function PlayersManager({
               />
               <div className="flex-1 space-y-3">
                 <div>
-                  <h3 className="font-heading text-base font-bold uppercase text-brand-gold">
+                  <h3 className="font-heading text-base font-bold uppercase text-brand-cobalt">
                     Player Portrait
                   </h3>
-                  <p className="text-xs text-white/50">
+                  <p className="text-xs text-brand-ink-muted">
                     Upload a JPG, PNG, WebP, or AVIF photo (max 5 MB) or paste
                     an image URL.
                   </p>
@@ -430,13 +447,13 @@ export default function PlayersManager({
                     disabled={uploading}
                     onClick={() => fileInputRef.current?.click()}
                   >
-                    <ImagePlus className="h-4 w-4 text-brand-gold" />
+                    <ImagePlus className="h-4 w-4 text-brand-lime" />
                     {uploading ? "Uploading..." : "Upload Photo"}
                   </Button>
                   {editing.photo && (
                     <Button
                       type="button"
-                      variant="outline"
+                      variant="outlineLight"
                       size="sm"
                       onClick={() => setEditing({ ...editing, photo: "" })}
                     >
@@ -460,7 +477,7 @@ export default function PlayersManager({
             {/* Bio & Contact fields */}
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
               <div className="sm:col-span-2">
-                <label className="text-xs font-semibold uppercase tracking-wider text-white/60">
+                <label className="text-xs font-bold uppercase tracking-wider text-brand-ink-muted">
                   Full Name *
                 </label>
                 <Input
@@ -475,7 +492,7 @@ export default function PlayersManager({
               </div>
 
               <div>
-                <label className="text-xs font-semibold uppercase tracking-wider text-white/60">
+                <label className="text-xs font-bold uppercase tracking-wider text-brand-ink-muted">
                   Nickname
                 </label>
                 <Input
@@ -489,7 +506,7 @@ export default function PlayersManager({
               </div>
 
               <div>
-                <label className="text-xs font-semibold uppercase tracking-wider text-white/60">
+                <label className="text-xs font-bold uppercase tracking-wider text-brand-ink-muted">
                   Jersey # *
                 </label>
                 <Input
@@ -505,7 +522,7 @@ export default function PlayersManager({
               </div>
 
               <div>
-                <label className="text-xs font-semibold uppercase tracking-wider text-white/60">
+                <label className="text-xs font-bold uppercase tracking-wider text-brand-ink-muted">
                   Contact Number
                 </label>
                 <Input
@@ -520,7 +537,7 @@ export default function PlayersManager({
               </div>
 
               <div>
-                <label className="text-xs font-semibold uppercase tracking-wider text-white/60">
+                <label className="text-xs font-bold uppercase tracking-wider text-brand-ink-muted">
                   Guardian / Emergency Contact
                 </label>
                 <Input
@@ -535,7 +552,7 @@ export default function PlayersManager({
               </div>
 
               <div>
-                <label className="text-xs font-semibold uppercase tracking-wider text-white/60">
+                <label className="text-xs font-bold uppercase tracking-wider text-brand-ink-muted">
                   Age *
                 </label>
                 <Input
@@ -552,7 +569,7 @@ export default function PlayersManager({
               </div>
 
               <div>
-                <label className="text-xs font-semibold uppercase tracking-wider text-white/60">
+                <label className="text-xs font-bold uppercase tracking-wider text-brand-ink-muted">
                   Height (cm)
                 </label>
                 <Input
@@ -567,7 +584,7 @@ export default function PlayersManager({
               </div>
 
               <div>
-                <label className="text-xs font-semibold uppercase tracking-wider text-white/60">
+                <label className="text-xs font-bold uppercase tracking-wider text-brand-ink-muted">
                   Weight (kg)
                 </label>
                 <Input
@@ -582,7 +599,7 @@ export default function PlayersManager({
               </div>
 
               <div>
-                <label className="text-xs font-semibold uppercase tracking-wider text-white/60">
+                <label className="text-xs font-bold uppercase tracking-wider text-brand-ink-muted">
                   Preferred Foot
                 </label>
                 <select
@@ -590,7 +607,7 @@ export default function PlayersManager({
                   onChange={(e) =>
                     setEditing({ ...editing, preferredFoot: e.target.value })
                   }
-                  className="mt-1 flex h-10 w-full rounded-lg border border-white/15 bg-brand-navy-dark/80 px-3 text-sm text-white focus:border-brand-gold/80 focus:outline-none"
+                  className="mt-1 flex h-10 w-full rounded-lg border border-brand-snow-border bg-white px-3 text-sm text-brand-ink focus:border-brand-cobalt focus:outline-none focus:ring-2 focus:ring-brand-lime/60"
                 >
                   <option value="Right">Right</option>
                   <option value="Left">Left</option>
@@ -599,7 +616,7 @@ export default function PlayersManager({
               </div>
 
               <div>
-                <label className="text-xs font-semibold uppercase tracking-wider text-white/60">
+                <label className="text-xs font-bold uppercase tracking-wider text-brand-ink-muted">
                   Status
                 </label>
                 <select
@@ -607,7 +624,7 @@ export default function PlayersManager({
                   onChange={(e) =>
                     setEditing({ ...editing, status: e.target.value })
                   }
-                  className="mt-1 flex h-10 w-full rounded-lg border border-white/15 bg-brand-navy-dark/80 px-3 text-sm text-white focus:border-brand-gold/80 focus:outline-none"
+                  className="mt-1 flex h-10 w-full rounded-lg border border-brand-snow-border bg-white px-3 text-sm text-brand-ink focus:border-brand-cobalt focus:outline-none focus:ring-2 focus:ring-brand-lime/60"
                 >
                   <option value="Active">Active</option>
                   <option value="Injured">Injured</option>
@@ -616,7 +633,7 @@ export default function PlayersManager({
               </div>
 
               <div>
-                <label className="text-xs font-semibold uppercase tracking-wider text-white/60">
+                <label className="text-xs font-bold uppercase tracking-wider text-brand-ink-muted">
                   Previous Team
                 </label>
                 <Input
@@ -630,7 +647,7 @@ export default function PlayersManager({
               </div>
 
               <div>
-                <label className="text-xs font-semibold uppercase tracking-wider text-white/60">
+                <label className="text-xs font-bold uppercase tracking-wider text-brand-ink-muted">
                   Zone
                 </label>
                 <Input
@@ -643,7 +660,7 @@ export default function PlayersManager({
               </div>
 
               <div className="sm:col-span-2">
-                <label className="text-xs font-semibold uppercase tracking-wider text-white/60">
+                <label className="text-xs font-bold uppercase tracking-wider text-brand-ink-muted">
                   Team
                 </label>
                 <Input
@@ -656,7 +673,7 @@ export default function PlayersManager({
               </div>
 
               <div>
-                <label className="text-xs font-semibold uppercase tracking-wider text-white/60">
+                <label className="text-xs font-bold uppercase tracking-wider text-brand-ink-muted">
                   Date of Birth
                 </label>
                 <Input
@@ -670,7 +687,7 @@ export default function PlayersManager({
               </div>
 
               <div>
-                <label className="text-xs font-semibold uppercase tracking-wider text-white/60">
+                <label className="text-xs font-bold uppercase tracking-wider text-brand-ink-muted">
                   Joined Date
                 </label>
                 <Input
@@ -684,7 +701,7 @@ export default function PlayersManager({
               </div>
 
               <div>
-                <label className="text-xs font-semibold uppercase tracking-wider text-white/60">
+                <label className="text-xs font-bold uppercase tracking-wider text-brand-ink-muted">
                   Fitness Rating (0–100)
                 </label>
                 <Input
@@ -701,7 +718,7 @@ export default function PlayersManager({
               </div>
 
               <div>
-                <label className="text-xs font-semibold uppercase tracking-wider text-white/60">
+                <label className="text-xs font-bold uppercase tracking-wider text-brand-ink-muted">
                   Training Attendance (%)
                 </label>
                 <Input
@@ -721,7 +738,7 @@ export default function PlayersManager({
               </div>
 
               <div className="sm:col-span-2 lg:col-span-4">
-                <label className="text-xs font-semibold uppercase tracking-wider text-white/60">
+                <label className="text-xs font-bold uppercase tracking-wider text-brand-ink-muted">
                   Awards / Honors (comma-separated)
                 </label>
                 <Input
@@ -736,16 +753,16 @@ export default function PlayersManager({
             </div>
 
             {/* Social Media Links */}
-            <div className="rounded-xl border border-slate-800 bg-[#0B0F17] p-4">
-              <h3 className="font-heading text-base font-bold uppercase text-emerald-400">
+            <div className="rounded-xl border border-brand-snow-border bg-brand-snow-soft p-4">
+              <h3 className="font-heading text-base font-bold uppercase text-brand-cobalt">
                 Social Media Profiles
               </h3>
-              <p className="mt-0.5 text-xs text-slate-400">
+              <p className="mt-0.5 text-xs text-brand-ink-muted">
                 Optional links displayed on the player&apos;s public profile page.
               </p>
               <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
                 <div>
-                  <label className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                  <label className="text-[11px] font-bold uppercase tracking-wider text-brand-ink-muted">
                     Facebook URL
                   </label>
                   <Input
@@ -759,7 +776,7 @@ export default function PlayersManager({
                   />
                 </div>
                 <div>
-                  <label className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                  <label className="text-[11px] font-bold uppercase tracking-wider text-brand-ink-muted">
                     Instagram URL
                   </label>
                   <Input
@@ -773,7 +790,7 @@ export default function PlayersManager({
                   />
                 </div>
                 <div>
-                  <label className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                  <label className="text-[11px] font-bold uppercase tracking-wider text-brand-ink-muted">
                     YouTube URL
                   </label>
                   <Input
@@ -791,7 +808,7 @@ export default function PlayersManager({
 
             {/* Positions */}
             <div>
-              <label className="text-xs font-semibold uppercase tracking-wider text-white/60">
+              <label className="text-xs font-bold uppercase tracking-wider text-brand-ink-muted">
                 Positions (first selected is primary)
               </label>
               <div className="mt-2 flex flex-wrap gap-2">
@@ -804,8 +821,8 @@ export default function PlayersManager({
                       onClick={() => togglePosition(pos)}
                       className={`rounded-lg border px-3 py-1.5 font-heading text-xs font-bold uppercase tracking-wider transition ${
                         active
-                          ? "border-brand-gold bg-brand-gold text-brand-navy-dark"
-                          : "border-white/12 bg-brand-navy-dark/70 text-white/65 hover:border-white/30"
+                          ? "border-brand-lime bg-brand-lime text-brand-ink shadow-sm"
+                          : "border-brand-snow-border bg-white text-brand-ink-muted hover:border-brand-cobalt hover:text-brand-cobalt"
                       }`}
                     >
                       {pos}
@@ -816,15 +833,15 @@ export default function PlayersManager({
             </div>
 
             {/* Lifetime stats */}
-            <div className="rounded-xl border border-white/10 bg-brand-navy-dark/55 p-4">
+            <div className="rounded-xl border border-brand-snow-border bg-brand-snow-soft p-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h3 className="font-heading text-base font-bold uppercase text-brand-gold">
+                <h3 className="font-heading text-base font-bold uppercase text-brand-cobalt">
                   Lifetime Stats
                 </h3>
                 {editing.statsBySeason.length > 0 && (
                   <Button
                     type="button"
-                    variant="outline"
+                    variant="outlineLight"
                     size="sm"
                     onClick={syncLifetimeFromSeasons}
                   >
@@ -843,7 +860,7 @@ export default function PlayersManager({
                   ] as const
                 ).map(({ key, label }) => (
                   <div key={key}>
-                    <label className="text-[11px] uppercase tracking-wider text-white/50">
+                    <label className="text-[11px] font-semibold uppercase tracking-wider text-brand-ink-muted">
                       {label}
                     </label>
                     <Input
@@ -861,9 +878,9 @@ export default function PlayersManager({
             </div>
 
             {/* Season-by-season stats */}
-            <div className="rounded-xl border border-white/10 bg-brand-navy-dark/55 p-4">
+            <div className="rounded-xl border border-brand-snow-border bg-brand-snow-soft p-4">
               <div className="flex items-center justify-between">
-                <h3 className="font-heading text-base font-bold uppercase text-brand-blue-light">
+                <h3 className="font-heading text-base font-bold uppercase text-brand-cobalt">
                   Season-by-Season Stats
                 </h3>
                 <Button
@@ -897,7 +914,7 @@ export default function PlayersManager({
                 {editing.statsBySeason.map((row, idx) => (
                   <div
                     key={idx}
-                    className="grid grid-cols-2 gap-2 rounded-lg border border-white/10 bg-brand-navy/40 p-3 sm:grid-cols-8"
+                    className="grid grid-cols-2 gap-2 rounded-lg border border-brand-snow-border bg-white p-3 sm:grid-cols-8"
                   >
                     <Input
                       value={row.season}
@@ -951,7 +968,7 @@ export default function PlayersManager({
                               })
                             }
                             aria-label="Remove season row"
-                            className="shrink-0 rounded-md p-1.5 text-red-300 hover:bg-red-500/20"
+                            className="shrink-0 rounded-md p-1.5 text-rose-600 hover:bg-rose-500/12"
                           >
                             <Trash2 className="h-4 w-4" />
                           </button>
@@ -961,7 +978,7 @@ export default function PlayersManager({
                   </div>
                 ))}
                 {editing.statsBySeason.length > 0 && (
-                  <p className="text-[11px] text-white/40">
+                  <p className="text-[11px] text-brand-ink-muted">
                     Columns: Season · Competition · MP · Goals · Assists · YC · RC
                   </p>
                 )}
@@ -971,7 +988,7 @@ export default function PlayersManager({
             <div className="flex flex-wrap justify-end gap-3">
               <Button
                 type="button"
-                variant="outline"
+                variant="outlineLight"
                 onClick={() => setEditing(null)}
               >
                 Cancel
@@ -988,12 +1005,12 @@ export default function PlayersManager({
         </div>
       )}
 
-      {/* Players Table — Compact War-Room Density */}
-      <div className="overflow-hidden rounded-xl border border-slate-800/90 bg-[#111622]">
+      {/* Players Table — Crisp Snow White Data Ledger with Cobalt Header */}
+      <div className="snow-panel overflow-hidden rounded-xl">
         <div className="overflow-x-auto">
           <table className="w-full min-w-[880px] border-collapse text-xs">
             <thead>
-              <tr className="border-b border-slate-800 bg-[#0D121C] text-left font-heading text-[11px] uppercase tracking-wider text-slate-400">
+              <tr className="bg-brand-cobalt-deep text-left font-heading text-[11px] uppercase tracking-wider text-brand-snow">
                 <th className="px-4 py-3">Player</th>
                 <th className="px-4 py-3">Contact</th>
                 <th className="px-4 py-3">Pos</th>
@@ -1004,9 +1021,12 @@ export default function PlayersManager({
                 <th className="px-4 py-3 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/[0.06]">
+            <tbody className="divide-y divide-brand-snow-border/80 bg-white">
               {filtered.map((p) => (
-                <tr key={p.id} className="transition hover:bg-white/[0.03]">
+                <tr
+                  key={p.id}
+                  className="transition hover:bg-brand-snow-soft/80"
+                >
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-3">
                       <PlayerAvatar
@@ -1017,10 +1037,10 @@ export default function PlayersManager({
                       />
                       <div>
                         <div className="flex items-center gap-2">
-                          <span className="font-semibold text-white">
+                          <span className="font-semibold text-brand-ink">
                             {p.fullName}
                           </span>
-                          <span className="font-heading text-xs text-brand-gold">
+                          <span className="font-heading text-xs font-bold text-brand-cobalt">
                             #{p.jerseyNumber}
                           </span>
                           {p.status !== "Active" && (
@@ -1032,17 +1052,17 @@ export default function PlayersManager({
                       </div>
                     </div>
                   </td>
-                  <td className="px-4 py-3 text-xs text-white/70">
+                  <td className="px-4 py-3 text-xs text-brand-ink-muted">
                     {p.contact?.phone ? (
                       <a
                         href={`tel:${p.contact.phone}`}
-                        className="inline-flex items-center gap-1.5 text-brand-blue-light hover:text-brand-gold-light"
+                        className="inline-flex items-center gap-1.5 font-semibold text-brand-cobalt hover:text-brand-cobalt-bright"
                       >
                         <Phone className="h-3 w-3" />
                         {p.contact.phone}
                       </a>
                     ) : (
-                      <span className="text-white/30">—</span>
+                      <span className="text-brand-ink-muted/45">—</span>
                     )}
                   </td>
                   <td className="px-4 py-3">
@@ -1050,7 +1070,7 @@ export default function PlayersManager({
                       {p.positionsShort.map((pos) => (
                         <span
                           key={pos}
-                          className="rounded bg-brand-blue/35 px-1.5 py-0.5 font-heading text-[11px] font-bold text-brand-blue-light"
+                          className="rounded bg-brand-cobalt px-1.5 py-0.5 font-heading text-[11px] font-bold text-brand-snow"
                         >
                           {pos}
                         </span>
@@ -1063,7 +1083,7 @@ export default function PlayersManager({
                         type="button"
                         disabled={isPending}
                         onClick={() => handleQuickBump(p.id, "matches")}
-                        className="rounded border border-white/15 bg-brand-navy-dark/70 px-2 py-0.5 text-[11px] font-semibold text-white/80 hover:border-white/35 hover:text-white disabled:opacity-50"
+                        className="rounded border border-brand-snow-border bg-brand-snow-soft px-2 py-0.5 text-[11px] font-semibold text-brand-ink hover:border-brand-cobalt hover:bg-brand-cobalt hover:text-brand-snow disabled:opacity-50"
                       >
                         +1 MP
                       </button>
@@ -1071,7 +1091,7 @@ export default function PlayersManager({
                         type="button"
                         disabled={isPending}
                         onClick={() => handleQuickBump(p.id, "goals")}
-                        className="rounded border border-brand-gold/35 bg-brand-gold/10 px-2 py-0.5 text-[11px] font-semibold text-brand-gold hover:bg-brand-gold/25 disabled:opacity-50"
+                        className="rounded border border-brand-lime-deep/50 bg-brand-lime px-2 py-0.5 text-[11px] font-bold text-brand-ink hover:bg-brand-lime-bright disabled:opacity-50"
                       >
                         +1 G
                       </button>
@@ -1079,19 +1099,21 @@ export default function PlayersManager({
                         type="button"
                         disabled={isPending}
                         onClick={() => handleQuickBump(p.id, "assists")}
-                        className="rounded border border-brand-blue-light/35 bg-brand-blue/20 px-2 py-0.5 text-[11px] font-semibold text-brand-blue-light hover:bg-brand-blue/35 disabled:opacity-50"
+                        className="rounded border border-brand-cobalt/30 bg-brand-cobalt/12 px-2 py-0.5 text-[11px] font-bold text-brand-cobalt hover:bg-brand-cobalt hover:text-brand-snow disabled:opacity-50"
                       >
                         +1 A
                       </button>
                     </div>
                   </td>
-                  <td className="px-4 py-3 text-right text-white/75">
+                  <td className="px-4 py-3 text-right font-medium text-brand-ink-muted">
                     {p.statsLifetime.matches}
                   </td>
-                  <td className="px-4 py-3 text-right font-bold text-brand-gold">
-                    {p.statsLifetime.goals}
+                  <td className="px-4 py-3 text-right font-bold text-brand-ink">
+                    <span className="rounded bg-brand-lime/70 px-1.5 py-0.5">
+                      {p.statsLifetime.goals}
+                    </span>
                   </td>
-                  <td className="px-4 py-3 text-right font-bold text-brand-blue-light">
+                  <td className="px-4 py-3 text-right font-bold text-brand-cobalt">
                     {p.statsLifetime.assists}
                   </td>
                   <td className="px-4 py-3">
@@ -1100,7 +1122,7 @@ export default function PlayersManager({
                         href={`/players/${p.id}`}
                         target="_blank"
                         aria-label={`View ${p.fullName}`}
-                        className="rounded-lg p-1.5 text-white/55 hover:bg-white/10 hover:text-white"
+                        className="rounded-lg p-1.5 text-brand-ink-muted hover:bg-brand-snow-soft hover:text-brand-cobalt"
                       >
                         <ExternalLink className="h-4 w-4" />
                       </Link>
@@ -1108,7 +1130,7 @@ export default function PlayersManager({
                         type="button"
                         onClick={() => setEditing(playerToForm(p))}
                         aria-label={`Edit ${p.fullName}`}
-                        className="rounded-lg p-1.5 text-brand-gold hover:bg-brand-gold/15"
+                        className="rounded-lg p-1.5 text-brand-cobalt hover:bg-brand-cobalt/12"
                       >
                         <Pencil className="h-4 w-4" />
                       </button>
@@ -1117,7 +1139,7 @@ export default function PlayersManager({
                         disabled={isPending}
                         onClick={() => handleDelete(p)}
                         aria-label={`Delete ${p.fullName}`}
-                        className="rounded-lg p-1.5 text-red-300 hover:bg-red-500/15"
+                        className="rounded-lg p-1.5 text-rose-600 hover:bg-rose-500/12"
                       >
                         <Trash2 className="h-4 w-4" />
                       </button>

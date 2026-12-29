@@ -4,13 +4,15 @@ import { useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 
 type SpotlightCardProps = React.HTMLAttributes<HTMLDivElement> & {
-  glowColor?: "gold" | "blue";
+  glowColor?: "lime" | "cobalt";
+  surface?: "cobalt" | "snow";
 };
 
 export default function SpotlightCard({
   children,
   className,
-  glowColor = "gold",
+  glowColor = "lime",
+  surface = "cobalt",
   ...props
 }: SpotlightCardProps) {
   const divRef = useRef<HTMLDivElement>(null);
@@ -23,15 +25,20 @@ export default function SpotlightCard({
     setPos({ x: e.clientX - rect.left, y: e.clientY - rect.top });
   }
 
-  const borderGlow =
-    glowColor === "gold"
-      ? "rgba(245, 166, 35, 0.45)"
-      : "rgba(77, 127, 255, 0.5)";
+  const isSnow = surface === "snow";
 
-  const innerGlow =
-    glowColor === "gold"
-      ? "rgba(245, 166, 35, 0.14)"
-      : "rgba(30, 79, 216, 0.22)";
+  const borderGlow =
+    glowColor === "lime"
+      ? "rgba(245, 184, 46, 0.78)"
+      : "rgba(0, 71, 171, 0.65)";
+
+  const innerGlow = isSnow
+    ? glowColor === "lime"
+      ? "rgba(245, 184, 46, 0.16)"
+      : "rgba(0, 71, 171, 0.08)"
+    : glowColor === "lime"
+    ? "rgba(245, 184, 46, 0.14)"
+    : "rgba(248, 250, 255, 0.12)";
 
   return (
     <div
@@ -40,7 +47,10 @@ export default function SpotlightCard({
       onMouseEnter={() => setOpacity(1)}
       onMouseLeave={() => setOpacity(0)}
       className={cn(
-        "group relative overflow-hidden rounded-2xl border border-white/10 glass-panel transition-colors duration-300 hover:border-white/20",
+        "group relative overflow-hidden rounded-2xl transition-colors duration-300",
+        isSnow
+          ? "snow-panel hover:border-brand-cobalt/50"
+          : "glass-panel border border-brand-snow/16 text-brand-snow hover:border-brand-lime/45",
         className
       )}
       {...props}
@@ -55,7 +65,7 @@ export default function SpotlightCard({
           mask: "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
           maskComposite: "exclude",
           WebkitMaskComposite: "xor",
-          padding: "1px",
+          padding: "1.5px",
         }}
       />
 

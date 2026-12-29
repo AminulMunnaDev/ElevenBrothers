@@ -48,11 +48,11 @@ export default function SquadZoneRadar({
     <div className="h-[300px] w-full">
       <ResponsiveContainer width="100%" height="100%">
         <RadarChart cx="50%" cy="50%" outerRadius="70%" data={data}>
-          <PolarGrid stroke="rgba(255, 255, 255, 0.14)" />
+          <PolarGrid stroke="rgba(248, 250, 255, 0.2)" />
           <PolarAngleAxis
             dataKey="zone"
             tick={{
-              fill: "rgba(244, 247, 255, 0.78)",
+              fill: "#F8FAFF",
               fontSize: 12,
               fontWeight: 600,
             }}
@@ -66,27 +66,27 @@ export default function SquadZoneRadar({
           <Radar
             name="Win Rate %"
             dataKey="winRate"
-            stroke="#4d7fff"
+            stroke="#F5B82E"
             strokeWidth={2.5}
-            fill="#f5a623"
-            fillOpacity={0.32}
+            fill="#F8FAFF"
+            fillOpacity={0.28}
             isAnimationActive={!prefersReducedMotion}
             animationDuration={750}
-            dot={{ r: 4, fill: "#ffc94d", stroke: "#071433", strokeWidth: 1.5 }}
+            dot={{ r: 4, fill: "#F5B82E", stroke: "#002366", strokeWidth: 1.5 }}
           />
           <Tooltip
             content={({ active, payload }) => {
               if (!active || !payload || payload.length === 0) return null;
               const item = payload[0].payload as ZoneDatum;
               return (
-                <div className="rounded-xl border border-brand-blue-light/40 bg-brand-navy-dark/95 px-3.5 py-2.5 text-xs shadow-xl backdrop-blur-md">
-                  <p className="font-heading text-sm font-bold uppercase tracking-wider text-brand-gold">
+                <div className="rounded-xl border-2 border-brand-cobalt bg-brand-snow px-3.5 py-2.5 text-xs text-brand-ink shadow-xl">
+                  <p className="font-heading text-sm font-bold uppercase tracking-wider text-brand-cobalt">
                     vs {item.zone}
                   </p>
-                  <p className="mt-0.5 text-white">
+                  <p className="mt-0.5 font-semibold text-brand-ink">
                     Win Rate: {item.winRate}% ({item.record})
                   </p>
-                  <p className="mt-0.5 text-white/55">
+                  <p className="mt-0.5 text-brand-ink-muted">
                     {item.matchesPlayed} matches played
                   </p>
                 </div>

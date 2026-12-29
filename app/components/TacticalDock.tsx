@@ -29,13 +29,17 @@ type QuickRoute = {
 };
 
 const ROUTES: QuickRoute[] = [
-  { href: "/", label: "Home", hint: "Club hub & live ticker", match: "/", dock: true, Icon: Home },
-  { href: "/squad", label: "Squad", hint: "Season record & zone radar", match: "/squad", dock: true, Icon: Trophy },
-  { href: "/players", label: "Players", hint: "50-player roster & 3D cards", match: "/players", dock: true, Icon: Users },
-  { href: "/fixtures", label: "Fixtures", hint: "Upcoming matches & results", match: "/fixtures", dock: true, Icon: Calendar },
+  { href: "/mohammadpur", label: "Home", hint: "Mohammadpur Zone hub", match: "/mohammadpur", dock: true, Icon: Home },
+  { href: "/tournaments", label: "Tournaments", hint: "Multi-team cups & standings", match: "/tournaments", dock: true, Icon: Trophy },
+  { href: "/weekly", label: "8v8 Weekly", hint: "Weekly zone 8v8 games", match: "/weekly", dock: true, Icon: Calendar },
+  { href: "/players", label: "Players", hint: "Squad roster & 3D cards", match: "/players", dock: true, Icon: Users },
   { href: "/gallery", label: "Gallery", hint: "Matchday photos & lightbox", match: "/gallery", dock: true, Icon: ImageIcon },
   { href: "/venues", label: "Venues", hint: "Mohammadpur Go 7 grounds", match: "/venues", dock: true, Icon: MapPin },
-  { href: "/join", label: "Join Club", hint: "Submit a squad inquiry", match: "/join", Icon: UserPlus },
+  { href: "/squad", label: "Squad", hint: "Leadership & zone radar", match: "/squad", Icon: Trophy },
+  { href: "/fixtures", label: "Fixtures", hint: "Upcoming matches & results", match: "/fixtures", Icon: Calendar },
+  { href: "/", label: "Switch Zone", hint: "Mohammadpur, Uttara, Mirpur, Demra", match: "/", Icon: MapPin },
+  { href: "/account", label: "Player Portal", hint: "Register with bKash & check approval", match: "/account", Icon: UserPlus },
+  { href: "/join", label: "Join Club", hint: "Submit a quick squad inquiry", match: "/join", Icon: UserPlus },
   { href: "/admin", label: "Admin", hint: "Club backend dashboard", match: "/admin", Icon: Shield },
 ];
 
@@ -50,10 +54,10 @@ export default function TacticalDock() {
   const [query, setQuery] = useState("");
   const [selectedIndex, setSelectedIndex] = useState(0);
 
-  const isAdmin = pathname.startsWith("/admin");
+  const isHidden = pathname.startsWith("/admin") || pathname === "/";
 
   useEffect(() => {
-    if (isAdmin) return;
+    if (isHidden) return;
 
     function updateProgress() {
       const scrollTop = window.scrollY;
@@ -74,10 +78,10 @@ export default function TacticalDock() {
       window.removeEventListener("scroll", updateProgress);
       window.removeEventListener("resize", updateProgress);
     };
-  }, [isAdmin, pathname]);
+  }, [isHidden, pathname]);
 
   useEffect(() => {
-    if (isAdmin) return;
+    if (isHidden) return;
 
     function openPalette() {
       setQuery("");
@@ -102,7 +106,7 @@ export default function TacticalDock() {
       window.removeEventListener("keydown", onKeyDown);
       window.removeEventListener("open-quick-jump", openPalette);
     };
-  }, [isAdmin]);
+  }, [isHidden]);
 
   const filteredRoutes = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -114,7 +118,7 @@ export default function TacticalDock() {
     );
   }, [query]);
 
-  if (isAdmin) return null;
+  if (isHidden) return null;
 
   const dockRoutes = ROUTES.filter((r) => r.dock);
   const ringRadius = 15;
@@ -154,7 +158,7 @@ export default function TacticalDock() {
       <div className="pointer-events-none fixed inset-x-0 bottom-3.5 z-40 flex justify-center px-3 md:hidden">
         <nav
           aria-label="Mobile quick navigation"
-          className="pointer-events-auto flex items-center gap-0.5 rounded-full border border-white/15 bg-brand-navy-dark/90 p-1.5 shadow-[0_16px_45px_rgba(3,9,26,0.8)] backdrop-blur-xl"
+          className="pointer-events-auto flex items-center gap-0.5 rounded-full border border-brand-snow/20 bg-brand-cobalt-deep/95 p-1.5 shadow-[0_16px_45px_rgba(0,15,52,0.75)] backdrop-blur-xl"
         >
           {dockRoutes.map(({ href, label, match, Icon }) => {
             const isActive =
@@ -169,15 +173,15 @@ export default function TacticalDock() {
                 title={label}
                 className={`relative flex h-9 w-9 items-center justify-center rounded-full transition-colors ${
                   isActive
-                    ? "text-brand-navy-dark"
-                    : "text-white/65 hover:text-white"
+                    ? "text-brand-ink"
+                    : "text-brand-snow/70 hover:text-brand-snow"
                 }`}
               >
                 {isActive && (
                   <motion.span
                     layoutId="mobile-dock-active"
                     transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                    className="absolute inset-0 rounded-full bg-brand-gold shadow-[0_0_14px_rgba(245,166,35,0.4)]"
+                    className="absolute inset-0 rounded-full bg-brand-lime shadow-[0_0_14px_rgba(245,184,46,0.45)]"
                   />
                 )}
                 <Icon className="relative z-10 h-4 w-4 shrink-0" />
@@ -185,7 +189,7 @@ export default function TacticalDock() {
             );
           })}
 
-          <div aria-hidden className="mx-1 h-5 w-px bg-white/12" />
+          <div aria-hidden className="mx-1 h-5 w-px bg-brand-snow/15" />
 
           <button
             type="button"
@@ -195,7 +199,7 @@ export default function TacticalDock() {
               setPaletteOpen(true);
             }}
             aria-label="Open quick jump menu"
-            className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-brand-navy/70 text-brand-blue-light transition hover:border-brand-blue-light/60"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-brand-snow/15 bg-brand-cobalt/80 text-brand-lime transition hover:border-brand-lime"
           >
             <Command className="h-3.5 w-3.5" />
           </button>
@@ -204,7 +208,7 @@ export default function TacticalDock() {
             type="button"
             onClick={scrollToTop}
             aria-label="Scroll to top"
-            className="relative flex h-9 w-9 items-center justify-center rounded-full bg-brand-navy/80 text-white/80 transition hover:text-brand-gold"
+            className="relative flex h-9 w-9 items-center justify-center rounded-full bg-brand-cobalt/90 text-brand-snow transition hover:text-brand-lime"
           >
             <svg
               className="absolute inset-0 h-9 w-9 -rotate-90"
@@ -216,7 +220,7 @@ export default function TacticalDock() {
                 cy="18"
                 r={13}
                 fill="none"
-                stroke="rgba(255,255,255,0.12)"
+                stroke="rgba(248,250,255,0.18)"
                 strokeWidth="2.2"
               />
               <circle
@@ -224,7 +228,7 @@ export default function TacticalDock() {
                 cy="18"
                 r={13}
                 fill="none"
-                stroke="#f5a623"
+                stroke="#f5b82e"
                 strokeWidth="2.2"
                 strokeLinecap="round"
                 strokeDasharray={2 * Math.PI * 13}
@@ -236,7 +240,7 @@ export default function TacticalDock() {
         </nav>
       </div>
 
-      {/* Desktop-only Floating Scroll-to-Top Progress Button (appears on scroll) */}
+      {/* Desktop-only Floating Scroll-to-Top Progress Button */}
       <AnimatePresence>
         {showDesktopTopBtn && (
           <motion.button
@@ -248,7 +252,7 @@ export default function TacticalDock() {
             onClick={scrollToTop}
             aria-label="Scroll to top"
             title="Scroll to top"
-            className="fixed bottom-6 right-6 z-40 hidden h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-brand-navy-dark/90 text-white/85 shadow-[0_12px_32px_rgba(3,9,26,0.7)] backdrop-blur-xl transition hover:border-brand-gold/60 hover:text-brand-gold md:flex"
+            className="fixed bottom-6 right-6 z-40 hidden h-11 w-11 items-center justify-center rounded-full border border-brand-snow/25 bg-brand-cobalt-deep/95 text-brand-snow shadow-[0_12px_32px_rgba(0,15,52,0.65)] backdrop-blur-xl transition hover:border-brand-lime hover:text-brand-lime md:flex"
           >
             <svg
               className="absolute inset-0 h-11 w-11 -rotate-90"
@@ -260,7 +264,7 @@ export default function TacticalDock() {
                 cy="20"
                 r={ringRadius}
                 fill="none"
-                stroke="rgba(255,255,255,0.12)"
+                stroke="rgba(248,250,255,0.18)"
                 strokeWidth="2.4"
               />
               <circle
@@ -268,7 +272,7 @@ export default function TacticalDock() {
                 cy="20"
                 r={ringRadius}
                 fill="none"
-                stroke="#f5a623"
+                stroke="#f5b82e"
                 strokeWidth="2.4"
                 strokeLinecap="round"
                 strokeDasharray={ringCircumference}
@@ -280,7 +284,7 @@ export default function TacticalDock() {
         )}
       </AnimatePresence>
 
-      {/* Quick Jump Command Palette Modal (Ctrl+K / Cmd+K) */}
+      {/* Quick Jump Command Palette Modal (Snow White Panel on Cobalt Backdrop) */}
       <AnimatePresence>
         {paletteOpen && (
           <motion.div
@@ -289,7 +293,7 @@ export default function TacticalDock() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.16 }}
             onClick={() => setPaletteOpen(false)}
-            className="fixed inset-0 z-[90] flex items-start justify-center bg-brand-navy-dark/80 px-4 pt-24 backdrop-blur-md"
+            className="fixed inset-0 z-[90] flex items-start justify-center bg-brand-cobalt-deep/80 px-4 pt-24 backdrop-blur-md"
           >
             <motion.div
               data-lenis-prevent
@@ -298,10 +302,10 @@ export default function TacticalDock() {
               exit={{ opacity: 0, scale: 0.97, y: -6 }}
               transition={{ type: "spring", stiffness: 360, damping: 30 }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-lg overflow-hidden rounded-2xl border border-white/15 bg-brand-navy-dark/95 shadow-[0_25px_70px_rgba(0,0,0,0.7)]"
+              className="w-full max-w-lg overflow-hidden rounded-2xl border-2 border-brand-cobalt bg-brand-snow text-brand-ink shadow-[0_25px_70px_rgba(0,15,52,0.65)]"
             >
-              <div className="flex items-center gap-3 border-b border-white/10 px-4 py-3.5">
-                <Search className="h-4 w-4 text-brand-gold" />
+              <div className="flex items-center gap-3 border-b border-brand-snow-border px-4 py-3.5">
+                <Search className="h-4 w-4 text-brand-cobalt" />
                 <input
                   autoFocus
                   value={query}
@@ -311,13 +315,13 @@ export default function TacticalDock() {
                   }}
                   onKeyDown={handlePaletteKeyDown}
                   placeholder="Jump to squad, players, fixtures, venues..."
-                  className="w-full bg-transparent text-sm text-white placeholder:text-white/40 focus:outline-none"
+                  className="w-full bg-transparent text-sm text-brand-ink placeholder:text-brand-ink-muted/60 focus:outline-none"
                 />
                 <button
                   type="button"
                   onClick={() => setPaletteOpen(false)}
                   aria-label="Close quick jump"
-                  className="rounded-md p-1 text-white/50 hover:bg-white/10 hover:text-white"
+                  className="rounded-md p-1 text-brand-ink-muted hover:bg-brand-snow-soft hover:text-brand-ink"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -325,7 +329,7 @@ export default function TacticalDock() {
 
               <div className="max-h-80 overflow-y-auto p-2">
                 {filteredRoutes.length === 0 ? (
-                  <p className="px-4 py-8 text-center text-sm text-white/45">
+                  <p className="px-4 py-8 text-center text-sm text-brand-ink-muted">
                     No matching destinations.
                   </p>
                 ) : (
@@ -342,16 +346,16 @@ export default function TacticalDock() {
                         }}
                         className={`flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-left transition ${
                           highlighted
-                            ? "bg-brand-blue/30 text-white"
-                            : "text-white/75 hover:bg-white/[0.05]"
+                            ? "bg-brand-cobalt text-brand-snow"
+                            : "text-brand-ink hover:bg-brand-snow-soft"
                         }`}
                       >
                         <div className="flex items-center gap-3">
                           <span
                             className={`flex h-8 w-8 items-center justify-center rounded-lg border ${
                               highlighted
-                                ? "border-brand-gold/50 bg-brand-gold/15 text-brand-gold"
-                                : "border-white/10 bg-brand-navy/60 text-white/65"
+                                ? "border-brand-lime bg-brand-lime text-brand-ink"
+                                : "border-brand-snow-border bg-brand-snow-soft text-brand-cobalt"
                             }`}
                           >
                             <Icon className="h-4 w-4" />
@@ -360,10 +364,24 @@ export default function TacticalDock() {
                             <p className="font-heading text-sm font-semibold uppercase tracking-wide">
                               {label}
                             </p>
-                            <p className="text-xs text-white/45">{hint}</p>
+                            <p
+                              className={`text-xs ${
+                                highlighted
+                                  ? "text-brand-snow/75"
+                                  : "text-brand-ink-muted"
+                              }`}
+                            >
+                              {hint}
+                            </p>
                           </div>
                         </div>
-                        <span className="font-mono text-[11px] text-white/35">
+                        <span
+                          className={`font-mono text-[11px] ${
+                            highlighted
+                              ? "text-brand-lime"
+                              : "text-brand-ink-muted/70"
+                          }`}
+                        >
                           {href}
                         </span>
                       </button>
@@ -372,7 +390,7 @@ export default function TacticalDock() {
                 )}
               </div>
 
-              <div className="flex items-center justify-between border-t border-white/10 px-4 py-2 text-[11px] text-white/40">
+              <div className="flex items-center justify-between border-t border-brand-snow-border bg-brand-snow-soft px-4 py-2 text-[11px] text-brand-ink-muted">
                 <span>↑↓ Navigate &middot; Enter Open</span>
                 <span>Esc Close</span>
               </div>

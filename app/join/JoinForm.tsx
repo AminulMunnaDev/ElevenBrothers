@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { submitJoinRequest } from "./actions";
 
-const WHATSAPP_NUMBER = "8801XXXXXXXXX"; // TODO: replace with the club's real WhatsApp number (no + or spaces)
+const WHATSAPP_NUMBER = "8801XXXXXXXXX";
 
 const positions = [
   "Goalkeeper",
@@ -71,7 +71,7 @@ export default function JoinForm() {
         <motion.p
           initial={{ opacity: 0, y: -6 }}
           animate={{ opacity: 1, y: 0 }}
-          className="rounded-xl border border-red-400/35 bg-red-500/15 px-4 py-3 text-sm text-red-200"
+          className="rounded-xl border border-rose-500/35 bg-rose-500/10 px-4 py-3 text-sm font-medium text-rose-700"
         >
           {error}
         </motion.p>
@@ -81,13 +81,13 @@ export default function JoinForm() {
         <motion.div
           initial={{ opacity: 0, y: -6 }}
           animate={{ opacity: 1, y: 0 }}
-          className="rounded-xl border border-emerald-400/35 bg-emerald-500/15 px-4 py-4 text-sm text-emerald-100"
+          className="rounded-xl border-2 border-brand-cobalt bg-brand-cobalt-deep px-4 py-4 text-sm text-brand-snow"
         >
-          <p className="flex items-center gap-2 font-semibold text-emerald-200">
+          <p className="flex items-center gap-2 font-bold text-brand-lime">
             <CheckCircle2 className="h-4 w-4" />
             Inquiry saved!
           </p>
-          <p className="mt-1 text-emerald-100/80">
+          <p className="mt-1 text-brand-snow/80">
             Your details have been recorded in our database. You can also send
             them directly on WhatsApp:
           </p>
@@ -95,7 +95,7 @@ export default function JoinForm() {
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-emerald-500 px-4 py-2 text-xs font-semibold text-brand-navy-dark transition hover:bg-emerald-400"
+            className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-brand-lime px-4 py-2 text-xs font-bold text-brand-ink transition hover:bg-brand-lime-bright"
           >
             Open in WhatsApp
             <ExternalLink className="h-3.5 w-3.5" />
@@ -104,7 +104,7 @@ export default function JoinForm() {
       )}
 
       <div>
-        <label className="text-xs font-semibold uppercase tracking-wider text-white/60">
+        <label className="text-xs font-bold uppercase tracking-wider text-brand-ink-muted">
           Name
         </label>
         <Input
@@ -118,7 +118,7 @@ export default function JoinForm() {
       </div>
 
       <div>
-        <label className="text-xs font-semibold uppercase tracking-wider text-white/60">
+        <label className="text-xs font-bold uppercase tracking-wider text-brand-ink-muted">
           Phone Number
         </label>
         <Input
@@ -132,16 +132,16 @@ export default function JoinForm() {
       </div>
 
       <div>
-        <label className="text-xs font-semibold uppercase tracking-wider text-white/60">
+        <label className="text-xs font-bold uppercase tracking-wider text-brand-ink-muted">
           Preferred Position
         </label>
         <select
           value={position}
           onChange={(e) => setPosition(e.target.value)}
-          className="mt-1.5 flex h-10 w-full rounded-lg border border-white/15 bg-brand-navy-dark/80 px-3.5 py-2 text-sm text-white backdrop-blur-sm transition-colors focus:border-brand-gold/80 focus:outline-none focus:ring-2 focus:ring-brand-gold/25"
+          className="mt-1.5 flex h-10 w-full rounded-lg border border-brand-snow-border bg-white px-3.5 py-2 text-sm text-brand-ink transition-colors focus:border-brand-cobalt focus:outline-none focus:ring-2 focus:ring-brand-lime/60"
         >
           {positions.map((p) => (
-            <option key={p} value={p} className="bg-brand-navy-dark text-white">
+            <option key={p} value={p} className="bg-white text-brand-ink">
               {p}
             </option>
           ))}
@@ -149,7 +149,7 @@ export default function JoinForm() {
       </div>
 
       <div>
-        <label className="text-xs font-semibold uppercase tracking-wider text-white/60">
+        <label className="text-xs font-bold uppercase tracking-wider text-brand-ink-muted">
           Message (optional)
         </label>
         <Textarea

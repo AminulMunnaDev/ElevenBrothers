@@ -14,9 +14,9 @@ export type MarqueeFixture = {
 };
 
 const resultBadgeStyle: Record<string, string> = {
-  W: "border-emerald-400/40 bg-emerald-500/20 text-emerald-300",
-  D: "border-brand-gold/40 bg-brand-gold-dark/30 text-brand-gold-light",
-  L: "border-red-400/40 bg-red-500/20 text-red-300",
+  W: "border-brand-lime-deep/60 bg-brand-lime text-brand-ink",
+  D: "border-brand-snow/25 bg-brand-cobalt-bright text-brand-snow",
+  L: "border-rose-400/50 bg-rose-500/20 text-rose-200",
 };
 
 function formatShortDate(dateStr: string) {
@@ -33,22 +33,21 @@ export default function ScoreMarquee({
 }) {
   if (fixtures.length === 0) return null;
 
-  // Duplicate for seamless infinite loop
   const track = [...fixtures, ...fixtures];
 
   return (
     <section
       aria-label="Live matchday ticker"
-      className="marquee-wrapper relative overflow-hidden border-y border-white/10 bg-brand-navy/45 backdrop-blur-md"
+      className="marquee-wrapper relative overflow-hidden border-y border-brand-snow-border bg-brand-snow text-brand-ink shadow-md"
     >
       {/* Edge fade masks */}
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-brand-navy-dark to-transparent"
+        className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-brand-snow to-transparent"
       />
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-brand-navy-dark to-transparent"
+        className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-brand-snow to-transparent"
       />
 
       <div className="animate-score-marquee flex items-center gap-3 py-3">
@@ -58,37 +57,37 @@ export default function ScoreMarquee({
             <Link
               key={`${f.id}-${idx}`}
               href="/fixtures"
-              className="group flex shrink-0 items-center gap-3 rounded-full border border-white/10 bg-brand-navy-dark/80 px-4 py-1.5 text-xs transition hover:border-brand-gold/50"
+              className="group flex shrink-0 items-center gap-3 rounded-full border border-brand-cobalt/20 bg-brand-cobalt-deep px-4 py-1.5 text-xs text-brand-snow shadow-sm transition hover:border-brand-lime"
             >
               {isCompleted ? (
                 <span
                   className={`rounded-full border px-2 py-0.5 font-heading text-[10px] font-bold uppercase tracking-wider ${
                     resultBadgeStyle[f.result ?? ""] ??
-                    "border-white/20 bg-white/10 text-white"
+                    "border-brand-snow/25 bg-brand-cobalt text-brand-snow"
                   }`}
                 >
                   FT &middot; {f.result}
                 </span>
               ) : (
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-blue-light/40 bg-brand-blue/20 px-2 py-0.5 font-heading text-[10px] font-bold uppercase tracking-wider text-brand-blue-light">
-                  <span className="h-1.5 w-1.5 rounded-full bg-brand-gold" />
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-lime/60 bg-brand-lime px-2 py-0.5 font-heading text-[10px] font-bold uppercase tracking-wider text-brand-ink">
+                  <span className="h-1.5 w-1.5 rounded-full bg-brand-cobalt" />
                   NEXT
                 </span>
               )}
 
-              <span className="font-heading text-xs font-semibold tracking-wide text-white">
+              <span className="font-heading text-xs font-semibold tracking-wide text-brand-snow">
                 11 BROTHERS{" "}
                 {isCompleted ? (
-                  <span className="mx-1 text-brand-gold">
+                  <span className="mx-1 text-brand-lime">
                     {f.scoreFor}&ndash;{f.scoreAgainst}
                   </span>
                 ) : (
-                  <span className="mx-1 text-white/40">vs</span>
+                  <span className="mx-1 text-brand-snow/55">vs</span>
                 )}{" "}
                 {f.opponentName}
               </span>
 
-              <span className="text-[11px] text-white/45">
+              <span className="text-[11px] text-brand-snow/65">
                 {formatShortDate(f.date)}
                 {!isCompleted && ` · ${f.time}`}
               </span>

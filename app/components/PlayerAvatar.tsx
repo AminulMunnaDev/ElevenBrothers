@@ -40,7 +40,7 @@ export default function PlayerAvatar({
     return (
       <div
         className={cn(
-          "relative shrink-0 overflow-hidden border border-brand-gold/45 bg-brand-navy-dark shadow-[0_0_24px_rgba(245,166,35,0.2)]",
+          "relative shrink-0 overflow-hidden border-2 border-brand-cobalt bg-brand-cobalt-deep shadow-[0_6px_18px_rgba(0,35,102,0.3)]",
           s.box,
           className
         )}
@@ -56,7 +56,7 @@ export default function PlayerAvatar({
         {size !== "sm" && (
           <span
             className={cn(
-              "absolute bottom-1 right-1 rounded-md border border-brand-gold/40 bg-brand-navy-dark/90 font-heading font-bold text-brand-gold shadow",
+              "absolute bottom-1 right-1 rounded-md bg-brand-lime font-heading font-bold text-brand-ink shadow",
               s.badge
             )}
           >
@@ -70,7 +70,7 @@ export default function PlayerAvatar({
   return (
     <div
       className={cn(
-        "flex shrink-0 items-center justify-center border border-brand-gold/40 bg-brand-navy-dark/90 font-heading font-bold text-brand-gold shadow-[0_0_20px_rgba(245,166,35,0.18)]",
+        "flex shrink-0 items-center justify-center border-2 border-brand-cobalt bg-brand-cobalt font-heading font-bold text-brand-lime shadow-[0_6px_18px_rgba(0,35,102,0.28)]",
         s.box,
         s.text,
         className

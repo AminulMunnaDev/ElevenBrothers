@@ -103,7 +103,9 @@ export default function VenuesShowcase({ venues }: { venues: PublicVenue[] }) {
       },
       () => {
         setLocating(false);
-        setLocError("Location permission denied — tap any turf card to view it on the map.");
+        setLocError(
+          "Location permission denied — tap any turf card to view it on the map."
+        );
       },
       { enableHighAccuracy: true, timeout: 10000 }
     );
@@ -116,7 +118,7 @@ export default function VenuesShowcase({ venues }: { venues: PublicVenue[] }) {
         <div className="flex flex-wrap items-center gap-2">
           <Button
             type="button"
-            variant={userLocation ? "secondary" : "default"}
+            variant={userLocation ? "snow" : "default"}
             size="sm"
             disabled={locating}
             onClick={handleCheckDistance}
@@ -139,34 +141,32 @@ export default function VenuesShowcase({ venues }: { venues: PublicVenue[] }) {
             </Button>
           )}
         </div>
-        <p className="text-xs text-white/50">
+        <p className="text-xs text-brand-snow/70">
           Click any turf card to zoom directly to its pin on the map
         </p>
       </div>
 
       {locError && (
-        <p className="rounded-xl border border-brand-gold/30 bg-brand-gold/10 px-4 py-2.5 text-xs text-brand-gold-light">
+        <p className="rounded-xl border border-brand-lime/50 bg-brand-cobalt-deep/85 px-4 py-2.5 text-xs text-brand-lime">
           {locError}
         </p>
       )}
 
-      {/* Split Layout: Turf Cards (Left) + Sticky Interactive Map (Right) */}
+      {/* Split Layout: Snow White Turf Cards (Left) + Sticky Interactive Map (Right) */}
       <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
-        {/* Interactive Map (appears on top on mobile, sticky right on desktop) */}
         <div className="order-1 lg:sticky lg:top-24 lg:order-2 lg:col-span-7">
           <VenuesMapWrapper
             venues={venues}
             selectedVenueId={selectedId}
             onSelectVenue={setSelectedId}
             userLocation={userLocation}
-            defaultStyle="dark"
+            defaultStyle="street"
             heightClass="h-[360px] sm:h-[440px] lg:h-[600px]"
           />
         </div>
 
-        {/* Turf Cards List */}
         <div className="order-2 space-y-4 lg:order-1 lg:col-span-5">
-          {venues.map((v, i) => {
+          {venues.map((v) => {
             const isSelected = selectedId === v.id;
             const hasCoords = v.latitude != null && v.longitude != null;
             const distKm = distances.get(v.id);
@@ -185,33 +185,38 @@ export default function VenuesShowcase({ venues }: { venues: PublicVenue[] }) {
                 className={hasCoords ? "cursor-pointer" : undefined}
               >
                 <SpotlightCard
-                  glowColor={isSelected || i % 2 === 0 ? "gold" : "blue"}
+                  surface="snow"
+                  glowColor={isSelected ? "lime" : "cobalt"}
                   className={`p-5 transition ${
                     isSelected
-                      ? "border-brand-gold/70 ring-2 ring-brand-gold/50"
+                      ? "border-brand-lime ring-2 ring-brand-lime"
                       : ""
                   }`}
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <h2 className="font-heading text-2xl font-bold text-white">
+                      <h2 className="font-heading text-2xl font-bold text-brand-ink">
                         {v.name}
                       </h2>
-                      <p className="mt-1 inline-flex items-center gap-1.5 text-xs text-brand-blue-light">
+                      <p className="mt-1 inline-flex items-center gap-1.5 text-xs font-medium text-brand-cobalt">
                         <MapPin className="h-3.5 w-3.5 shrink-0" />
                         {v.address}
                       </p>
                     </div>
-                    <Badge variant="default" className="shrink-0">
+                    <Badge variant="cobalt" className="shrink-0">
                       {v.area}
                     </Badge>
                   </div>
 
                   {distKm !== undefined && (
                     <div className="mt-3 flex items-center gap-2">
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-blue-light/35 bg-brand-blue/20 px-2.5 py-0.5 text-xs font-semibold text-brand-blue-light">
-                        <Navigation className="h-3 w-3" />
-                        ~{distKm < 1 ? `${Math.round(distKm * 1000)} m` : `${distKm.toFixed(1)} km`} away
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-cobalt-deep px-2.5 py-0.5 text-xs font-semibold text-brand-snow">
+                        <Navigation className="h-3 w-3 text-brand-lime" />
+                        ~
+                        {distKm < 1
+                          ? `${Math.round(distKm * 1000)} m`
+                          : `${distKm.toFixed(1)} km`}{" "}
+                        away
                       </span>
                       {isNearest && (
                         <Badge variant="win" className="text-[10px]">
@@ -222,50 +227,50 @@ export default function VenuesShowcase({ venues }: { venues: PublicVenue[] }) {
                   )}
 
                   <dl className="mt-4 grid grid-cols-2 gap-2.5 text-xs">
-                    <div className="rounded-xl border border-white/10 bg-brand-navy-dark/70 p-2.5">
-                      <dt className="flex items-center gap-1 text-[10px] uppercase tracking-wider text-white/45">
-                        <Layers className="h-3 w-3 text-brand-gold" />
+                    <div className="rounded-xl border border-brand-snow-border bg-brand-snow-soft/80 p-2.5">
+                      <dt className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-brand-ink-muted">
+                        <Layers className="h-3 w-3 text-brand-cobalt" />
                         Surface
                       </dt>
-                      <dd className="mt-0.5 font-medium text-white">
+                      <dd className="mt-0.5 font-semibold text-brand-ink">
                         {v.surface}
                       </dd>
                     </div>
-                    <div className="rounded-xl border border-white/10 bg-brand-navy-dark/70 p-2.5">
-                      <dt className="text-[10px] uppercase tracking-wider text-white/45">
+                    <div className="rounded-xl border border-brand-snow-border bg-brand-snow-soft/80 p-2.5">
+                      <dt className="text-[10px] font-semibold uppercase tracking-wider text-brand-ink-muted">
                         Format
                       </dt>
-                      <dd className="mt-0.5 font-medium text-white">
+                      <dd className="mt-0.5 font-semibold text-brand-ink">
                         {v.capacity}
                       </dd>
                     </div>
-                    <div className="rounded-xl border border-white/10 bg-brand-navy-dark/70 p-2.5">
-                      <dt className="flex items-center gap-1 text-[10px] uppercase tracking-wider text-white/45">
-                        <Calendar className="h-3 w-3 text-brand-blue-light" />
+                    <div className="rounded-xl border border-brand-snow-border bg-brand-snow-soft/80 p-2.5">
+                      <dt className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-brand-ink-muted">
+                        <Calendar className="h-3 w-3 text-brand-cobalt" />
                         Play Day
                       </dt>
-                      <dd className="mt-0.5 font-medium text-white">
+                      <dd className="mt-0.5 font-semibold text-brand-ink">
                         {v.playDay}
                       </dd>
                     </div>
-                    <div className="rounded-xl border border-white/10 bg-brand-navy-dark/70 p-2.5">
-                      <dt className="flex items-center gap-1 text-[10px] uppercase tracking-wider text-white/45">
-                        <Clock className="h-3 w-3 text-brand-gold" />
+                    <div className="rounded-xl border border-brand-snow-border bg-brand-snow-soft/80 p-2.5">
+                      <dt className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-wider text-brand-ink-muted">
+                        <Clock className="h-3 w-3 text-brand-cobalt" />
                         Time
                       </dt>
-                      <dd className="mt-0.5 font-medium text-white">
+                      <dd className="mt-0.5 font-semibold text-brand-ink">
                         {v.playTime}
                       </dd>
                     </div>
                   </dl>
 
                   {v.notes && (
-                    <p className="mt-3 text-xs leading-relaxed text-white/55">
+                    <p className="mt-3 text-xs leading-relaxed text-brand-ink-muted">
                       {v.notes}
                     </p>
                   )}
 
-                  <div className="mt-4 flex items-center justify-between gap-2 border-t border-white/10 pt-3">
+                  <div className="mt-4 flex items-center justify-between gap-2 border-t border-brand-snow-border pt-3">
                     {hasCoords ? (
                       <button
                         type="button"
@@ -273,13 +278,13 @@ export default function VenuesShowcase({ venues }: { venues: PublicVenue[] }) {
                           e.stopPropagation();
                           setSelectedId(v.id);
                         }}
-                        className="inline-flex items-center gap-1 text-xs font-semibold uppercase tracking-wider text-brand-gold transition hover:text-brand-gold-light"
+                        className="inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-brand-cobalt transition hover:text-brand-cobalt-bright"
                       >
                         <MapPin className="h-3.5 w-3.5" />
                         {isSelected ? "Focused on Map" : "View on Map"}
                       </button>
                     ) : (
-                      <span className="text-xs text-white/35">
+                      <span className="text-xs text-brand-ink-muted/60">
                         Map pin pending
                       </span>
                     )}
@@ -289,7 +294,7 @@ export default function VenuesShowcase({ venues }: { venues: PublicVenue[] }) {
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={(e) => e.stopPropagation()}
-                      className="inline-flex items-center gap-1 rounded-lg border border-brand-blue-light/35 bg-brand-blue/20 px-3 py-1 text-xs font-semibold text-brand-blue-light transition hover:border-brand-blue-light hover:text-white"
+                      className="inline-flex items-center gap-1 rounded-lg bg-brand-cobalt px-3 py-1 text-xs font-semibold text-brand-snow transition hover:bg-brand-cobalt-bright"
                     >
                       Get Directions
                       <ExternalLink className="h-3 w-3" />

@@ -1,35 +1,42 @@
 @import "tailwindcss";
 
 :root {
-  /* Exact club brand colors */
-  --brand-navy: #0a1f5c;
-  --brand-navy-dark: #071433;
-  --brand-blue: #1e4fd8;
-  --brand-blue-light: #4d7fff;
-  --brand-gold: #f5a623;
-  --brand-gold-light: #ffc94d;
-  --brand-gold-dark: #c97f0e;
+  /* 60-30-10 Club Color System: 60% Cobalt Blue · 30% Snow White · 10% Solar Gold */
+  --brand-cobalt-deep: #002366;
+  --brand-cobalt-mid: #003580;
+  --brand-cobalt: #0047ab;
+  --brand-cobalt-bright: #1e64dc;
 
-  /* Dark stadium-night semantic tokens (built on club palette) */
-  --background: var(--brand-navy-dark);
-  --foreground: #f4f7ff;
-  --card: rgba(10, 31, 92, 0.45);
-  --card-foreground: #f4f7ff;
-  --popover: #0a1f5c;
-  --popover-foreground: #f4f7ff;
-  --primary: var(--brand-gold);
-  --primary-foreground: var(--brand-navy-dark);
-  --secondary: var(--brand-navy);
-  --secondary-foreground: #f4f7ff;
-  --muted: rgba(10, 31, 92, 0.55);
-  --muted-foreground: rgba(244, 247, 255, 0.64);
-  --accent: var(--brand-blue);
-  --accent-foreground: #ffffff;
-  --destructive: #ef4444;
+  --brand-snow: #f8faff;
+  --brand-snow-soft: #ebf1fc;
+  --brand-snow-border: #d2e0f7;
+  --brand-ink: #001b52;
+  --brand-ink-muted: #3a568c;
+
+  --brand-lime: #f5b82e;
+  --brand-lime-bright: #ffcf4d;
+  --brand-lime-deep: #cc8e00;
+
+  /* Semantic tokens */
+  --background: var(--brand-cobalt-mid);
+  --foreground: var(--brand-snow);
+  --card: rgba(0, 35, 102, 0.72);
+  --card-foreground: var(--brand-snow);
+  --popover: var(--brand-cobalt-deep);
+  --popover-foreground: var(--brand-snow);
+  --primary: var(--brand-lime);
+  --primary-foreground: var(--brand-ink);
+  --secondary: var(--brand-snow);
+  --secondary-foreground: var(--brand-ink);
+  --muted: rgba(0, 35, 102, 0.62);
+  --muted-foreground: rgba(248, 250, 255, 0.72);
+  --accent: var(--brand-cobalt);
+  --accent-foreground: var(--brand-snow);
+  --destructive: #e11d48;
   --destructive-foreground: #ffffff;
-  --border: rgba(255, 255, 255, 0.1);
-  --input: rgba(255, 255, 255, 0.14);
-  --ring: var(--brand-gold);
+  --border: rgba(248, 250, 255, 0.16);
+  --input: rgba(248, 250, 255, 0.22);
+  --ring: var(--brand-lime);
   --radius: 0.75rem;
 }
 
@@ -53,13 +60,18 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
 
-  --color-brand-navy: var(--brand-navy);
-  --color-brand-navy-dark: var(--brand-navy-dark);
-  --color-brand-blue: var(--brand-blue);
-  --color-brand-blue-light: var(--brand-blue-light);
-  --color-brand-gold: var(--brand-gold);
-  --color-brand-gold-light: var(--brand-gold-light);
-  --color-brand-gold-dark: var(--brand-gold-dark);
+  --color-brand-cobalt-deep: var(--brand-cobalt-deep);
+  --color-brand-cobalt-mid: var(--brand-cobalt-mid);
+  --color-brand-cobalt: var(--brand-cobalt);
+  --color-brand-cobalt-bright: var(--brand-cobalt-bright);
+  --color-brand-snow: var(--brand-snow);
+  --color-brand-snow-soft: var(--brand-snow-soft);
+  --color-brand-snow-border: var(--brand-snow-border);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-ink-muted: var(--brand-ink-muted);
+  --color-brand-lime: var(--brand-lime);
+  --color-brand-lime-bright: var(--brand-lime-bright);
+  --color-brand-lime-deep: var(--brand-lime-deep);
 
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
@@ -67,7 +79,7 @@
 }
 
 html {
-  background-color: var(--brand-navy-dark);
+  background-color: var(--brand-cobalt-deep);
   color-scheme: dark;
   height: auto;
 }
@@ -86,7 +98,7 @@ html.lenis body {
 }
 
 body {
-  background-color: var(--brand-navy-dark);
+  background-color: var(--brand-cobalt-deep);
   color: var(--foreground);
   font-family: var(--font-sans), Arial, Helvetica, sans-serif;
   overflow-x: clip;
@@ -101,45 +113,53 @@ h1, h2, h3, h4, h5, h6 {
 /* Subtle tactical pitch grid texture */
 .stadium-grid {
   background-image:
-    linear-gradient(to right, rgba(77, 127, 255, 0.055) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(77, 127, 255, 0.055) 1px, transparent 1px);
+    linear-gradient(to right, rgba(248, 250, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(248, 250, 255, 0.06) 1px, transparent 1px);
   background-size: 56px 56px;
 }
 
-/* Glass surface (club navy glassmorphism) */
+/* Cobalt Blue Glass Surface (60% Dominant) */
 .glass-panel {
   background: linear-gradient(
     145deg,
-    rgba(10, 31, 92, 0.56) 0%,
-    rgba(7, 20, 51, 0.82) 100%
+    rgba(0, 71, 171, 0.72) 0%,
+    rgba(0, 35, 102, 0.88) 100%
   );
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
 }
 
+/* Snow White Editorial Surface (30% Secondary) */
+.snow-panel {
+  background-color: var(--brand-snow);
+  color: var(--brand-ink);
+  border: 1px solid var(--brand-snow-border);
+  box-shadow: 0 18px 44px rgba(0, 22, 74, 0.28);
+}
+
 /* Pure CSS GPU-accelerated stadium floodlight & gradient sweep animations */
 @keyframes floodlight-pulse {
   0%, 100% {
-    opacity: 0.06;
+    opacity: 0.14;
     transform: translate3d(0, 0, 0) scale(1);
   }
   50% {
-    opacity: 0.1;
+    opacity: 0.22;
     transform: translate3d(0, 0, 0) scale(1.06);
   }
 }
 
 @keyframes pitch-sweep {
   0% {
-    opacity: 0.045;
+    opacity: 0.06;
     transform: translate3d(-18%, -8%, 0) rotate(-12deg);
   }
   50% {
-    opacity: 0.09;
+    opacity: 0.12;
     transform: translate3d(18%, 8%, 0) rotate(-12deg);
   }
   100% {
-    opacity: 0.045;
+    opacity: 0.06;
     transform: translate3d(-18%, -8%, 0) rotate(-12deg);
   }
 }
@@ -192,18 +212,18 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
-/* Dark stadium theme overrides for Leaflet map popups & controls */
+/* Cobalt + Snow White + Solar Gold theme overrides for Leaflet map popups & controls */
 .leaflet-container {
-  background: #071433;
+  background: #002366;
   font-family: var(--font-sans), Arial, Helvetica, sans-serif;
 }
 
 .leaflet-popup-content-wrapper,
 .leaflet-popup-tip {
-  background: #071433;
-  color: #f4f7ff;
-  border: 1px solid rgba(245, 166, 35, 0.35);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65);
+  background: #f8faff;
+  color: #001b52;
+  border: 2px solid #0047ab;
+  box-shadow: 0 16px 40px rgba(0, 27, 82, 0.45);
 }
 
 .leaflet-popup-content {
@@ -211,18 +231,18 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .leaflet-popup-close-button {
-  color: rgba(255, 255, 255, 0.6) !important;
+  color: #3a568c !important;
 }
 
 .leaflet-popup-close-button:hover {
-  color: #f5a623 !important;
+  color: #0047ab !important;
 }
 
 .leaflet-control-attribution {
-  background: rgba(7, 20, 51, 0.82) !important;
-  color: rgba(255, 255, 255, 0.55) !important;
+  background: rgba(0, 35, 102, 0.88) !important;
+  color: rgba(248, 250, 255, 0.7) !important;
 }
 
 .leaflet-control-attribution a {
-  color: #4d7fff !important;
+  color: #f5b82e !important;
 }

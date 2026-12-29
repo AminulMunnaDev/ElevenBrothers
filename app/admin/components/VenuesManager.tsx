@@ -102,7 +102,10 @@ export default function VenuesManager({
       }
       setSuggestions(json.results ?? []);
       if ((json.results ?? []).length === 0) {
-        onNotify("No places found — try a nearby area name or click the map directly.", "error");
+        onNotify(
+          "No places found — try a nearby area name or click the map directly.",
+          "error"
+        );
       }
     } catch {
       onNotify("Could not search places.", "error");
@@ -133,7 +136,10 @@ export default function VenuesManager({
       },
       () => {
         setLocating(false);
-        onNotify("Location access denied. Click directly on the map to pin.", "error");
+        onNotify(
+          "Location access denied. Click directly on the map to pin.",
+          "error"
+        );
       },
       { enableHighAccuracy: true, timeout: 10000 }
     );
@@ -199,7 +205,7 @@ export default function VenuesManager({
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <p className="text-sm text-white/60">
+        <p className="text-sm text-brand-snow/80">
           Add or edit turfs and pick their exact location visually on the map —
           no coordinates needed.
         </p>
@@ -210,19 +216,19 @@ export default function VenuesManager({
       </div>
 
       {editing && (
-        <div className="rounded-xl border border-slate-800/90 bg-[#111622] p-6">
-          <div className="flex items-center justify-between border-b border-white/10 pb-4">
+        <div className="snow-panel rounded-xl p-6">
+          <div className="flex items-center justify-between border-b border-brand-snow-border pb-4">
             <div>
-              <Badge variant="default">
+              <Badge variant="cobalt">
                 {editing.id ? "Editing Ground" : "New Ground"}
               </Badge>
-              <h2 className="mt-2 font-heading text-2xl font-bold uppercase text-white">
+              <h2 className="mt-2 font-heading text-2xl font-bold uppercase text-brand-ink">
                 {editing.id ? editing.name : "Add New Field / Turf"}
               </h2>
             </div>
             <Button
               type="button"
-              variant="ghost"
+              variant="ghostLight"
               size="icon"
               onClick={() => setEditing(null)}
             >
@@ -231,25 +237,25 @@ export default function VenuesManager({
           </div>
 
           <form onSubmit={handleSave} className="mt-6 space-y-6">
-            {/* Step 1: Visual Map Location Picker (No raw lat/lng inputs!) */}
-            <div className="rounded-xl border border-white/10 bg-brand-navy-dark/55 p-4">
+            {/* Step 1: Visual Map Location Picker */}
+            <div className="rounded-xl border border-brand-snow-border bg-brand-snow-soft p-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <h3 className="font-heading text-base font-bold uppercase text-brand-gold">
+                  <h3 className="font-heading text-base font-bold uppercase text-brand-cobalt">
                     1. Select Turf Location on Map
                   </h3>
-                  <p className="text-xs text-white/50">
+                  <p className="text-xs text-brand-ink-muted">
                     Search an area, click your current location, or click/drag
-                    the gold pin directly onto the turf.
+                    the solar gold pin directly onto the turf.
                   </p>
                 </div>
                 {pickedCoords ? (
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/35 bg-emerald-500/15 px-3 py-1 text-xs font-semibold text-emerald-300">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-lime px-3 py-1 text-xs font-bold text-brand-ink">
                     <CheckCircle2 className="h-3.5 w-3.5" />
                     Location Pinned
                   </span>
                 ) : (
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-gold/35 bg-brand-gold/15 px-3 py-1 text-xs font-semibold text-brand-gold-light">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-cobalt px-3 py-1 text-xs font-semibold text-brand-snow">
                     <MapPin className="h-3.5 w-3.5" />
                     Click map to pin
                   </span>
@@ -259,7 +265,7 @@ export default function VenuesManager({
               {/* Search bar + GPS button */}
               <div className="mt-3 flex flex-col gap-2 sm:flex-row">
                 <div className="relative flex-1">
-                  <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-white/40" />
+                  <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-brand-ink-muted" />
                   <Input
                     value={placeQuery}
                     onChange={(e) => setPlaceQuery(e.target.value)}
@@ -283,18 +289,18 @@ export default function VenuesManager({
                 </Button>
                 <Button
                   type="button"
-                  variant="outline"
+                  variant="outlineLight"
                   disabled={locating}
                   onClick={handleUseMyLocation}
                 >
-                  <Crosshair className="h-4 w-4 text-brand-gold" />
+                  <Crosshair className="h-4 w-4 text-brand-cobalt" />
                   {locating ? "Locating..." : "My Location"}
                 </Button>
               </div>
 
               {/* Search results dropdown */}
               {suggestions.length > 0 && (
-                <div className="mt-2 divide-y divide-white/10 overflow-hidden rounded-xl border border-white/15 bg-brand-navy-dark/95">
+                <div className="mt-2 divide-y divide-brand-snow-border overflow-hidden rounded-xl border border-brand-snow-border bg-white shadow-md">
                   {suggestions.map((s) => (
                     <button
                       key={s.id}
@@ -317,9 +323,9 @@ export default function VenuesManager({
                         setSuggestions([]);
                         setPlaceQuery(s.label.split(",")[0]);
                       }}
-                      className="flex w-full items-start gap-2.5 px-3.5 py-2.5 text-left text-xs text-white/80 transition hover:bg-brand-blue/25 hover:text-white"
+                      className="flex w-full items-start gap-2.5 px-3.5 py-2.5 text-left text-xs text-brand-ink transition hover:bg-brand-snow-soft"
                     >
-                      <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-gold" />
+                      <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand-cobalt" />
                       <span className="line-clamp-2">{s.label}</span>
                     </button>
                   ))}
@@ -344,12 +350,12 @@ export default function VenuesManager({
 
             {/* Step 2: Field Details */}
             <div>
-              <h3 className="font-heading text-base font-bold uppercase text-brand-blue-light">
+              <h3 className="font-heading text-base font-bold uppercase text-brand-cobalt">
                 2. Turf Details &amp; Schedule
               </h3>
               <div className="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 <div className="sm:col-span-2">
-                  <label className="text-xs font-semibold uppercase tracking-wider text-white/60">
+                  <label className="text-xs font-bold uppercase tracking-wider text-brand-ink-muted">
                     Field / Turf Name *
                   </label>
                   <Input
@@ -364,7 +370,7 @@ export default function VenuesManager({
                 </div>
 
                 <div className="sm:col-span-2">
-                  <label className="text-xs font-semibold uppercase tracking-wider text-white/60">
+                  <label className="text-xs font-bold uppercase tracking-wider text-brand-ink-muted">
                     Address
                   </label>
                   <Input
@@ -377,7 +383,7 @@ export default function VenuesManager({
                 </div>
 
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider text-white/60">
+                  <label className="text-xs font-bold uppercase tracking-wider text-brand-ink-muted">
                     Area Label
                   </label>
                   <Input
@@ -390,7 +396,7 @@ export default function VenuesManager({
                 </div>
 
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider text-white/60">
+                  <label className="text-xs font-bold uppercase tracking-wider text-brand-ink-muted">
                     Zone
                   </label>
                   <Input
@@ -403,7 +409,7 @@ export default function VenuesManager({
                 </div>
 
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider text-white/60">
+                  <label className="text-xs font-bold uppercase tracking-wider text-brand-ink-muted">
                     Surface
                   </label>
                   <Input
@@ -416,7 +422,7 @@ export default function VenuesManager({
                 </div>
 
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider text-white/60">
+                  <label className="text-xs font-bold uppercase tracking-wider text-brand-ink-muted">
                     Format / Capacity
                   </label>
                   <Input
@@ -429,7 +435,7 @@ export default function VenuesManager({
                 </div>
 
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider text-white/60">
+                  <label className="text-xs font-bold uppercase tracking-wider text-brand-ink-muted">
                     Play Day
                   </label>
                   <Input
@@ -442,7 +448,7 @@ export default function VenuesManager({
                 </div>
 
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider text-white/60">
+                  <label className="text-xs font-bold uppercase tracking-wider text-brand-ink-muted">
                     Play Time
                   </label>
                   <Input
@@ -455,7 +461,7 @@ export default function VenuesManager({
                 </div>
 
                 <div className="sm:col-span-2">
-                  <label className="text-xs font-semibold uppercase tracking-wider text-white/60">
+                  <label className="text-xs font-bold uppercase tracking-wider text-brand-ink-muted">
                     Notes
                   </label>
                   <Textarea
@@ -473,7 +479,7 @@ export default function VenuesManager({
             <div className="flex justify-end gap-3">
               <Button
                 type="button"
-                variant="outline"
+                variant="outlineLight"
                 onClick={() => setEditing(null)}
               >
                 Cancel
@@ -490,24 +496,21 @@ export default function VenuesManager({
         {venues.map((v) => {
           const isPinned = v.latitude != null && v.longitude != null;
           return (
-            <div
-              key={v.id}
-              className="rounded-xl border border-slate-800/90 bg-[#111622] p-5"
-            >
+            <div key={v.id} className="snow-panel rounded-xl p-5">
               <div className="flex items-start justify-between gap-2">
                 <div>
-                  <h3 className="font-heading text-xl font-bold text-white">
+                  <h3 className="font-heading text-xl font-bold text-brand-ink">
                     {v.name}
                   </h3>
-                  <p className="mt-1 inline-flex items-center gap-1 text-xs text-brand-blue-light">
+                  <p className="mt-1 inline-flex items-center gap-1 text-xs font-medium text-brand-cobalt">
                     <MapPin className="h-3.5 w-3.5" />
                     {v.address}
                   </p>
                 </div>
-                <Badge variant="default">{v.area}</Badge>
+                <Badge variant="cobalt">{v.area}</Badge>
               </div>
 
-              <p className="mt-3 text-xs text-white/60">
+              <p className="mt-3 text-xs text-brand-ink-muted">
                 {v.surface} &middot; {v.capacity}
                 <br />
                 {v.playDay}, {v.playTime}
@@ -515,22 +518,22 @@ export default function VenuesManager({
 
               <div className="mt-3">
                 {isPinned ? (
-                  <span className="inline-flex items-center gap-1 rounded-full border border-emerald-400/30 bg-emerald-500/15 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-300">
+                  <span className="inline-flex items-center gap-1 rounded-full bg-brand-lime px-2.5 py-0.5 text-[11px] font-bold text-brand-ink">
                     <CheckCircle2 className="h-3 w-3" />
                     Pinned on Map
                   </span>
                 ) : (
-                  <span className="inline-flex items-center gap-1 rounded-full border border-brand-gold/30 bg-brand-gold/10 px-2.5 py-0.5 text-[11px] font-semibold text-brand-gold-light">
+                  <span className="inline-flex items-center gap-1 rounded-full border border-brand-snow-border bg-brand-snow-soft px-2.5 py-0.5 text-[11px] font-semibold text-brand-ink-muted">
                     Not pinned yet
                   </span>
                 )}
               </div>
 
               {v.notes && (
-                <p className="mt-2.5 text-xs text-white/45">{v.notes}</p>
+                <p className="mt-2.5 text-xs text-brand-ink-muted">{v.notes}</p>
               )}
 
-              <div className="mt-4 flex justify-end gap-2 border-t border-white/10 pt-3">
+              <div className="mt-4 flex justify-end gap-2 border-t border-brand-snow-border pt-3">
                 <Button
                   type="button"
                   variant="secondary"
@@ -544,7 +547,7 @@ export default function VenuesManager({
                   type="button"
                   disabled={isPending}
                   onClick={() => handleDelete(v)}
-                  className="rounded-lg p-1.5 text-red-300 hover:bg-red-500/15"
+                  className="rounded-lg p-1.5 text-rose-600 hover:bg-rose-500/12"
                   aria-label={`Delete ${v.name}`}
                 >
                   <Trash2 className="h-4 w-4" />

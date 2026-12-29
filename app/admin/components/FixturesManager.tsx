@@ -112,8 +112,8 @@ export default function FixturesManager({
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
-        <p className="text-sm text-white/60">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <p className="text-sm text-brand-snow/80">
           Schedule upcoming matches or record final scores (W/D/L is calculated
           automatically).
         </p>
@@ -124,14 +124,14 @@ export default function FixturesManager({
       </div>
 
       {editing && (
-        <div className="rounded-xl border border-slate-800/90 bg-[#111622] p-6">
-          <div className="flex items-center justify-between border-b border-white/10 pb-4">
-            <h2 className="font-heading text-2xl font-bold uppercase text-white">
+        <div className="snow-panel rounded-xl p-6">
+          <div className="flex items-center justify-between border-b border-brand-snow-border pb-4">
+            <h2 className="font-heading text-2xl font-bold uppercase text-brand-ink">
               {editing.id ? "Edit Match / Record Score" : "Schedule New Match"}
             </h2>
             <Button
               type="button"
-              variant="ghost"
+              variant="ghostLight"
               size="icon"
               onClick={() => setEditing(null)}
             >
@@ -139,9 +139,12 @@ export default function FixturesManager({
             </Button>
           </div>
 
-          <form onSubmit={handleSave} className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <form
+            onSubmit={handleSave}
+            className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
+          >
             <div>
-              <label className="text-xs font-semibold uppercase tracking-wider text-white/60">
+              <label className="text-xs font-bold uppercase tracking-wider text-brand-ink-muted">
                 Date *
               </label>
               <Input
@@ -156,7 +159,7 @@ export default function FixturesManager({
             </div>
 
             <div>
-              <label className="text-xs font-semibold uppercase tracking-wider text-white/60">
+              <label className="text-xs font-bold uppercase tracking-wider text-brand-ink-muted">
                 Kickoff Time *
               </label>
               <Input
@@ -171,7 +174,7 @@ export default function FixturesManager({
             </div>
 
             <div>
-              <label className="text-xs font-semibold uppercase tracking-wider text-white/60">
+              <label className="text-xs font-bold uppercase tracking-wider text-brand-ink-muted">
                 Opponent Name *
               </label>
               <Input
@@ -186,7 +189,7 @@ export default function FixturesManager({
             </div>
 
             <div>
-              <label className="text-xs font-semibold uppercase tracking-wider text-white/60">
+              <label className="text-xs font-bold uppercase tracking-wider text-brand-ink-muted">
                 Opponent Zone *
               </label>
               <Input
@@ -201,7 +204,7 @@ export default function FixturesManager({
             </div>
 
             <div>
-              <label className="text-xs font-semibold uppercase tracking-wider text-white/60">
+              <label className="text-xs font-bold uppercase tracking-wider text-brand-ink-muted">
                 Venue / Field
               </label>
               <select
@@ -209,7 +212,7 @@ export default function FixturesManager({
                 onChange={(e) =>
                   setEditing({ ...editing, venueId: e.target.value })
                 }
-                className="mt-1 flex h-10 w-full rounded-lg border border-white/15 bg-brand-navy-dark/80 px-3 text-sm text-white focus:border-brand-gold/80 focus:outline-none"
+                className="mt-1 flex h-10 w-full rounded-lg border border-brand-snow-border bg-white px-3 text-sm text-brand-ink focus:border-brand-cobalt focus:outline-none focus:ring-2 focus:ring-brand-lime/60"
               >
                 <option value="">No venue selected</option>
                 {venues.map((v) => (
@@ -221,7 +224,7 @@ export default function FixturesManager({
             </div>
 
             <div>
-              <label className="text-xs font-semibold uppercase tracking-wider text-white/60">
+              <label className="text-xs font-bold uppercase tracking-wider text-brand-ink-muted">
                 Match Status
               </label>
               <select
@@ -232,7 +235,7 @@ export default function FixturesManager({
                     status: e.target.value as "upcoming" | "completed",
                   })
                 }
-                className="mt-1 flex h-10 w-full rounded-lg border border-white/15 bg-brand-navy-dark/80 px-3 text-sm text-white focus:border-brand-gold/80 focus:outline-none"
+                className="mt-1 flex h-10 w-full rounded-lg border border-brand-snow-border bg-white px-3 text-sm text-brand-ink focus:border-brand-cobalt focus:outline-none focus:ring-2 focus:ring-brand-lime/60"
               >
                 <option value="upcoming">Upcoming</option>
                 <option value="completed">Completed</option>
@@ -242,7 +245,7 @@ export default function FixturesManager({
             {editing.status === "completed" && (
               <>
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider text-white/60">
+                  <label className="text-xs font-bold uppercase tracking-wider text-brand-ink-muted">
                     11 Brothers Goals
                   </label>
                   <Input
@@ -256,7 +259,7 @@ export default function FixturesManager({
                   />
                 </div>
                 <div>
-                  <label className="text-xs font-semibold uppercase tracking-wider text-white/60">
+                  <label className="text-xs font-bold uppercase tracking-wider text-brand-ink-muted">
                     Opponent Goals
                   </label>
                   <Input
@@ -275,7 +278,7 @@ export default function FixturesManager({
             <div className="flex justify-end gap-3 sm:col-span-2 lg:col-span-4">
               <Button
                 type="button"
-                variant="outline"
+                variant="outlineLight"
                 onClick={() => setEditing(null)}
               >
                 Cancel
@@ -288,11 +291,11 @@ export default function FixturesManager({
         </div>
       )}
 
-      <div className="divide-y divide-slate-800/80 overflow-hidden rounded-xl border border-slate-800/90 bg-[#111622]">
+      <div className="snow-panel divide-y divide-brand-snow-border overflow-hidden rounded-xl">
         {sorted.map((f) => (
           <div
             key={f.id}
-            className="flex flex-col gap-3 px-5 py-4 sm:flex-row sm:items-center sm:justify-between"
+            className="flex flex-col gap-3 px-5 py-4 transition hover:bg-brand-snow-soft sm:flex-row sm:items-center sm:justify-between"
           >
             <div>
               <div className="flex flex-wrap items-center gap-2">
@@ -309,14 +312,16 @@ export default function FixturesManager({
                     FT &middot; {f.scoreFor}&ndash;{f.scoreAgainst} ({f.result})
                   </Badge>
                 ) : (
-                  <Badge variant="blue">Upcoming</Badge>
+                  <Badge variant="cobalt">Upcoming</Badge>
                 )}
-                <span className="font-heading text-lg font-bold text-white">
+                <span className="font-heading text-lg font-bold text-brand-ink">
                   vs {f.opponentName}
                 </span>
-                <span className="text-xs text-white/45">({f.opponentZone})</span>
+                <span className="text-xs text-brand-ink-muted">
+                  ({f.opponentZone})
+                </span>
               </div>
-              <p className="mt-1 text-xs text-white/55">
+              <p className="mt-1 text-xs text-brand-ink-muted">
                 {f.date} &middot; {f.time}
                 {f.venueId && venueNameById.get(f.venueId) && (
                   <> &middot; {venueNameById.get(f.venueId)}</>
@@ -351,7 +356,7 @@ export default function FixturesManager({
                 type="button"
                 disabled={isPending}
                 onClick={() => handleDelete(f)}
-                className="rounded-lg p-2 text-red-300 hover:bg-red-500/15"
+                className="rounded-lg p-2 text-rose-600 hover:bg-rose-500/12"
                 aria-label="Delete fixture"
               >
                 <Trash2 className="h-4 w-4" />

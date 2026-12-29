@@ -13,7 +13,7 @@ This document tracks the completed build phases and outlines recommended next ph
 
 ## Phase 2 — Modern Sports UI & Interactive Experience (Completed)
 - [x] Establish Tailwind v4 + shadcn/ui component primitives (`components/ui/*`).
-- [x] Preserve club brand palette (Navy `#071433`/`#0a1f5c`, Royal Blue `#1e4fd8`/`#4d7fff`, Gold `#f5a623`/`#ffc94d`).
+- [x] Redesign entire public site & admin console with the 60-30-10 brand palette: **60% Cobalt Blue** (`#002366`/`#003580`/`#0047AB`), **30% Snow White** (`#F8FAFF`/`#EBF1FC`), and **10% Solar Gold** (`#F5B82E`/`#FFCF4D`).
 - [x] Build lightweight pure-CSS + inline-SVG pitch-line stadium background (`StadiumBackground.tsx`) with `prefers-reduced-motion` support.
 - [x] Integrate Lenis smooth scrolling (public only, yielding to nested scrollbars & middle-click autoscroll), GSAP (`ScrollTrigger` + `SplitText`), and Motion spring micro-interactions.
 - [x] Build Aceternity-style `SpotlightCard`, 3D tilt player cards (`TiltPlayerCard`, `PlayerHeroCard3D`), infinite `ScoreMarquee`, and Recharts radar charts (`PlayerRadarChart`, `SquadZoneRadar`).
@@ -21,7 +21,7 @@ This document tracks the completed build phases and outlines recommended next ph
 
 ## Phase 3 — Tactical War-Room Admin Console & Media/Maps (Completed)
 - [x] Build HMAC-SHA256 `HttpOnly` cookie session auth (`lib/admin-auth.ts`) and guarded Server Actions (`app/admin/actions.ts`).
-- [x] Design distinct Tactical Slate / War-Room Admin Dashboard (`#0B0F17` / `#111622`) with collapsible left sidebar (`Squad`, `Matches`, `Venues`, `Analytics`, `Gallery`, `Inquiries`, `Settings`) and top profile menu.
+- [x] Design Cobalt Blue / Snow White / Solar Gold Admin Dashboard with collapsible left sidebar (`Squad`, `Matches`, `Venues`, `Analytics`, `Gallery`, `Inquiries`, `Settings`) and top profile menu.
 - [x] Build accessible `LogoutConfirmDialog` (Esc + outside click + loading spinner) wired to both sidebar and top profile menu.
 - [x] Add authenticated player portrait upload (`/api/admin/upload`) + `PlayerAvatar` + 3D player profile card.
 - [x] Add player contact phone, emergency contact, and social links (Facebook, Instagram, YouTube) in Admin and public views.

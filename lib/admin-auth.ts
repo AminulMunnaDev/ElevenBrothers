@@ -4,6 +4,24 @@ import { cookies } from "next/headers";
 const COOKIE_NAME = "eleven_brothers_admin";
 const SESSION_MAX_AGE_SECONDS = 60 * 60 * 24 * 7; // 7 days
 
+export type AdminSession =
+  | {
+      role: "admin";
+      name: string;
+      zone: null;
+      moderatorId: null;
+    }
+  | {
+      role: "moderator";
+      name: string;
+      zone: string;
+      moderatorId: number;
+    };
+
+type TokenPayload = AdminSession & {
+  exp: number;
+};
+
 function getSessionSecret(): string {
   return (
     process.env.ADMIN_SESSION_SECRET ||
@@ -22,43 +40,97 @@ export function verifyAdminPassword(candidate: string): boolean {
   return crypto.timingSafeEqual(sha256(candidate), sha256(expected));
 }
 
-function signToken(payload: string): string {
+function signToken(payloadStr: string): string {
   const sig = crypto
     .createHmac("sha256", getSessionSecret())
-    .update(payload)
+    .update(payloadStr)
     .digest("hex");
-  return `${payload}.${sig}`;
+  return `${payloadStr}.${sig}`;
 }
 
-function verifyToken(token: string): boolean {
+function parseAndVerifyToken(token: string): AdminSession | null {
   const dotIdx = token.lastIndexOf(".");
-  if (dotIdx <= 0) return false;
+  if (dotIdx <= 0) return null;
 
-  const payload = token.slice(0, dotIdx);
+  const payloadStr = token.slice(0, dotIdx);
   const sig = token.slice(dotIdx + 1);
 
   const expectedSig = crypto
     .createHmac("sha256", getSessionSecret())
-    .update(payload)
+    .update(payloadStr)
     .digest("hex");
 
-  if (sig.length !== expectedSig.length) return false;
+  if (sig.length !== expectedSig.length) return null;
   if (!crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(expectedSig))) {
-    return false;
+    return null;
   }
 
-  const parts = payload.split(":");
-  if (parts.length !== 2 || parts[0] !== "admin") return false;
+  // Backwards compatibility for legacy "admin:<expiresAt>" tokens
+  if (payloadStr.startsWith("admin:")) {
+    const expiresAt = Number(payloadStr.split(":")[1]);
+    if (!Number.isFinite(expiresAt) || Date.now() > expiresAt) return null;
+    return {
+      role: "admin",
+      name: "Club Admin",
+      zone: null,
+      moderatorId: null,
+    };
+  }
 
-  const expiresAt = Number(parts[1]);
-  if (!Number.isFinite(expiresAt) || Date.now() > expiresAt) return false;
+  try {
+    const decoded = JSON.parse(
+      Buffer.from(payloadStr, "base64url").toString("utf8")
+    ) as TokenPayload;
 
-  return true;
+    if (!decoded || typeof decoded.exp !== "number" || Date.now() > decoded.exp) {
+      return null;
+    }
+
+    if (decoded.role === "admin") {
+      return {
+        role: "admin",
+        name: decoded.name || "Club Admin",
+        zone: null,
+        moderatorId: null,
+      };
+    }
+
+    if (
+      decoded.role === "moderator" &&
+      typeof decoded.zone === "string" &&
+      decoded.zone.trim().length > 0 &&
+      typeof decoded.moderatorId === "number"
+    ) {
+      return {
+        role: "moderator",
+        name: decoded.name || `${decoded.zone} Moderator`,
+        zone: decoded.zone,
+        moderatorId: decoded.moderatorId,
+      };
+    }
+
+    return null;
+  } catch {
+    return null;
+  }
 }
 
-export async function createAdminSession(): Promise<void> {
-  const expiresAt = Date.now() + SESSION_MAX_AGE_SECONDS * 1000;
-  const token = signToken(`admin:${expiresAt}`);
+export async function createAdminSession(
+  session: AdminSession = {
+    role: "admin",
+    name: "Club Admin",
+    zone: null,
+    moderatorId: null,
+  }
+): Promise<void> {
+  const payload: TokenPayload = {
+    ...session,
+    exp: Date.now() + SESSION_MAX_AGE_SECONDS * 1000,
+  };
+  const encoded = Buffer.from(JSON.stringify(payload), "utf8").toString(
+    "base64url"
+  );
+  const token = signToken(encoded);
   const cookieStore = await cookies();
 
   cookieStore.set(COOKIE_NAME, token, {
@@ -75,16 +147,35 @@ export async function clearAdminSession(): Promise<void> {
   cookieStore.delete(COOKIE_NAME);
 }
 
-export async function isAdminAuthenticated(): Promise<boolean> {
+export async function getAdminSession(): Promise<AdminSession | null> {
   const cookieStore = await cookies();
   const token = cookieStore.get(COOKIE_NAME)?.value;
-  if (!token) return false;
-  return verifyToken(token);
+  if (!token) return null;
+  return parseAndVerifyToken(token);
 }
 
-export async function requireAdmin(): Promise<void> {
-  const ok = await isAdminAuthenticated();
-  if (!ok) {
+export async function isAdminAuthenticated(): Promise<boolean> {
+  const session = await getAdminSession();
+  return session !== null;
+}
+
+export async function requireAdmin(): Promise<AdminSession> {
+  const session = await getAdminSession();
+  if (!session) {
     throw new Error("Unauthorized");
   }
+  return session;
+}
+
+export async function requireSuperAdmin(): Promise<AdminSession> {
+  const session = await requireAdmin();
+  if (session.role !== "admin") {
+    throw new Error("Forbidden: Super Admin access required.");
+  }
+  return session;
+}
+
+export function canManageZone(session: AdminSession, zone: string): boolean {
+  if (session.role === "admin") return true;
+  return session.zone.toLowerCase() === zone.trim().toLowerCase();
 }
